@@ -74,9 +74,12 @@
 
 .logo { position: absolute; }
 .logo h1 { margin: 0; line-height: 0; }
-.logo img { width: 100%; height: auto; display: block; }
-/* zone de survol : la flèche du logo (mesurée sur le PNG : x 27-61 %, y 68-100 %) */
-.entrer { position: absolute; left: 27%; top: 68%; width: 34%; height: 32%; border-radius: 4px; }
+.logo img { width: 100%; height: auto; display: block; transition: scale .25s cubic-bezier(.3, 1.4, .5, 1); }
+/* zone cliquable : tout le logo (Amir) ; au survol, le logo grandit un peu, sans toucher les immeubles */
+.entrer { position: absolute; inset: 0; border-radius: 4px; }
+.logo:has(.entrer:focus-visible) img { scale: 1.05; }
+@media (hover: hover) { .logo:has(.entrer:hover) img { scale: 1.05; } }
+@media (prefers-reduced-motion: reduce) { .logo img { transition: none; } }
 .entrer:focus-visible { outline: 6px solid var(--encre); outline-offset: 6px; }
 
 
