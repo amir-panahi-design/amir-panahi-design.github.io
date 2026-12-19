@@ -1,0 +1,344 @@
+---
+// Page projet Kamakura (étude de cas) : Figma PC 255:234, mobile 256:236.
+import Base from "../../layouts/Base.astro";
+import PiedDePage from "../../components/PiedDePage.astro";
+import Visionneuse from "../../components/Visionneuse.astro";
+
+const pages = Array.from({ length: 16 }, (_, i) => `/tous-projets/kamakura/page-${String(i + 1).padStart(2, "0")}.webp`);
+const visionneuse = [{ nom: "Kamakura", info: "BROCHURE A5 · INDESIGN", vues: pages, prefixe: "P. ", voir: "" }];
+
+const infos = [
+  ["Année", "2026"],
+  ["Cadre", "CPNV · ICT 273, mise en page"],
+  ["Outils", "InDesign · Photoshop"],
+];
+const mockups = [
+  { src: "/kamakura/mockup-p11-en-main.webp", alt: "La brochure tenue en main, ouverte page 11" },
+  { src: "/kamakura/mockup-p13-detail.webp", alt: "Détail de la page 13 imprimée" },
+  { src: "/kamakura/mockup-p14-15-biais.webp", alt: "La double page 14-15 vue de biais" },
+];
+---
+
+<Base titre="Kamakura · brochure de voyage · Amir" actif="projets">
+  <div class="kama">
+    <header class="haut">
+      <div class="cadre haut__cadre">
+        <a class="retour" href="/projets"><img src="/kamakura/fleche-retour.svg" width="18" height="18" alt="" />Tous les projets</a>
+        <img class="haut__couverture" src="/kamakura/couverture.webp" width="400" height="567" alt="Couverture de la brochure Kamakura" fetchpriority="high" />
+        <h1 class="haut__titre">Kamakura</h1>
+        <p class="haut__chapo">Une brochure de voyage de 16 pages sur l’ancienne capitale des samouraïs : moins de texte, plus d’images et de pictos.</p>
+        <dl class="haut__infos">
+          {infos.map(([cle, valeur]) => (
+            <div class="info"><dt>{cle}</dt><dd>{valeur}</dd></div>
+          ))}
+        </dl>
+      </div>
+      <div class="vague" aria-hidden="true">
+        <img class="vague__blanche" src="/kamakura/vague-blanche.svg" alt="" />
+        <img class="vague__bleue" src="/kamakura/vague-bleue.svg" alt="" />
+      </div>
+    </header>
+
+    <div class="cadre corps">
+      <section class="partie partie--01" aria-labelledby="t-brief">
+        <h2 id="t-brief" class="partie__titre" data-apparait>Le brief</h2>
+        <div class="partie__texte" data-apparait style="--delai:.06s">
+          <p class="partie__accroche">Une brochure de voyage A5, sur la ville de mon choix.</p>
+          <p class="partie__lecture">Projet de mise en page de 2e année, monté dans InDesign. La consigne : une brochure de voyage sur la ville de notre choix.</p>
+        </div>
+        <div class="chiffre partie__aside" data-apparait style="--delai:.12s">
+          <p class="chiffre__nombre">16</p>
+          <p class="chiffre__texte">pages au format A5, avec une rubrique par double page.</p>
+        </div>
+      </section>
+
+      <section class="partie partie--02" aria-labelledby="t-ville">
+        <h2 id="t-ville" class="partie__titre" data-apparait>La ville</h2>
+        <div class="partie__texte" data-apparait style="--delai:.06s">
+          <p class="partie__accroche">Kamakura, l’ancienne capitale des samouraïs, à 1 h de train de Tokyo.</p>
+          <p class="partie__lecture">Pour la couverture, j’ai repris le slogan officiel du plan touristique de la ville, traduit en français.</p>
+          <p class="partie__citation">« La ville où l’on veut vivre et où l’on veut revenir. »</p>
+        </div>
+        <img class="mockup-couv partie__aside" data-apparait style="--delai:.12s" src="/kamakura/mockup-couverture.webp" width="720" height="900" alt="La couverture imprimée de la brochure" loading="lazy" decoding="async" />
+      </section>
+
+      <section class="partie partie--03" aria-labelledby="t-pages">
+        <h2 id="t-pages" class="partie__titre" data-apparait>Les 16 pages</h2>
+        <div class="partie__texte partie__texte--large" data-apparait style="--delai:.06s">
+          <p class="partie__accroche">Une rubrique par double page, des onglets pour s’y retrouver.</p>
+          <p class="partie__lecture">Structure reprise des brochures de l’an passé : carte et transport, hôtels, histoire, lieux à voir, temples et musées, manger, sortir, liens utiles.</p>
+        </div>
+        <ul class="pages" role="list">
+          {pages.map((src, i) => (
+            <li class="pages__item" data-apparait style={`--delai:${(i % 8) * 0.04}s`}>
+              <a class="pages__lien" href={src} data-visio="0" data-visio-page={i} aria-label={`Agrandir la page ${i + 1}`}>
+                <img src={i === 0 ? "/kamakura/couverture.webp" : src} width="400" height="567" alt="" loading="lazy" decoding="async" />
+                <span class="pages__num" aria-hidden="true">P.{i + 1}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="aide aide--souris">Cliquer sur une page pour feuilleter →</p>
+        <p class="aide aide--doigt">Toucher une page pour feuilleter →</p>
+      </section>
+
+      <section class="partie partie--04" aria-labelledby="t-vrai">
+        <h2 id="t-vrai" class="partie__titre" data-apparait>La brochure en vrai</h2>
+        <div class="partie__texte partie__texte--moyen" data-apparait style="--delai:.06s">
+          <p class="partie__accroche">Des mockups photo pour la voir imprimée, comme en vrai.</p>
+          <p class="partie__lecture">En main, en détail, de biais : trois mises en scène faites dans Photoshop. Elles ont aussi servi au carrousel Instagram de 7 images.</p>
+        </div>
+        <ul class="mockups" role="list" aria-label="Mockups photo">
+          {mockups.map((m, i) => (
+            <li data-apparait style={`--delai:${i * 0.08}s`}><img src={m.src} width="720" height="900" alt={m.alt} loading="lazy" decoding="async" /></li>
+          ))}
+        </ul>
+        <p class="aide aide--glisser" aria-hidden="true">Glisser →</p>
+      </section>
+    </div>
+
+    <nav class="suivant" aria-label="Projet suivant">
+      <div class="cadre suivant__cadre">
+        <p class="suivant__etiquette">Projet suivant</p>
+        <a class="suivant__lien" href="/projets/doit-gym">
+          <img class="suivant__vignette" src="/tous-projets/doit-gym-1100.webp" width="1100" height="688" alt="" loading="lazy" decoding="async" />
+          <span class="suivant__texte">
+            <span class="suivant__nom">DOIT GYM</span>
+            <span class="suivant__info">Site web · Figma · HTML/CSS/JS</span>
+          </span>
+          <img class="suivant__fleche" src="/kamakura/fleche-suivant.svg" width="36" height="36" alt="" />
+        </a>
+        <a class="suivant__tous" href="/projets">Tous les projets</a>
+      </div>
+    </nav>
+  </div>
+
+  <Visionneuse projets={visionneuse} />
+  <PiedDePage slot="pied" />
+</Base>
+
+<style>
+  /* Mobile (maquette 375) ; PC à partir de 1100 px (maquette 1280, plafonnée à sa taille) */
+  .kama {
+    container-type: inline-size;
+    --u: calc(100cqw / 375);
+    --bleu: #08619c;
+    --ciel: linear-gradient(#32aae6, #0a7ac4);
+    background: #fff; color: var(--encre);
+  }
+  .cadre { position: relative; width: 100%; margin-inline: auto; }
+
+  /* ---------- Haut bleu ---------- */
+  .haut { position: relative; background: var(--ciel); color: #fff; }
+  .haut__cadre { height: calc(912 * var(--u)); }
+  .haut__cadre > * { position: absolute; margin: 0; }
+  .retour {
+    left: calc(16 * var(--u)); top: calc(84 * var(--u));
+    padding: 6px 10px; border: 2px solid currentColor; border-radius: 4px;   /* contour : le retour doit se voir (Amir) ; compact en mobile pour ne pas toucher l'image */
+    display: flex; align-items: center; gap: 10px;
+    font: 500 12px / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+  }
+  .retour img { width: 18px; height: 18px; transition: translate .15s ease-out; }
+  .retour:hover img { translate: -3px 0; }
+  .haut__couverture {
+    left: calc(56 * var(--u)); top: calc(148 * var(--u)); width: calc(250 * var(--u)); height: auto;
+    rotate: 4deg; border-radius: 2px; box-shadow: 0 24px 48px #051a334d;
+  }
+  .haut__titre {
+    left: calc(16 * var(--u)); top: calc(540 * var(--u));
+    font: 400 calc(52 * var(--u)) / normal var(--f-titre); letter-spacing: -.02em;
+  }
+  .haut__chapo {
+    left: calc(16 * var(--u)); top: calc(627 * var(--u)); width: calc(343 * var(--u));
+    font: 400 calc(16 * var(--u)) / 1.5 var(--f-texte);
+  }
+  .haut__infos { left: calc(16 * var(--u)); top: calc(719 * var(--u)); width: calc(343 * var(--u)); }
+  .info {
+    display: flex; padding: 12px 0; border-top: 1px solid #ffffff59;
+    font: 500 12px / normal var(--f-mono);
+  }
+  .info dt { flex: none; width: calc(84 * var(--u)); opacity: .85; letter-spacing: .08em; text-transform: uppercase; }
+  .info dd { margin: 0; letter-spacing: .04em; }
+
+  /* vague : un liseré blanc puis le bleu clair, qui rejoint le blanc de la page */
+  .vague { position: absolute; left: 0; right: 0; bottom: -2px; aspect-ratio: 16 / 1; }
+  .vague img { position: absolute; left: 0; width: 100%; height: 100%; }
+  .vague__blanche { top: -12.5%; }
+  .vague__bleue { top: 0; }
+
+  /* ---------- Parties (sans numéros : décision d'Amir du 2026-12-19) ---------- */
+  .corps { padding: 0 calc(16 * var(--u)); }
+  .partie {
+    display: grid; grid-template-columns: minmax(0, 1fr); align-items: start;
+    padding: calc(44 * var(--u)) 0 calc(66 * var(--u)); border-top: 1px solid #1111111f;
+  }
+  .partie--01 { padding-top: calc(90 * var(--u)); border-top: 0; }
+  .partie--03 { padding-bottom: calc(78 * var(--u)); }
+  .partie--04 { padding-bottom: calc(86 * var(--u)); }
+  .partie__texte, .partie__aside, .pages, .aide, .mockups { grid-column: 1 / -1; }
+  .partie__titre {
+    grid-column: 1 / -1; grid-row: 1; margin: 0;
+    font: 400 calc(34 * var(--u)) / 1.1 var(--f-titre); letter-spacing: -.02em;
+  }
+  .partie__texte { margin-top: calc(13.6 * var(--u)); }
+  .partie__texte p { margin: 0; }
+  .partie__accroche { font: 600 calc(19 * var(--u)) / 1.35 var(--f-texte); letter-spacing: -.005em; }
+  .partie__lecture { margin-top: calc(12.7 * var(--u)) !important; font: 400 calc(16 * var(--u)) / 1.6 var(--f-texte); opacity: .8; }
+  .partie__citation {
+    margin-top: calc(24.8 * var(--u)) !important; color: var(--bleu);
+    font: 400 calc(24 * var(--u)) / 1.25 var(--f-titre); letter-spacing: -.01em;
+  }
+
+  .chiffre {
+    position: relative; margin-top: calc(29.2 * var(--u)); height: calc(210 * var(--u));
+    border-radius: 6px; background: var(--ciel); color: #fff; box-shadow: 0 14px 32px #051a332e;
+  }
+  .chiffre p { position: absolute; left: 28px; margin: 0; }
+  .chiffre__nombre { top: 18px; font: 400 96px / normal var(--f-titre); letter-spacing: -.02em; }
+  .chiffre__texte { top: 130px; width: 300px; max-width: calc(100% - 40px); font: 600 17px / 1.4 var(--f-texte); }
+
+  .mockup-couv {
+    display: block; width: 100%; height: calc(280 * var(--u)); margin-top: calc(28 * var(--u));
+    object-fit: cover; border-radius: 6px; box-shadow: 0 16px 36px #051a3333;
+  }
+
+  /* vignettes des 16 pages : un clic ouvre la visionneuse */
+  .pages {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(11 * var(--u)) calc(10.33 * var(--u));
+    margin: calc(29.2 * var(--u)) 0 0; padding: 0; list-style: none;
+  }
+  .pages__lien { display: block; text-decoration: none; }
+  .pages__lien img {
+    display: block; width: 100%; height: auto; aspect-ratio: 78 / 111; object-fit: cover;
+    border-radius: 2px; box-shadow: 0 6px 14px #051a3324;
+    transition: translate .18s ease-out, box-shadow .18s ease-out;
+  }
+  .pages__num {
+    display: block; margin-top: calc(5 * var(--u));
+    font: 500 calc(10 * var(--u)) / calc(13 * var(--u)) var(--f-mono); letter-spacing: .06em; opacity: .6;
+  }
+  @media (hover: hover) {
+    .pages__lien:hover img { translate: 0 -3px; box-shadow: 0 10px 20px #051a3338; }
+  }
+  .aide {
+    margin: calc(16 * var(--u)) 0 0; color: var(--bleu);
+    font: 500 calc(11 * var(--u)) / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase;
+  }
+  .aide--souris { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .aide--souris { display: block; }
+    .aide--doigt { display: none; }
+  }
+
+  /* mockups : défilement horizontal sur mobile, qui déborde à droite */
+  .mockups {
+    display: flex; gap: calc(12 * var(--u)); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: calc(29.2 * var(--u)) calc(-16 * var(--u)) 0 0; padding: 0 calc(16 * var(--u)) calc(15 * var(--u)) 0; list-style: none;
+  }
+  .mockups::-webkit-scrollbar { display: none; }
+  .mockups li { flex: none; width: calc(260 * var(--u)); scroll-snap-align: start; }
+  .mockups img {
+    display: block; width: 100%; height: auto; aspect-ratio: 260 / 325; object-fit: cover;
+    border-radius: 6px; box-shadow: 0 14px 32px #051a332e;
+  }
+  .aide--glisser { margin-top: 0; color: var(--encre); opacity: .8; }
+
+  /* ---------- Projet suivant ---------- */
+  .suivant { border-bottom: 3px solid #0a7ac4; }
+  .suivant__cadre {
+    display: flex; flex-direction: column; align-items: flex-start;
+    margin-top: calc(40 * var(--u)); padding: calc(32 * var(--u)) calc(16 * var(--u)) calc(76 * var(--u));
+  }
+  .suivant__cadre::before {
+    content: ""; position: absolute; top: 0; left: calc(16 * var(--u)); right: calc(16 * var(--u));
+    height: 1px; background: #11111133;
+  }
+  .suivant__etiquette {
+    margin: 0; font: 500 calc(11 * var(--u)) / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .75;
+  }
+  .suivant__lien {
+    display: flex; align-items: center; gap: calc(16 * var(--u)); margin-top: calc(15.7 * var(--u));
+    color: var(--encre); text-decoration: none;
+  }
+  .suivant__vignette {
+    flex: none; width: calc(112 * var(--u)); height: calc(80 * var(--u)); object-fit: cover;
+    border: 2px solid var(--encre); border-radius: 4px;
+  }
+  .suivant__texte { display: flex; flex-direction: column; gap: 8px; width: calc(175 * var(--u)); }
+  .suivant__nom { font: 400 calc(26 * var(--u)) / normal var(--f-titre); letter-spacing: -.02em; }
+  .suivant__info { font: 500 calc(10 * var(--u)) / normal var(--f-mono); letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .suivant__fleche { flex: none; width: calc(24 * var(--u)); height: auto; transition: translate .18s ease-out; }
+  .suivant__lien:hover .suivant__fleche { translate: 6px 0; }
+  .suivant__tous {
+    margin-top: calc(28 * var(--u)); color: var(--encre);
+    font: 500 calc(11 * var(--u)) / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase;
+  }
+
+  /* ---------- PC ---------- */
+  @media (min-width: 1100px) {
+    .kama { --u: min(1px, calc(100cqw / 1280)); }
+    .cadre { width: calc(1280 * var(--u)); }
+
+    .haut__cadre { height: calc(820 * var(--u)); }
+    .retour { left: calc(80 * var(--u)); top: calc(112 * var(--u)); padding: 10px 14px; }
+    .haut__couverture { left: calc(740 * var(--u)); top: calc(133.5 * var(--u)); width: calc(400 * var(--u)); }
+    .haut__titre { left: calc(80 * var(--u)); top: calc(206 * var(--u)); font-size: calc(88 * var(--u)); }
+    .haut__chapo { left: calc(80 * var(--u)); top: calc(330 * var(--u)); width: calc(470 * var(--u)); font-size: calc(18 * var(--u)); }
+    .haut__infos { left: calc(80 * var(--u)); top: calc(446 * var(--u)); width: calc(470 * var(--u)); }
+    .info dt { width: calc(110 * var(--u)); }
+
+    .corps { padding: 0 calc(80 * var(--u)); }
+    .partie {
+      grid-template-columns: calc(520 * var(--u)) minmax(0, 1fr);
+      grid-template-rows: auto 1fr; /* l'encadré de droite agrandit la 2e ligne, pas celle du titre */
+      padding: calc(70 * var(--u)) 0 calc(110 * var(--u));
+    }
+    .partie--01 { padding-top: calc(140 * var(--u)); }
+    .partie--03 { padding-bottom: calc(82 * var(--u)); }
+    .partie--04 { padding-bottom: calc(140 * var(--u)); }
+    .partie__titre { grid-column: 1 / -1; font-size: calc(52 * var(--u)); }
+    .partie__texte { grid-column: 1; margin-top: calc(17.8 * var(--u)); }
+    .partie__texte--large { grid-column: 1 / -1; max-width: calc(760 * var(--u)); }
+    .partie__texte--moyen { grid-column: 1 / -1; max-width: calc(620 * var(--u)); }
+    .partie__accroche { font-size: calc(24 * var(--u)); }
+    .partie__lecture { margin-top: calc(13.2 * var(--u)) !important; font-size: calc(17 * var(--u)); }
+    .partie__citation { margin-top: calc(35.6 * var(--u)) !important; font-size: calc(30 * var(--u)); }
+    /* encadré et mockup à droite, alignés sur le haut du titre */
+    .partie__aside { grid-column: 2; grid-row: 1 / span 2; justify-self: end; margin-top: 0; }
+    .chiffre { width: calc(360 * var(--u)); height: calc(240 * var(--u)); }
+    .chiffre__texte { top: 150px; }
+    .mockup-couv { width: calc(340 * var(--u)); height: calc(425 * var(--u)); }
+
+    .pages, .mockups, .aide { grid-column: 1 / -1; }
+    .pages {
+      grid-template-columns: repeat(8, minmax(0, 1fr)); gap: calc(18 * var(--u)) calc(10 * var(--u));
+      margin-top: calc(47.6 * var(--u));
+    }
+    .pages__lien img { aspect-ratio: 131 / 186; }
+    .pages__num { margin-top: calc(8 * var(--u)); font-size: calc(11 * var(--u)); line-height: calc(14 * var(--u)); }
+    .aide { margin-top: calc(24 * var(--u)); font-size: calc(12 * var(--u)); }
+
+    .mockups { gap: calc(20 * var(--u)); overflow: visible; margin: calc(47.6 * var(--u)) 0 0; padding: 0; }
+    .mockups li { flex: 1; width: auto; }
+    .mockups img { aspect-ratio: 360 / 450; }
+    .aide--glisser { display: none; }
+
+    .suivant__cadre {
+      flex-flow: row wrap; justify-content: space-between; align-items: center;
+      margin-top: calc(60 * var(--u)); padding: calc(40 * var(--u)) calc(80 * var(--u)) calc(36 * var(--u));
+    }
+    .suivant__cadre::before { left: calc(80 * var(--u)); right: calc(80 * var(--u)); }
+    .suivant__etiquette { flex: 0 0 100%; font-size: calc(12 * var(--u)); }
+    .suivant__lien { gap: calc(28 * var(--u)); margin-top: calc(20.4 * var(--u)); }
+    .suivant__vignette { width: calc(192 * var(--u)); height: calc(128 * var(--u)); }
+    .suivant__texte { width: auto; }
+    .suivant__nom { font-size: calc(44 * var(--u)); }
+    .suivant__info { font-size: calc(12 * var(--u)); }
+    .suivant__fleche { width: calc(36 * var(--u)); }
+    .suivant__tous { margin-top: calc(20.4 * var(--u)); font-size: calc(12 * var(--u)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .retour img, .pages__lien img, .suivant__fleche { transition: none; }
+  }
+</style>

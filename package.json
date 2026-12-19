@@ -1,0 +1,24 @@
+{
+  "name": "code",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource/archivo": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/dela-gothic-one": "^5.3.1",
+    "@fontsource/dm-mono": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/unbounded": "^5.3.1",
+    "@fontsource/zalando-sans-expanded": "^5.3.1",
+    "astro": "^7.5.2"
+  }
+}

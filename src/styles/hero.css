@@ -1,0 +1,250 @@
+/* ===== Hero : une scène à la taille du rendu, mise à l'échelle « cover » par ecrans.js ===== */
+.hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--jaune); }
+.scene {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%) scale(var(--k, 1));
+  transform-origin: center;
+  opacity: 0; transition: opacity .4s ease-out;
+}
+.scene.pret { opacity: 1; }
+.scene--pc { width: 1920px; height: 1080px; }
+.scene--mobile { width: 1080px; height: 2340px; display: none; }
+/* bascule là où la scène mobile coupe moins que la scène PC (racine de 16/9 x 1080/2340 = 0,9) */
+@media (max-aspect-ratio: 9/10) {
+  .scene--pc { display: none; }
+  .scene--mobile { display: block; }
+}
+.calque { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; user-select: none; }
+.occultants { position: absolute; pointer-events: none; }
+.immeuble { position: absolute; inset: 0; pointer-events: none; }
+
+.corps { position: absolute; inset: 0; }
+.gravats, .ombre, .eclats { position: absolute; pointer-events: none; }
+.ombre { height: 64px; border-radius: 50%; background: radial-gradient(closest-side, rgb(17 17 17 / .7), rgb(17 17 17 / .35) 60%, transparent); opacity: 0; }
+.eclats { height: 0; }
+/* éclats de béton créés par le script à l'impact */
+.eclat { position: absolute; bottom: 0; background: #9C958C; border: 2px solid var(--encre); }
+
+/* ===== Chute lourde pendant le chargement (.anime posée par le script ; sans JS ou une fois chargé : tout est en place) =====
+   Une chute dure --chute ; l'impact tombe à 80 % : l'immeuble touche le sol, s'enfonce un peu, ses dalles (dans .corps) s'écrasent. */
+.hero { --chute: .9s; }
+.hero.anime:not(.charge) .immeuble:not(.pose) .corps { opacity: 0; }
+/* pendant la chute, le script montre les images rendues en 3D à chaque hauteur (on y voit le dessous du modèle) ;
+   le calque du site reprend la main à l'impact */
+.chute { position: absolute; inset: 0; pointer-events: none; }
+.image-chute { position: absolute; max-width: none; visibility: hidden; will-change: transform; }
+.hero.anime:not(.charge) .immeuble.pose .corps { animation: chute var(--chute) both; }
+.hero.anime:not(.charge) .immeuble.pose .corps .gravats { animation: gravats var(--chute) both; transform-origin: 50% 100%; }
+/* débris hors de la façade : déjà au sol, ils apparaissent à l'impact */
+.hero.anime:not(.charge) .immeuble:not(.pose) .gravats--sol { opacity: 0; }
+.hero.anime:not(.charge) .immeuble.pose .gravats--sol { animation: apparait var(--chute) step-end both; }
+@keyframes apparait { 0% { opacity: 0; } 80%, 100% { opacity: 1; } }
+.hero.anime:not(.charge) .immeuble.pose .ombre { animation: ombre var(--chute) both; }
+/* écrans éteints pendant la chute, ils s'allument en grésillant après l'impact */
+.hero.anime:not(.charge) .immeuble:not(.allume) .ecran { opacity: 0; }
+/* sans :not(.charge) : l'allumage n'est pas coupé quand le logo arrive */
+.hero.anime .immeuble.allume .ecran { animation: allumer .7s both; animation-delay: calc(var(--i) * .15s); }
+
+@keyframes chute {
+  0%, 79.9% { opacity: 0; transform: none; } /* le script fait tomber les images 3D (gravité) */
+  80% { opacity: 1; transform: translateY(0); animation-timing-function: ease-out; } /* impact : il s'enfonce un peu */
+  87% { opacity: 1; transform: translateY(.9%); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes gravats {
+  0%, 80% { transform: none; }
+  87% { transform: scale(1.05, .78); } /* les dalles s'écrasent sous le poids */
+  100% { transform: none; }
+}
+@keyframes ombre {
+  0% { opacity: 0; transform: scaleX(.25); }
+  78% { opacity: 1; transform: scaleX(1); }
+  92%, 100% { opacity: 0; transform: scaleX(1.1); }
+}
+@keyframes allumer {
+  0% { opacity: 0; } 10% { opacity: .8; } 18% { opacity: .1; } 30% { opacity: 1; } 40% { opacity: .35; } 55%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* !important : doit l'emporter sur les règles de chute, plus précises, même si la préférence change en cours de route */
+  .hero.anime .immeuble .corps, .hero.anime .immeuble .gravats { animation: none !important; transform: none !important; opacity: 1 !important; }
+  .hero.anime .immeuble .ecran { animation: none !important; opacity: 1 !important; }
+  .hero.anime .immeuble .ombre, .chute { display: none; }
+}
+
+.logo { position: absolute; }
+.logo h1 { margin: 0; line-height: 0; }
+.logo img { width: 100%; height: auto; display: block; }
+/* zone de survol : la flèche du logo (mesurée sur le PNG : x 27-61 %, y 68-100 %) */
+.entrer { position: absolute; left: 27%; top: 68%; width: 34%; height: 32%; border-radius: 4px; }
+.entrer:focus-visible { outline: 6px solid var(--encre); outline-offset: 6px; }
+
+
+/* ===== Un écran : boîte aux unités de dessin, posée en perspective (matrix3d) ===== */
+.ecran { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.face { position: absolute; inset: 0; }
+.face--survol { opacity: 0; }
+
+/* ===== Affiche : éléments communs ===== */
+.affiche { position: absolute; inset: 0; overflow: hidden; }
+.affiche > * { position: absolute; }
+.affiche svg { overflow: visible; }
+.affiche > svg:not(.repere):not(.curseur) { inset: 0; width: 100%; height: 100%; }
+.titre { font-family: "Unbounded", sans-serif; font-weight: 900; line-height: 1; white-space: nowrap; }
+.mono { font-family: "IBM Plex Mono", monospace; font-weight: 600; line-height: 1; color: var(--papier); opacity: .85; white-space: nowrap; }
+.mono.sombre { color: var(--encre); opacity: 1; }
+
+/* effet d'écran : lignes qui défilent, vignettage, reflet de vitre, bords encastrés */
+.vitre {
+  inset: 0; pointer-events: none;
+  background:
+    linear-gradient(110deg, transparent 44%, rgb(255 255 255 / .08) 45% 63%, transparent 64%),
+    radial-gradient(ellipse at center, transparent 50%, rgb(0 0 0 / .55) 100%),
+    repeating-linear-gradient(to bottom, rgb(0 0 0 / .2) 0 1px, transparent 1px 3px);
+  background-size: 100% 100%, 100% 100%, 100% 30px;
+  box-shadow: inset 0 0 14px rgb(0 0 0 / .6);
+  animation: lignes 3s linear infinite;
+}
+@keyframes lignes { to { background-position: 0 0, 0 0, 0 30px; } }
+
+/* ===== 01 Design graphique ===== */
+.design { background: var(--encre); }
+.design .grille path { stroke: var(--canard-clair); stroke-opacity: .25; stroke-width: .6; fill: none; stroke-dasharray: 1; animation: tracer 6s ease-in-out infinite; }
+.design .coupe path { stroke: var(--papier); stroke-width: 1.2; fill: none; }
+.bandeau { background: var(--magenta); }
+.nuance { top: 146px; width: 18px; height: 18px; background: var(--c); animation: nuance 6s ease-in-out infinite; animation-delay: calc(var(--n) * .35s + 1.4s); }
+.repere { width: 30px; height: 30px; animation: tourner 8s linear infinite; }
+.repere circle, .repere path { stroke: var(--papier); stroke-width: 1.2; fill: none; }
+@keyframes tracer { 0% { stroke-dashoffset: 1; } 25%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nuance { 0%, 12%, 100% { transform: none; outline: 0 solid transparent; } 4%, 8% { transform: translateY(-4px) scale(1.15); outline: 1.5px solid var(--papier); outline-offset: 2px; } }
+@keyframes tourner { to { transform: rotate(360deg); } }
+
+/* ===== 02 Illustration ===== */
+.illu { background: var(--magenta); }
+.illu .trame path { fill: var(--encre); fill-opacity: .35; }
+.illu .trame { transform-origin: 80% 80%; animation: respirer 4s ease-in-out infinite alternate; }
+/* le dessin d'Amir se fait en 3 temps, comme dans Clip Studio : croquis, aplats, peinture (boucle de 9 s) */
+.planche { position: absolute; background: var(--papier); border: 1.5px solid var(--encre); box-shadow: 3px 3px 0 var(--encre); overflow: hidden; }
+.planche img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.planche .e1 { animation: croquis 9s linear infinite; }
+.planche .e2 { animation: apparaitre-2 9s linear infinite; }
+.planche .e3 { animation: apparaitre-3 9s linear infinite; }
+.etape { opacity: 0; }
+.etape.s1 { animation: etiquette-1 9s step-end infinite; }
+.etape.s2 { animation: etiquette-2 9s step-end infinite; }
+.etape.s3 { animation: etiquette-3 9s step-end infinite; }
+@keyframes croquis { 0% { clip-path: inset(0 0 100% 0); } 22%, 100% { clip-path: inset(0 0 0 0); } }
+@keyframes apparaitre-2 { 0%, 30% { opacity: 0; } 38%, 100% { opacity: 1; } }
+@keyframes apparaitre-3 { 0%, 60% { opacity: 0; } 68%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes etiquette-1 { 0% { opacity: 1; } 32% { opacity: 0; } }
+@keyframes etiquette-2 { 0% { opacity: 0; } 32% { opacity: 1; } 62% { opacity: 0; } }
+@keyframes etiquette-3 { 0% { opacity: 0; } 62% { opacity: 1; } 97% { opacity: 0; } }
+
+/* ===== 03 UI UX ===== */
+.uiux { background: var(--canard) radial-gradient(circle, rgb(51 181 174 / .7) .9px, transparent 1.2px) 0 0 / 12px 12px; }
+.contour { color: transparent; -webkit-text-stroke: 1.6px var(--acide); }
+.maquette .carte { stroke: var(--papier); stroke-width: 1.6; fill: rgb(17 17 17 / .25); }
+.maquette .image { stroke: rgb(246 246 243 / .7); fill: none; }
+.maquette .croix { stroke: rgb(246 246 243 / .5); }
+.maquette .barre { fill: var(--papier); transform-box: fill-box; transform-origin: left; animation: charger 5s ease-out infinite; }
+.maquette .b1 { fill-opacity: .85; }
+.maquette .b2 { fill-opacity: .5; animation-delay: .25s; }
+.bouton {
+  width: 66px; height: 22px; display: grid; place-items: center;
+  background: var(--magenta); color: var(--encre); font: 600 10px/1 "IBM Plex Mono", monospace;
+  animation: cliquer 5s infinite;
+}
+.curseur { width: 24px; height: 32px; animation: pointer 5s cubic-bezier(.5, 0, .2, 1) infinite; }
+.curseur path { fill: var(--papier); stroke: var(--encre); stroke-width: 2; stroke-linejoin: round; }
+@keyframes charger { 0%, 8% { transform: scaleX(0); } 28%, 100% { transform: scaleX(1); } }
+@keyframes pointer {
+  0% { transform: translate(110px, 70px); opacity: 0; }
+  10% { opacity: 1; }
+  45% { transform: translate(0, 0); }
+  50% { transform: translate(0, 0) scale(.85); }
+  55%, 85% { transform: translate(0, 0); opacity: 1; }
+  100% { transform: translate(110px, 70px); opacity: 0; }
+}
+@keyframes cliquer { 0%, 48%, 58%, 100% { transform: none; filter: none; } 50%, 55% { transform: translateY(2px); filter: brightness(.8); } }
+
+/* ===== 04 3D ===== */
+.d3 { background: var(--encre); }
+.sol3d { left: 0; top: 200px; width: 200px; height: 200px; overflow: hidden; perspective: 90px; perspective-origin: 50% 0; }
+.plan {
+  position: absolute; left: -200%; width: 500%; top: 0; height: 400%;
+  transform-origin: top; transform: rotateX(72deg);
+  background:
+    repeating-linear-gradient(to right, rgb(51 181 174 / .65) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(to bottom, rgb(51 181 174 / .65) 0 1px, transparent 1px 24px);
+  animation: avancer 1.2s linear infinite;
+}
+@keyframes avancer { to { background-position: 0 0, 0 24px; } }
+.horizon { left: 0; top: 199px; width: 200px; height: 2px; background: var(--magenta); box-shadow: 0 0 8px var(--magenta); }
+.cube-scene { left: 52px; top: 64px; width: 96px; height: 96px; perspective: 420px; }
+.cube {
+  position: absolute; left: 16px; top: 16px; width: 64px; height: 64px;
+  transform-style: preserve-3d; animation: cube 7s linear infinite;
+}
+.cube .f { position: absolute; inset: 0; border: 2.4px solid var(--encre); }
+.f.avant { background: var(--magenta); transform: translateZ(32px); }
+.f.arriere { background: var(--canard); transform: rotateY(180deg) translateZ(32px); }
+.f.droite { background: var(--canard); transform: rotateY(90deg) translateZ(32px); }
+.f.gauche { background: var(--magenta); transform: rotateY(-90deg) translateZ(32px); }
+.f.haut { background: var(--acide); transform: rotateX(90deg) translateZ(32px); }
+.f.bas { background: var(--acide); transform: rotateX(-90deg) translateZ(32px); }
+@keyframes cube { from { transform: rotateX(-28deg) rotateY(0); } to { transform: rotateX(-28deg) rotateY(360deg); } }
+.trois { color: var(--acide); text-shadow: 5px 5px 0 var(--magenta); }
+
+/* ===== Survol de la flèche : les écrans s'allument en vert et la coche se trace ===== */
+.ok { background: var(--vert) radial-gradient(circle, rgb(11 107 62 / .35) 1px, transparent 1.3px) 0 0 / 12px 12px; }
+.coche polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.coche .trait { stroke: var(--encre); }
+.coche .ombre { stroke: var(--vert-ombre); }
+
+.scene:has(.entrer:hover, .entrer:focus-visible) .face--survol {
+  animation: allumer .5s steps(1, end) both;
+  animation-delay: calc(var(--i) * 110ms);
+}
+.scene:has(.entrer:hover, .entrer:focus-visible) .coche polyline {
+  animation: coche .35s cubic-bezier(.3, 0, .2, 1) both;
+  animation-delay: calc(var(--i) * 110ms + .5s);
+}
+@keyframes allumer { 0% { opacity: 0; } 15% { opacity: 1; } 30% { opacity: .25; } 45% { opacity: 1; } 60% { opacity: .5; } 75%, 100% { opacity: 1; } }
+@keyframes coche { to { stroke-dashoffset: 0; } }
+
+/* décale les boucles d'un écran à l'autre pour qu'elles ne battent pas ensemble */
+.face--repos * { animation-delay: var(--decalage, 0s); }
+.face--repos .nuance { animation-delay: calc(var(--decalage, 0s) + var(--n) * .35s + 1.4s); }
+.face--repos .b2 { animation-delay: calc(var(--decalage, 0s) + .25s); }
+
+/* ===== Mouvement réduit : affiches fixes, survol sans clignotement ===== */
+@media (prefers-reduced-motion: reduce) {
+  .ecran *, .vitre { animation: none !important; }
+  .design .grille path { stroke-dashoffset: 0; }
+  .planche .e1, .planche .e2, .planche .e3 { clip-path: none; opacity: 1; }
+  .etape { opacity: 0; } .etape.s3 { opacity: 1; }
+  .scene:has(.entrer:hover, .entrer:focus-visible) .face--survol { animation: none; opacity: 1; }
+  .scene:has(.entrer:hover, .entrer:focus-visible) .coche polyline { animation: none; stroke-dashoffset: 0; }
+}
+
+
+/* ===== Chargement (Figma 71:14) : texte + barre au centre, puis le logo prend la place ===== */
+.chargement {
+  position: absolute; left: 50%; top: 50%; z-index: 2; translate: -50% -50%;
+  width: min(360px, 60vw); display: grid; gap: 14px; justify-items: center;
+  transition: opacity .3s ease-out, visibility 0s .3s;
+}
+.chargement__texte {
+  margin: 0; font: 900 18px/1.2 "Zalando Sans Expanded", sans-serif;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--encre);
+}
+.chargement__barre { width: 100%; height: 18px; background: var(--papier); border: 2px solid var(--encre); overflow: hidden; }
+.chargement__plein { height: 100%; background: var(--magenta); transform: scaleX(0); transform-origin: left; }
+/* visibility : le lien « Entrer » ne prend pas le focus tant que le logo est caché */
+.hero .logo { opacity: 0; scale: .92; visibility: hidden; transition: opacity .35s ease-out, scale .45s cubic-bezier(.3, 1.4, .5, 1), visibility .35s; }
+.hero.charge .logo { opacity: 1; scale: 1; visibility: visible; }
+.hero.charge .chargement { opacity: 0; visibility: hidden; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chargement, .hero .logo { transition: none; }
+}

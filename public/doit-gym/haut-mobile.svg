@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" width="375" height="906" viewBox="0 0 375 906" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Haut de page &#194;&#183; bleu nuit (coupe en biais)" clip-path="url(#clip0_0_41)">
+<path id="Vector" d="M0 0H375V874L0 906V0Z" fill="url(#paint0_linear_0_41)"/>
+<path id="Vector_2" d="M0 904L375 872" stroke-width="4" stroke="#2EB873"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_41" x1="0" y1="0" x2="0" y2="906" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0E1A40"/>
+<stop offset="1" stop-color="#1B2E6B"/>
+</linearGradient>
+<clipPath id="clip0_0_41">
+<rect width="375" height="906" fill="white"/>
+</clipPath>
+</defs>
+</svg>

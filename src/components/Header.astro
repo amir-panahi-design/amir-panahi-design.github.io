@@ -1,0 +1,217 @@
+---
+// Header « version A » validé dans Figma (169:277 PC, 169:289 mobile) : fixe, toujours visible.
+interface Props {
+  actif?: "projets" | "cv" | "rendez-vous";
+}
+const { actif } = Astro.props;
+// menu plein écran du mobile (Figma 241:230)
+const liensMenu = [
+  { nom: "Projets", href: "/projets", cle: "projets" },
+  { nom: "CV", href: "/cv/amir-panahi-cv.pdf", cle: "cv", nouvelOnglet: true },
+  { nom: "Rendez-vous", href: "/rendez-vous", cle: "rendez-vous" },
+];
+---
+
+<header class="header">
+  <a class="marque" href="/" aria-label="Accueil">
+    <svg viewBox="0 0 31 28" aria-hidden="true">
+      <g id="logo-a">
+      <path fill-rule="evenodd" d="M12.4614 0L8.99375 9.52716L4.13791 12.3307L6.94991 15.1427L4.08321 23.0188L0 27.102L0.37199 28H8.95619L13.899 19.4388H16.7252L21.6681 28H30.2523L30.6243 27.102L26.541 23.0188L23.6743 15.1427L26.4863 12.3307L21.6305 9.52716L18.1629 0H12.4614ZM20.7027 10.3057L24.6327 12.5747L22.3569 14.8506L25.5578 23.6451L28.4106 26.4979L28.2599 26.8619H22.3252L17.3823 18.3007H13.2419L8.2991 26.8619H2.36436L2.21363 26.4979L5.06641 23.6451L8.26736 14.8506L5.99151 12.5747L9.92158 10.3057L13.2583 1.13813H17.366L20.7027 10.3057Z"/>
+      <path d="M13.8013 1.91367H16.8229L20.0705 10.8362L22.0613 11.9856H17.3265C16.7141 11.632 16.2055 11.1234 15.8519 10.511C15.4983 9.89853 15.3121 9.2038 15.3121 8.4966C15.3121 9.2038 15.126 9.89853 14.7724 10.511C14.4188 11.1234 13.9102 11.632 13.2977 11.9856H8.56293L10.5538 10.8362L13.8013 1.91367Z M8.00995 13.4964H13.9692C14.3775 13.7321 14.7165 14.0712 14.9523 14.4795C15.188 14.8878 15.3121 15.351 15.3121 15.8224C15.3121 15.351 15.4362 14.8878 15.6719 14.4795C15.9077 14.0712 16.2467 13.7321 16.655 13.4964H22.6143L21.4591 14.6515L24.8878 24.0719L26.9022 26.0863H22.7729L17.8301 17.5252H12.7941L7.85135 26.0863H3.72198L5.73637 24.0719L9.16509 14.6515L8.00995 13.4964Z M15.3121 10.9281L15.715 12.3381L16.5208 12.741L15.715 13.1439L15.3121 13.9496L14.9093 13.1439L14.1035 12.741L14.9093 12.3381L15.3121 10.9281Z"/>
+      </g>
+    </svg>
+  </a>
+
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="lien" href="/projets" aria-current={actif === "projets" ? "page" : undefined}>
+      Projets
+      <svg class="dessin" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17.5 15.5 7l2.5 2.5L7.5 20H5zM14 8.5l2.5 2.5M4 22h9"/></svg>
+    </a>
+    <span class="separateur" aria-hidden="true"></span>
+    <a class="lien lien--ondule" href="/cv/amir-panahi-cv.pdf" target="_blank" rel="noopener">
+      CV<span class="sr-only"> (nouvel onglet)</span>
+      <svg class="dessin" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 11h6M9 14.5h6M9 18h4"/></svg>
+    </a>
+  </nav>
+
+  <a class="rdv" href="/rendez-vous" aria-label="Prendre rendez-vous" aria-current={actif === "rendez-vous" ? "page" : undefined}><span class="rdv__long" aria-hidden="true">Prendre rendez-vous</span><span class="rdv__court" aria-hidden="true">Rendez-vous</span></a>
+
+  <button class="menu" type="button" aria-expanded="false" aria-controls="menu-plein-ecran" data-menu-ouvrir>
+    <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 1h14M1 6h14M1 11h9"/></svg>
+    Menu
+  </button>
+</header>
+
+<dialog class="menu-plein" id="menu-plein-ecran" aria-label="Menu">
+  <div class="menu-plein__haut">
+    <a class="marque marque--menu" href="/" aria-label="Accueil">
+      <svg viewBox="0 0 31 28" aria-hidden="true"><use href="#logo-a" /></svg>
+    </a>
+    <a class="rdv" href="/rendez-vous" aria-label="Prendre rendez-vous" aria-current={actif === "rendez-vous" ? "page" : undefined}><span aria-hidden="true">Rendez-vous</span></a>
+    <button class="menu-plein__fermer" type="button" data-menu-fermer>
+      Fermer <img src="/menu/fermer.svg" width="12" height="12" alt="" />
+    </button>
+  </div>
+  <nav class="menu-plein__liens" aria-label="Menu">
+    {liensMenu.map((l) => (
+      <a class="menu-plein__lien" href={l.href} aria-current={actif === l.cle ? "page" : undefined} target={l.nouvelOnglet ? "_blank" : undefined} rel={l.nouvelOnglet ? "noopener" : undefined}>
+        {l.nom}{l.nouvelOnglet && <span class="sr-only"> (nouvel onglet)</span>}
+        <img src={actif === l.cle ? "/menu/fleche-jaune.svg" : "/menu/fleche-claire.svg"} width="28" height="28" alt="" />
+      </a>
+    ))}
+  </nav>
+  <ul class="menu-plein__bas" role="list">
+    <li><a href="https://www.instagram.com/amir.panahi.design/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (nouvel onglet)</span></a></li>
+    <li><a href="mailto:panahiamir335@gmail.com">E-mail</a></li>
+    <li class="menu-plein__droits">© 2026 Amir Panahi</li>
+  </ul>
+</dialog>
+
+<script>
+  // Menu plein écran : <dialog> en mode modal (focus gardé dedans, Échap ferme, le reste de la page est inerte).
+  const menu = document.querySelector<HTMLDialogElement>("#menu-plein-ecran");
+  const ouvrir = document.querySelector<HTMLButtonElement>("[data-menu-ouvrir]");
+  if (menu && ouvrir) {
+    ouvrir.addEventListener("click", () => {
+      menu.showModal();
+      ouvrir.setAttribute("aria-expanded", "true");
+    });
+    menu.querySelector("[data-menu-fermer]")?.addEventListener("click", () => menu.close());
+    menu.addEventListener("close", () => ouvrir.setAttribute("aria-expanded", "false"));
+    // passé en largeur PC, le menu mobile n'a plus de sens : on le ferme
+    // (le bouton Menu est alors masqué : le focus va sur le logo pour ne pas se perdre)
+    matchMedia("(min-width: 640px)").addEventListener("change", (e) => {
+      if (!e.matches || !menu.open) return;
+      menu.close();
+      document.querySelector<HTMLAnchorElement>(".header .marque")?.focus();
+    });
+  }
+</script>
+
+<style>
+  .header {
+    position: fixed; inset: 0 0 auto; z-index: 50;
+    display: flex; justify-content: center; align-items: center; gap: 8px;
+    height: 76px; padding: 0 16px;
+    pointer-events: none; /* seuls les boutons captent la souris, la page reste cliquable autour */
+  }
+  .header > * { pointer-events: auto; }
+
+  .marque {
+    display: grid; place-items: center; width: 38px; height: 38px;
+    background: var(--encre); color: var(--papier);
+    border: 1.5px solid var(--papier); border-radius: var(--rayon);
+  }
+  .marque svg { width: 31px; height: 28px; fill: currentColor; transition: transform .2s ease-out; }
+  .marque:hover svg { transform: rotate(-8deg) scale(1.06); }
+
+  .nav {
+    display: flex; align-items: center; gap: 20px;
+    height: 40px; padding: 0 22px; margin-top: 2px;
+    background: var(--encre); border-radius: var(--rayon);
+  }
+  .separateur { width: 1px; height: 14px; background: var(--papier); }
+  .lien {
+    position: relative; color: var(--papier); text-decoration: none;
+    font: 500 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase;
+    text-underline-offset: 6px; text-decoration-thickness: 2px;
+  }
+  .lien:hover, .lien:focus-visible, .lien[aria-current="page"] {
+    color: var(--jaune); text-decoration-line: underline; text-decoration-color: var(--magenta);
+  }
+  .lien--ondule:hover, .lien--ondule:focus-visible, .lien--ondule[aria-current="page"] { text-decoration-style: wavy; }
+  /* petit dessin qui apparaît sous le lien au survol */
+  .dessin {
+    position: absolute; left: 50%; top: calc(100% + 12px); width: 20px; height: 20px;
+    fill: none; stroke: var(--magenta); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    opacity: 0; transform: translate(-50%, -4px) rotate(-6deg);
+    transition: opacity .15s ease-out, transform .2s ease-out;
+    pointer-events: none;
+  }
+  .lien:hover .dessin, .lien:focus-visible .dessin { opacity: 1; transform: translate(-50%, 0) rotate(0); }
+
+  .rdv {
+    display: inline-flex; align-items: center; height: 38px; padding: 0 18px;
+    background: var(--jaune); color: var(--encre); text-decoration: none;
+    border: 2px solid var(--encre); border-radius: var(--rayon); box-shadow: 3px 3px 0 var(--magenta);
+    font: 600 12px/1 var(--f-texte); letter-spacing: .06em; text-transform: uppercase;
+    transition: transform .12s ease-out, box-shadow .12s ease-out;
+  }
+  .rdv:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--magenta); }
+  .rdv:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--magenta); }
+  .rdv__court { display: none; }
+
+  .menu {
+    display: none; align-items: center; gap: 10px; height: 34px; padding: 0 16px;
+    background: var(--encre); color: var(--papier); border: 0; border-radius: var(--rayon); cursor: pointer;
+    font: 500 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase;
+  }
+  .menu svg { width: 16px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+  /* Mobile (maquette 375) : logo à gauche, rendez-vous + menu à droite */
+  @media (max-width: 639px) {
+    .header { justify-content: flex-end; gap: 11px; height: 68px; }
+    .marque { position: absolute; left: 16px; top: 14px; width: 34px; height: 34px; border-color: var(--encre); }
+    .marque svg { width: 27px; height: 25px; }
+    .nav { display: none; }
+    .rdv { height: 34px; padding: 0 14px; }
+    .rdv__long { display: none; }
+    .rdv__court { display: inline; }
+    .menu { display: inline-flex; }
+  }
+
+  /* ---------- Menu plein écran (mobile) ---------- */
+  .menu-plein {
+    position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none;
+    margin: 0; padding: 0; border: 0;
+    display: none; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--encre); color: var(--papier);
+  }
+  .menu-plein[open] { display: flex; animation: menu-apparait .2s ease-out; }
+  .menu-plein::backdrop { background: var(--encre); }
+  @keyframes menu-apparait { from { opacity: 0; } }
+  :global(html:has(.menu-plein[open])) { overflow: hidden; }
+
+  .menu-plein__haut {
+    position: relative; flex: none;
+    display: flex; justify-content: flex-end; align-items: center; gap: 11px;
+    height: 68px; padding: 0 16px;
+  }
+  /* filet magenta sous le haut du menu */
+  .menu-plein__haut::after { content: ""; position: absolute; left: 0; right: 0; top: 64px; height: 3px; background: var(--magenta); }
+  .marque--menu { position: absolute; left: 16px; top: 14px; width: 34px; height: 34px; border-color: var(--encre); }
+  .marque--menu svg { width: 27px; height: 25px; }
+  .menu-plein .rdv { height: 34px; padding: 0 14px; }
+  .menu-plein__fermer {
+    display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 16px;
+    background: var(--papier); color: var(--encre); border: 0; border-radius: var(--rayon); cursor: pointer;
+    font: 500 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase;
+  }
+  .menu-plein__fermer img { width: 12px; height: 12px; }
+
+  .menu-plein__liens { display: flex; flex-direction: column; margin-top: 42px; padding: 0 16px; }
+  .menu-plein__lien {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 22px 0; border-bottom: 1px solid #f6f6f340;
+    color: var(--papier); text-decoration: none;
+    font: 400 34px / normal var(--f-titre);
+  }
+  .menu-plein__lien[aria-current="page"] { color: var(--jaune); }
+  .menu-plein__lien img { flex: none; width: 28px; height: 28px; transition: translate .15s ease-out; }
+  .menu-plein__lien:active img { translate: 4px 0; }
+
+  .menu-plein__bas {
+    display: flex; flex-direction: column; gap: 10px;
+    margin: auto 0 0; padding: 48px 16px 32px; list-style: none;
+    font: 500 12px / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase;
+  }
+  .menu-plein__bas a { color: var(--papier); text-decoration: none; }
+  .menu-plein__droits { font-size: 11px; opacity: .5; }
+  .menu-plein a:focus-visible, .menu-plein button:focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marque svg, .dessin, .rdv { transition: none; }
+    .menu-plein[open] { animation: none; }
+    .menu-plein__lien img { transition: none; }
+  }
+</style>

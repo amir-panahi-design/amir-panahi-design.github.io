@@ -1,0 +1,128 @@
+---
+// Section « Contact » (Figma : PC 161:222, mobile 161:251). Rendu 3D du carrefour en calques ;
+// le feu passe du rouge au vert quand on arrive sur la section (src/scripts/feu-contact.js).
+const calque = (nom: string) => ({
+  pc: `/contact/${nom}-pc-1280.webp 1280w, /contact/${nom}-pc-2560.webp 2560w`,
+  mo: `/contact/${nom}-mo.webp`,
+});
+const calques = ["sol", "feu-boitier", "feu-barre", "feu-rouge", "feu-vert"];
+
+interface Props {
+  /** couleur du papier déchiré : jaune sous la section du train (accueil), papier sous la page Projets */
+  papier?: "jaune" | "blanc";
+}
+const { papier = "jaune" } = Astro.props;
+const dechire = (format: "pc" | "mo") => (papier === "blanc" ? `/contact/dechire-papier-${format}.svg` : `/autres/dechire-${format}.svg`);
+---
+
+<section id="contact" class="contact" aria-labelledby="contact-titre">
+  <div class="contact__dechire contact__dechire--mo" aria-hidden="true"><img src={dechire("mo")} alt="" /></div>
+  <div class="contact__dechire contact__dechire--pc" aria-hidden="true"><img src={dechire("pc")} alt="" /></div>
+
+  <div class="contact__scene">
+    <div class="contact__rendu" aria-hidden="true">
+      {calques.map((nom) => (
+        <picture class={`contact__calque contact__calque--${nom}`}>
+          <source media="(min-width: 1100px)" srcset={calque(nom).pc} sizes="100vw" />
+          <img src={calque(nom).mo} alt="" loading="lazy" decoding="async" />
+        </picture>
+      ))}
+    </div>
+
+    <h2 id="contact-titre" class="contact__titre" data-apparait>On en<br />discute <span>?</span></h2>
+    <p class="contact__phrase" data-apparait style="--delai:.08s">Stage, projet ou simple question : je lis tout.</p>
+    <a class="contact__bouton" href="/rendez-vous" data-apparait style="--delai:.16s">Prendre rendez-vous</a>
+    <ul class="contact__liens" data-apparait style="--delai:.24s">
+      <li><a class="contact__mail" href="mailto:panahiamir335@gmail.com">panahiamir335@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/amir.panahi.design/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (nouvel onglet)</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  import "../scripts/feu-contact.js";
+</script>
+
+<style>
+  /* ===== Mobile (maquette 375 x 900) ===== */
+  .contact {
+    --u: calc(100cqw / 375);
+    position: relative; z-index: 4; /* le papier déchiré passe par-dessus la section du train */
+    container-type: inline-size;
+    overflow-x: clip; /* le papier déchiré retourné dépasse sur le côté */
+    background: var(--encre); color: var(--papier);
+  }
+  .contact__scene { position: relative; height: calc(900 * var(--u)); overflow: hidden; }
+  .contact__rendu, .contact__calque, .contact__calque img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .contact__calque img { object-fit: cover; }
+
+  /* feu : vert par défaut (sans JS, mouvement réduit) ; .attend = rouge tant qu'on n'est pas arrivé */
+  .contact__calque--feu-rouge { opacity: 0; }
+  .contact.attend .contact__calque--feu-rouge { opacity: 1; }
+  .contact.attend .contact__calque--feu-vert { opacity: 0; }
+  .contact.passe .contact__calque--feu-rouge { animation: eteint .5s steps(1, end) both; }
+  .contact.passe .contact__calque--feu-vert { animation: allume .5s steps(1, end) both; }
+  /* petit grésillement de lampe au changement */
+  @keyframes eteint { 0% { opacity: 1; } 20% { opacity: .4; } 40% { opacity: 1; } 60%, 100% { opacity: 0; } }
+  @keyframes allume { 0%, 50% { opacity: 0; } 70% { opacity: .6; } 80% { opacity: .2; } 100% { opacity: 1; } }
+
+  /* papier déchiré jaune qui tombe sur le bitume (même dessin que la section du train, retourné) */
+  .contact__dechire { position: absolute; left: 0; z-index: 2; width: 100%; rotate: 180deg; pointer-events: none; }
+  .contact__dechire img { position: absolute; display: block; max-width: none; inset: -0.98% -1.56% -27.71% -0.78%; width: auto; height: auto; }
+  .contact__dechire--mo { top: calc(-6 * var(--u)); height: calc(24.32 * var(--u)); }
+  .contact__dechire--mo img { width: calc(100% * 1.0234); height: calc(100% * 1.2869); }
+  .contact__dechire--pc { display: none; }
+
+  .contact__titre {
+    position: absolute; left: calc(44 * var(--u)); top: calc(127 * var(--u)); margin: 0;
+    font: 400 calc(54 * var(--u))/1 var(--f-titre); letter-spacing: -0.01em; white-space: nowrap;
+  }
+  .contact__titre span { color: var(--magenta); }
+  .contact__phrase {
+    position: absolute; left: calc(44 * var(--u)); top: calc(253 * var(--u)); width: calc(280 * var(--u)); margin: 0;
+    font: 400 max(14px, calc(16 * var(--u)))/1.6 var(--f-texte); opacity: .85;
+  }
+  .contact__bouton {
+    position: absolute; left: calc(44 * var(--u)); top: calc(335 * var(--u)); width: calc(275 * var(--u));
+    display: flex; align-items: center; justify-content: center;
+    padding: calc(13 * var(--u)) calc(14 * var(--u)); border-radius: 4px;
+    background: var(--jaune); color: var(--encre); box-shadow: calc(5 * var(--u)) calc(5 * var(--u)) 0 var(--magenta);
+    font: 600 max(11px, calc(13 * var(--u)))/1 var(--f-texte); letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+    transition: transform .15s ease-out, box-shadow .15s ease-out;
+  }
+  .contact__bouton:hover { transform: translate(-2px, -2px); box-shadow: calc(5 * var(--u) + 2px) calc(5 * var(--u) + 2px) 0 var(--magenta); }
+  .contact__bouton:active { transform: translate(2px, 2px); }
+  .contact__bouton:focus-visible { outline: 3px solid var(--papier); outline-offset: 4px; }
+  .contact__liens {
+    position: absolute; left: calc(44 * var(--u)); top: calc(408 * var(--u)); width: calc(280 * var(--u));
+    display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; margin: 0; padding: 0; list-style: none; /* petit téléphone : Instagram passe à la ligne */
+    font: 500 12px/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+  }
+  .contact__liens a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .contact__mail { text-transform: none; letter-spacing: 0.04em; } /* une adresse se lit en minuscules */
+
+  /* ===== PC (maquette 1280 x 820) : le rendu suit la largeur, les textes ne grossissent pas au-delà de la maquette ===== */
+  @media (min-width: 1100px) {
+    .contact { --ut: calc(100cqw / 1280); --u: min(1px, var(--ut)); }
+    .contact__scene { height: calc(820 * var(--ut)); }
+    .contact__dechire--mo { display: none; }
+    .contact__dechire--pc { display: block; top: calc(-20 * var(--ut)); height: calc(83 * var(--ut)); }
+    .contact__dechire--pc img { width: calc(100% * 1.0234); height: calc(100% * 1.2869); }
+    .contact__titre { left: calc(136 * var(--ut)); top: calc(217 * var(--ut)); font-size: calc(104 * var(--u)); }
+    .contact__phrase { left: calc(136 * var(--ut)); top: calc(217 * var(--ut) + 226 * var(--u)); width: calc(460 * var(--u)); font-size: 16px; }
+    .contact__bouton {
+      left: calc(136 * var(--ut)); top: calc(217 * var(--ut) + 282 * var(--u)); width: auto;
+      padding: calc(17 * var(--u)) calc(26 * var(--u)); font-size: max(13px, calc(15 * var(--u))); letter-spacing: 0.06em;
+      box-shadow: calc(6 * var(--u)) calc(6 * var(--u)) 0 var(--magenta);
+    }
+    .contact__bouton:hover { box-shadow: calc(6 * var(--u) + 2px) calc(6 * var(--u) + 2px) 0 var(--magenta); }
+    .contact__liens { left: calc(136 * var(--ut)); top: calc(217 * var(--ut) + 365 * var(--u)); width: auto; justify-content: flex-start; gap: 32px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact__bouton { transition: none; }
+    /* mouvement réduit activé en cours de route : feu vert fixe, sans grésillement */
+    .contact .contact__calque--feu-rouge { opacity: 0 !important; animation: none !important; }
+    .contact .contact__calque--feu-vert { opacity: 1 !important; animation: none !important; }
+  }
+</style>

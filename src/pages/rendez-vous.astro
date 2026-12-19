@@ -1,0 +1,203 @@
+---
+// Page « Prendre rendez-vous » (Figma PC 239:228, mobile 239:361).
+// Le site est statique (pas de serveur) : le formulaire prépare un e-mail dans la messagerie du visiteur.
+// shortcut: envoi par mailto, à remplacer par un service de formulaire si Amir en veut un (compte à créer).
+import Base from "../layouts/Base.astro";
+import PiedDePage from "../components/PiedDePage.astro";
+
+const EMAIL = "panahiamir335@gmail.com";
+const objets = ["Stage", "Projet", "Question"];
+---
+
+<Base titre="Prendre rendez-vous · Amir" description="Un stage, un projet, une question ? Propose un moment à Amir, il te répond rapidement." actif="rendez-vous">
+  <div class="rdv-page">
+    <div class="cadre">
+      <h1 class="titre" data-apparait>On se voit <span>?</span></h1>
+      <p class="phrase" data-apparait style="--delai:.06s">Un stage, un projet, une question ? Propose-moi un moment, je te réponds rapidement.</p>
+
+      <div class="corps">
+        <form class="billet" id="billet" action={`mailto:${EMAIL}`} method="post" enctype="text/plain" data-apparait style="--delai:.12s" aria-labelledby="billet-titre">
+          <div class="billet__bandeau">
+            <h2 id="billet-titre">Demande de rendez-vous</h2>
+            <p class="billet__numero" aria-hidden="true">Billet n° 001</p>
+          </div>
+          <div class="billet__champs">
+            <div class="ligne">
+              <div class="champ">
+                <label for="nom">Nom et prénom</label>
+                <input id="nom" name="nom" type="text" autocomplete="name" placeholder="Ton nom" required />
+              </div>
+              <div class="champ">
+                <label for="entreprise">Entreprise (facultatif)</label>
+                <input id="entreprise" name="entreprise" type="text" autocomplete="organization" placeholder="Ton entreprise ou ton école" />
+              </div>
+            </div>
+            <div class="ligne">
+              <div class="champ">
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="toi@entreprise.ch" required />
+              </div>
+              <div class="champ">
+                <label for="objet">Objet</label>
+                <select id="objet" name="objet">
+                  {objets.map((o) => <option>{o}</option>)}
+                </select>
+              </div>
+            </div>
+            <div class="champ">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Dis-moi en quelques lignes de quoi il s’agit." required></textarea>
+            </div>
+            <div class="envoi">
+              <button class="envoi__bouton" type="submit">Envoyer la demande</button>
+              <p class="envoi__note">Tes infos servent uniquement à te répondre. Elles ne sont ni revendues ni utilisées à d’autres fins.</p>
+            </div>
+            <p class="billet__statut" id="billet-statut" role="status"></p>
+          </div>
+        </form>
+
+        <section class="contacts" aria-labelledby="contacts-titre" data-apparait style="--delai:.18s">
+          <h2 id="contacts-titre" class="contacts__titre">Contact direct</h2>
+          <a class="carte" href={`mailto:${EMAIL}`}>
+            <span class="carte__icone"><img src="/rendez-vous/mail.svg" width="24" height="24" alt="" /></span>
+            <span class="carte__texte"><span class="carte__nom">E-mail</span><span class="carte__detail">{EMAIL}</span></span>
+            <img class="carte__fleche" src="/rendez-vous/fleche.svg" width="24" height="24" alt="" />
+          </a>
+          <a class="carte" href="https://www.instagram.com/amir.panahi.design/" target="_blank" rel="noopener">
+            <span class="carte__icone"><img src="/rendez-vous/insta.svg" width="24" height="24" alt="" /></span>
+            <span class="carte__texte"><span class="carte__nom">Instagram<span class="sr-only"> (nouvel onglet)</span></span><span class="carte__detail">@amir.panahi.design</span></span>
+            <img class="carte__fleche" src="/rendez-vous/fleche.svg" width="24" height="24" alt="" />
+          </a>
+        </section>
+      </div>
+    </div>
+  </div>
+  <PiedDePage slot="pied" />
+</Base>
+
+<script>
+  // Prépare l'e-mail dans la messagerie du visiteur, avec les champs remplis.
+  const form = document.querySelector<HTMLFormElement>("#billet");
+  const statut = document.querySelector<HTMLParagraphElement>("#billet-statut");
+  let dernierEnvoi = 0;
+  form?.addEventListener("input", (e) => (e.target as HTMLInputElement).setCustomValidity?.(""));
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    // un champ obligatoire rempli seulement d'espaces compte comme vide
+    for (const el of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[required], textarea[required]")) {
+      el.setCustomValidity(el.value.trim() || !el.value ? "" : "Ce champ est vide.");
+    }
+    if (!form.reportValidity()) return;
+    if (Date.now() - dernierEnvoi < 2000) return; // double clic : un seul brouillon
+    dernierEnvoi = Date.now();
+    const d = new FormData(form);
+    const champ = (n: string) => String(d.get(n) ?? "").trim();
+    const sujet = `Rendez-vous : ${champ("objet")} · ${champ("nom")}`;
+    const infos = [`Nom : ${champ("nom")}`, `E-mail : ${champ("email")}`];
+    if (champ("entreprise")) infos.splice(1, 0, `Entreprise : ${champ("entreprise")}`);
+    const corps = [champ("message"), "", ...infos].join("\n");
+    const adresse = form.getAttribute("action") ?? "";
+    location.href = `${adresse}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+    if (statut) statut.textContent = "Si ta messagerie s’est ouverte, vérifie ta demande puis envoie-la.";
+  });
+</script>
+
+<style>
+  .rdv-page {
+    container-type: inline-size;
+    --u: calc(100cqw / 375);
+    background: url("/autres/quadrille.png") 0 0 / 16px 16px repeat, var(--papier);
+    color: var(--encre);
+  }
+  .cadre { padding: 100px 16px 80px; }
+
+  .titre { margin: 0; font: 400 calc(52 * var(--u)) / calc(60 * var(--u)) var(--f-titre); white-space: nowrap; }
+  .titre span { color: var(--magenta); }
+  .phrase { margin: 12px 0 0; font: 600 16px / 1.4 var(--f-texte); }
+
+  .corps { display: flex; flex-direction: column; gap: 48px; margin-top: 32px; }
+
+  /* ---------- Billet (formulaire) ---------- */
+  .billet {
+    position: relative; background: var(--papier); border: 3px solid var(--encre); border-radius: 6px;
+    box-shadow: 6px 6px 0 var(--magenta); overflow: hidden;
+  }
+  .billet__bandeau {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 16px; background: var(--encre);
+    font: 500 13px / normal var(--f-mono); letter-spacing: .1em; text-transform: uppercase;
+  }
+  .billet__bandeau h2 { margin: 0; font: inherit; color: var(--jaune); }
+  .billet__numero { display: none; margin: 0; color: var(--papier); }
+  .billet__champs { display: flex; flex-direction: column; gap: 16px; padding: 20px 16px; }
+  .ligne { display: flex; flex-direction: column; gap: 16px; }
+  .champ { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+  .champ label { font: 500 11px / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .champ input, .champ select, .champ textarea {
+    width: 100%; height: 46px; padding: 0 12px 0 14px;
+    background: #fff; color: var(--encre); border: 2px solid var(--encre); border-radius: 4px;
+    font: 400 15px / normal var(--f-texte);
+  }
+  .champ ::placeholder { color: #707070; opacity: 1; }
+  .champ select {
+    appearance: none; cursor: pointer; padding-right: 40px;
+    background: #fff url("/rendez-vous/chevron.svg") right 12px center / 20px 20px no-repeat;
+  }
+  .champ textarea { height: 110px; padding-top: 12px; resize: vertical; }
+  .champ input:focus-visible, .champ select:focus-visible, .champ textarea:focus-visible { outline: 3px solid var(--magenta); outline-offset: 2px; }
+
+  .envoi { display: flex; flex-direction: column; gap: 12px; }
+  .envoi__bouton {
+    padding: 17px 26px; background: var(--jaune); color: var(--encre); border: 0; border-radius: 4px; cursor: pointer;
+    box-shadow: 6px 6px 0 var(--magenta);
+    font: 600 15px / 1 var(--f-texte); letter-spacing: .06em; text-transform: uppercase;
+    transition: translate .12s ease-out, box-shadow .12s ease-out;
+  }
+  .envoi__bouton:hover { translate: -1px -1px; box-shadow: 7px 7px 0 var(--magenta); }
+  .envoi__bouton:active { translate: 3px 3px; box-shadow: 3px 3px 0 var(--magenta); }
+  .envoi__bouton:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+  .envoi__note { margin: 0; font: 400 12px / normal var(--f-texte); color: #707070; }
+  .billet__statut { margin: 0; font: 600 14px / 1.4 var(--f-texte); }
+  /* vide : reste lisible par les lecteurs d'écran (pour annoncer le message), mais sans prendre de place */
+  .billet__statut:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* ---------- Cartes de contact ---------- */
+  .contacts { display: flex; flex-direction: column; gap: 16px; }
+  .contacts__titre { margin: 0; font: 500 12px / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .carte {
+    display: flex; align-items: center; gap: 16px; padding: 16px 20px 16px 16px;
+    background: var(--papier); color: var(--encre); text-decoration: none;
+    border: 2px solid var(--encre); border-radius: 6px; box-shadow: 4px 4px 0 var(--encre);
+    transition: box-shadow .15s ease-out, translate .15s ease-out;
+  }
+  .carte:hover, .carte:focus-visible { box-shadow: 6px 6px 0 var(--magenta); translate: -1px -1px; }
+  .carte:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+  .carte__icone { display: grid; place-items: center; flex: none; width: 48px; height: 48px; background: var(--jaune); border: 2px solid var(--encre); border-radius: 4px; }
+  .carte__texte { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+  .carte__nom { font: 600 18px / normal var(--f-texte); }
+  .carte__detail { font: 500 12px / normal var(--f-mono); color: #707070; overflow-wrap: anywhere; }
+  .carte__fleche { flex: none; transition: translate .15s ease-out; }
+  .carte:hover .carte__fleche { translate: 3px 0; }
+
+  /* ---------- PC (maquette 1280) ---------- */
+  @media (min-width: 1100px) {
+    .rdv-page { --u: min(1px, calc(100cqw / 1280)); }
+    .cadre { width: calc(1280 * var(--u)); margin-inline: auto; padding: 124px calc(80 * var(--u)) 110px; }
+    .titre { font-size: calc(96 * var(--u)); line-height: calc(110 * var(--u)); }
+    .phrase { margin-top: 20px; font-size: 20px; line-height: normal; }
+    .corps { display: grid; grid-template-columns: calc(400 * var(--u)) calc(660 * var(--u)); justify-content: space-between; align-items: start; gap: 0; margin-top: 64px; }
+    .contacts { grid-column: 1; grid-row: 1; }
+    .billet { grid-column: 2; grid-row: 1; box-shadow: 10px 10px 0 var(--magenta); }
+    .billet__bandeau { padding: 16px 32px; }
+    .billet__numero { display: block; }
+    .billet__champs { gap: 20px; padding: 28px 32px 32px; }
+    .ligne { flex-direction: row; gap: 20px; }
+    .champ textarea { height: 130px; }
+    .envoi { flex-direction: row; align-items: center; gap: 24px; }
+    .envoi__bouton { flex: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .envoi__bouton, .carte, .carte__fleche { transition: none; }
+  }
+</style>

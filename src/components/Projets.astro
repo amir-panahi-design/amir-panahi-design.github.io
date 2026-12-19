@@ -1,0 +1,430 @@
+---
+// Section « Projets » (Figma : PC 136:189, mobile 136:234). Pour l'instant : la carte 01 Kamakura.
+// Planches : centre du cadre Figma recalculé en coin haut-gauche (x, y), taille (w, h), rotation (r),
+// assombrissement de profondeur (o). Ordre = profondeur : la dernière est devant (la couverture, agrandie : c'est la place de devant du tour). Suffixe m = mobile ; sans valeurs mobiles, la planche est cachée sur mobile.
+const planches = [
+  { nom: "manger", alt: "Double page « Manger et boire »", x: 58.05, y: 75.10, w: 300, h: 213, r: 6, o: 0.22 },
+  { nom: "incontournables", alt: "Double page « Les incontournables »", x: 187.26, y: 146.10, w: 320, h: 227, r: 6, o: 0.16 },
+  { nom: "samourais", alt: "Double page « La capitale des samouraïs »", x: 326.48, y: 217.11, w: 340, h: 241, r: 6, o: 0.10 },
+  { nom: "sommaire", alt: "Double page du sommaire", x: 465.69, y: 288.12, w: 360, h: 255, r: 6, o: 0.05,
+    mo: { x: 125.43, y: 32.45, w: 200, h: 142, r: 5, o: 0.08 } },
+  { nom: "fiction", alt: "Double page « De la fiction à la réalité »", x: 215.48, y: 371.05, w: 560, h: 397, r: 4, o: 0,
+    mo: { x: 47.16, y: 120.98, w: 264, h: 187, r: 4, o: 0 } },
+  { nom: "couverture", alt: "Couverture de la brochure Kamakura", x: 105, y: 298, w: 390, h: 555, r: 7, o: 0, seule: true,
+    mo: { x: 47, y: 143, w: 186, h: 265, r: 6, o: 0 } },
+];
+
+// Carte 02 DOIT GYM (Figma : PC 148:222, mobile 148:236) : frise « Du texte au logo »
+const etapes = [
+  { numero: "01 · Le départ", texte: "Le nom, en texte simple.", alt: "Le nom DOIT GYM écrit en lettres simples" },
+  { numero: "02 · L'idée", texte: "Le O devient un disque de poids.", alt: "Le O de DOIT remplacé par un disque de poids" },
+  { numero: "03 · Le réglage", texte: "Un contour pour tous les fonds.", alt: "Le logo sur fond bleu, sans puis avec contour" },
+  { numero: "04 · Le résultat", texte: "Logo, symbole et icône d'app.", alt: "Le logo final, son symbole et l'icône d'app" },
+];
+
+// Carte 03 Reborn (Figma : PC 144:222, mobile 144:239) : planche de cases manga. Géométrie PC (x, y, w, h), suffixe m = mobile.
+// tailles = largeurs des fichiers WebP (nom-taille.webp) ; sans tailles, un seul fichier nom.webp.
+const cases = [
+  { nom: "portrait", alt: "Reborn : portrait du personnage principal, avec le titre", tailles: [880, 1760],
+    x: 40, y: 70, w: 880, h: 611, xm: 20, ym: 24, wm: 335, hm: 233 },
+  { nom: "img1813", alt: "Reborn : un personnage pose la main sur un autre, vu d'en bas", tailles: [600, 1200],
+    x: 40, y: 697, w: 592, h: 411, xm: 20, ym: 267, wm: 335, hm: 233 },
+  { nom: "carte", alt: "Reborn : carte du monde, an 764", tailles: [600, 1200],
+    x: 648, y: 697, w: 592, h: 343, xm: 20, ym: 510, wm: 335, hm: 193 },
+  { nom: "img1815", alt: "Reborn : un personnage sur un balcon", tailles: [600, 1200],
+    x: 40, y: 1124, w: 471, h: 327, xm: 20, ym: 721, wm: 163, hm: 113 },
+  { nom: "img1821", alt: "Reborn : deux personnages face à face", tailles: [600, 1200],
+    x: 527, y: 1124, w: 422, h: 327, xm: 193, ym: 721, wm: 163, hm: 113 },
+  { nom: "img1817", alt: "Reborn : études d'un boxeur, en pied et de face",
+    x: 967, y: 1056, w: 273, h: 395, xm: 20, ym: 844, wm: 163, hm: 234 },
+];
+const geo = (c) => ["x", "y", "w", "h", "xm", "ym", "wm", "hm"].map((k) => `--${k}:${c[k]}`).join(";");
+
+const style = (p) => {
+  const v = { x: p.x, y: p.y, w: p.w, h: p.h, r: `${p.r}deg`, o: p.o };
+  if (p.mo) for (const [k, val] of Object.entries(p.mo)) v[`${k}m`] = k === "r" ? `${val}deg` : val;
+  return Object.entries(v).map(([k, val]) => `--${k}:${val}`).join(";");
+};
+---
+
+<section id="projets" class="projets" aria-labelledby="projets-titre">
+  <svg class="vague vague--pc" viewBox="0 -10 1280 90" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#fff" transform="translate(0 -10)" d="M0 44C200 20 380 8 560 16C740 24 880 34 1040 22C1200 10 1220 8 1280 14V80H0V44Z" />
+    <path fill="#32aae6" d="M0 44C200 20 380 8 560 16C740 24 880 34 1040 22C1200 10 1220 8 1280 14V80H0V44Z" />
+  </svg>
+  <svg class="vague vague--mo" viewBox="0 -7 375 57" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#fff" transform="translate(0 -7)" d="M0 34C60 20 130 10 200 14C270 18 320 24 375 12V50H0V34Z" />
+    <path fill="#32aae6" d="M0 34C60 20 130 10 200 14C270 18 320 24 375 12V50H0V34Z" />
+  </svg>
+
+  <article id="kamakura" class="projet projet--kamakura" aria-labelledby="projet-kamakura">
+    <div class="projet__collant">
+    <div class="projet__scene">
+      <h2 id="projets-titre" class="projets__titre" data-apparait>Projets</h2>
+
+      <div class="cascade">
+        {planches.map((p, i) => (
+          <div class:list={["feuille", { "feuille--pc": !p.mo, "feuille--seule": p.seule }]} style={style(p)}>
+            <div class="feuille__page" data-apparait style={`--delai:${(0.06 * i).toFixed(2)}s`}>
+              <div class="feuille__papier">
+                <img src={`/projets/kamakura/${p.nom}.webp`} alt={p.alt} loading="lazy" decoding="async" />
+                <span class="feuille__reflet" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="projet__infos">
+        <p class="projet__numero" aria-hidden="true" data-apparait>01</p>
+        <h3 id="projet-kamakura" class="projet__nom" data-apparait style="--delai:.08s">Kamakura</h3>
+        <p class="projet__type" data-apparait style="--delai:.16s">Brochure A5 · InDesign · 2026</p>
+        <div class="projet__bouton" data-apparait style="--delai:.24s">
+          <a class="cta" href="/projets/kamakura">Voir le projet<span class="sr-only"> Kamakura</span></a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </article>
+
+  <article id="doit-gym" class="projet projet--doit" aria-labelledby="projet-doit">
+    <!-- coupe en biais qui passe devant le bas de la carte Kamakura (+ 1 px de raccord sous la ligne) -->
+    <svg class="doit-coupe doit-coupe--pc" viewBox="0 0 1280 94" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#228957" d="M0 70L1280 10V94H0Z" />
+      <path fill="#0e1a40" d="M0 84L1280 24V94H0Z" />
+    </svg>
+    <svg class="doit-coupe doit-coupe--mo" viewBox="0 0 375 40" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#228957" d="M0 30L375 4V40H0Z" />
+      <path fill="#0e1a40" d="M0 37L375 11V40H0Z" />
+    </svg>
+
+    <div class="projet__scene">
+      <img class="doit__ecrans" data-apparait
+        src="/projets/doit-gym/maquettes-820.webp"
+        srcset="/projets/doit-gym/maquettes-820.webp 820w, /projets/doit-gym/maquettes-1640.webp 1640w"
+        sizes="(min-width: 1100px) min(820px, 64vw), min(455px, 95vw)"
+        width="820" height="667" loading="lazy" decoding="async"
+        alt="Le site DOIT GYM affiché sur un MacBook et un iPhone" />
+
+      <div class="projet__infos">
+        <p class="projet__numero" aria-hidden="true" data-apparait>02</p>
+        <h3 id="projet-doit" class="projet__nom" data-apparait style="--delai:.08s">DOIT GYM</h3>
+        <p class="projet__type" data-apparait style="--delai:.16s">Site web · Figma + HTML/CSS/JS · 2026</p>
+        <div class="projet__bouton" data-apparait style="--delai:.24s">
+          <a class="cta cta--clair" href="/projets/doit-gym">Voir le projet<span class="sr-only"> DOIT GYM</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="frise">
+      <h4 class="frise__titre" data-apparait>Du texte au logo</h4>
+      <ol class="frise__etapes">
+        {etapes.map((e, i) => (
+          <li class="doit-etape" data-apparait style={`--delai:${(0.08 * i).toFixed(2)}s`}>
+            <img class="doit-etape__image" src={`/projets/doit-gym/etape${i + 1}.webp`} alt={e.alt} width="600" height="380" loading="lazy" decoding="async" />
+            <p class="doit-etape__numero">{e.numero}</p>
+            <p class="doit-etape__texte">{e.texte}</p>
+            {i < etapes.length - 1 && (
+              <svg class="doit-etape__fleche" viewBox="0 0 24 16" aria-hidden="true">
+                <path d="M1 8H21M15 2L22 8L15 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </article>
+
+  <article id="reborn" class="projet projet--reborn" aria-labelledby="projet-reborn">
+    <!-- trait de case en biais qui passe devant le bas de la carte DOIT GYM -->
+    <svg class="reborn-trait reborn-trait--pc" viewBox="0 0 1280 70" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#f6f6f3" d="M0 8L1280 58V70H0Z" />
+      <path d="M0 8L1280 58" stroke="#111" stroke-width="8" />
+    </svg>
+    <svg class="reborn-trait reborn-trait--mo" viewBox="0 0 375 40" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#f6f6f3" d="M0 6L375 30V40H0Z" />
+      <path d="M0 6L375 30" stroke="#111" stroke-width="5" />
+    </svg>
+
+    <img class="reborn__trame" src="/projets/reborn/trame.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+
+    <div class="projet__scene">
+
+      {cases.map((c, i) => (
+        <div class:list={["reborn-case", `reborn-case--${c.nom}`]} style={`${geo(c)};--delai:${(0.06 * i).toFixed(2)}s`} data-apparait>
+          <img
+            src={c.tailles ? `/projets/reborn/${c.nom}-${c.tailles[0]}.webp` : `/projets/reborn/${c.nom}.webp`}
+            srcset={c.tailles?.map((t) => `/projets/reborn/${c.nom}-${t}.webp ${t}w`).join(", ")}
+            sizes={c.tailles && `(min-width: 1100px) min(${c.w}px, ${(c.w / 12.8).toFixed(0)}vw), min(${Math.round(c.wm * 1.28)}px, ${(c.wm / 3.75).toFixed(0)}vw)`}
+            alt={c.alt} loading="lazy" decoding="async" />
+          {c.nom === "portrait" && (
+            <video class="reborn__timelapse" src="/projets/reborn/timelapse.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          )}
+        </div>
+      ))}
+
+      <p class="reborn__encadre" data-apparait style="--delai:.3s">Tome 1 · Black Hand</p>
+
+      <img class="reborn__tomes" src="/projets/reborn/tomes.webp" alt="Les tomes de Reborn, en rendu 3D" width="600" height="596" loading="lazy" decoding="async" data-apparait />
+
+      <div class="projet__infos">
+        <p class="projet__numero" aria-hidden="true" data-apparait>03</p>
+        <h3 id="projet-reborn" class="projet__nom" data-apparait style="--delai:.08s">Reborn</h3>
+        <p class="projet__type" data-apparait style="--delai:.16s">Manga · Univers original · Procreate</p>
+        <div class="projet__bouton" data-apparait style="--delai:.24s">
+          <a class="cta" href="/projets/reborn">Voir le projet<span class="sr-only"> Reborn</span></a>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<style>
+  .projets {
+    /* hauteur de la bande où la vague passe devant le bas de l'« À propos » (en % de la largeur) */
+    --bande: min(61.44px, 12.8%);
+    position: relative; z-index: 2;
+    margin-top: calc(-1 * var(--bande));
+    padding-top: var(--bande);
+    container-type: inline-size;
+  }
+  .vague { position: absolute; left: 0; width: 100%; max-width: none; pointer-events: none; }
+  .vague--pc { display: none; }
+  .vague--mo { --v: min(1.28px, 100cqw / 375); top: calc(-7 * var(--v)); height: calc(57 * var(--v)); }
+
+  /* ===== Mobile (maquette 375, colonne plafonnée à 480) ===== */
+  .projet {
+    /* la carte rétrécit si l'écran est peu haut, pour tenir entière pendant l'épinglage */
+    --u: min(1.28px, 100cqw / 375, 100svh / 780);
+    --hs: calc(780 * var(--u)); /* hauteur de la carte */
+    --tour: 160svh;             /* défilement pendant lequel la carte reste épinglée */
+    background: linear-gradient(#32aae6, #0a7ac4);
+    overflow-x: clip;
+  }
+  /* épinglage : posé par src/scripts/tour-planches.js (pas sans JS, pas si le mouvement est réduit) */
+  .projet.tourne { height: calc(var(--hs) + var(--tour)); }
+  .projet.tourne .projet__collant {
+    position: sticky;
+    top: calc((100svh - var(--hs)) / 2);
+  }
+  .projet__scene { position: relative; width: calc(375 * var(--u)); height: calc(780 * var(--u)); margin: 0 auto; }
+
+  .projets__titre {
+    position: absolute; left: calc(20 * var(--u)); top: calc(28 * var(--u)); margin: 0;
+    font: 400 calc(56 * var(--u))/1 var(--f-titre); letter-spacing: -0.02em; color: #fff; white-space: nowrap;
+  }
+
+  .cascade { position: absolute; left: 0; top: calc(100 * var(--u)); width: 100%; height: calc(392 * var(--u)); }
+  .feuille {
+    position: absolute;
+    left: calc(var(--xm) * var(--u)); top: calc(var(--ym) * var(--u));
+    width: calc(var(--wm) * var(--u)); height: calc(var(--hm) * var(--u));
+    /* place dans la pile pendant le tour (valeurs posées par le script, en unités de maquette) */
+    translate: calc(var(--tx, 0) * var(--u)) calc(var(--ty, 0) * var(--u));
+    scale: var(--s, 1);
+    rotate: var(--rr, var(--rm));
+    z-index: var(--z, auto);
+    opacity: var(--op, 1);
+    /* pas de transition ici : le lissage est fait par src/scripts/tour-planches.js, sur le trajet et avec l'ordre de pile */
+    --ombre: 0 calc(3 * var(--u)) calc(5 * var(--u)) #00000059, 0 calc(14 * var(--u)) calc(24 * var(--u)) #00000080,
+             0 calc(3 * var(--u)) 0 #a8a8a1, 0 calc(1.5 * var(--u)) 0 #dbdbd4;
+  }
+  .feuille--pc { display: none; }
+  .feuille__page { width: 100%; height: 100%; }
+  .feuille__papier {
+    position: relative; width: 100%; height: 100%; overflow: hidden; background: #f5f5f2; box-shadow: var(--ombre);
+    transition: scale .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s cubic-bezier(.22, 1, .36, 1);
+  }
+  .feuille__papier img { width: 100%; height: 100%; object-fit: cover; }
+  /* reflet de lumière qui glisse au survol */
+  .feuille__reflet {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(105deg, #fff0 35%, #ffffff47 50%, #fff0 65%);
+    translate: -120% 0; transition: translate .8s cubic-bezier(.22, 1, .36, 1);
+  }
+  /* pli central et reflet du papier (pas sur la couverture seule) */
+  .feuille__papier::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(90deg, #0000 30%, #ffffff2e 47%, #0000 50%, #ffffff1f 53%, #0000 70%),
+      linear-gradient(90deg, #0000002e 0%, #0000 6%, #0000 40%, #00000038 47%, #0000008c 49.5%, #000000a6 50%, #0000008c 50.5%, #00000038 53%, #0000 60%, #0000 94%, #0000002e 100%);
+  }
+  .feuille--seule .feuille__papier::before { content: none; }
+  /* assombrissement des planches du fond */
+  .feuille__papier::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: #050d1f; opacity: var(--oo, var(--om, 0));
+  }
+
+  .projet__infos { position: absolute; left: calc(20 * var(--u)); top: calc(516 * var(--u)); width: calc(243 * var(--u)); display: flex; flex-direction: column; gap: calc(12 * var(--u)); }
+  .projet__numero { margin: 0; font: 400 calc(72 * var(--u))/0.9 var(--f-titre); color: #fff; }
+  .projet__nom { margin: 0; font: 400 calc(36 * var(--u))/1 var(--f-titre); letter-spacing: -0.01em; color: var(--encre); }
+  .projet__type { margin: 0; font: 500 max(11px, calc(12 * var(--u)))/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--encre); white-space: nowrap; }
+  .projet__bouton { margin-top: calc(20 * var(--u)); } /* espace Figma (8) + gap */
+
+  .cta {
+    display: flex; align-items: center; justify-content: center;
+    padding: 13px 14px; border-radius: 4px;
+    background: var(--encre); color: var(--papier); box-shadow: 4px 4px 0 var(--magenta);
+    font: 600 13px/1 var(--f-texte); letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+    transition: transform .15s ease-out, box-shadow .15s ease-out;
+  }
+  .cta:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--magenta); }
+  .cta:active { transform: translate(2px, 2px); }
+  .cta--clair { background: var(--papier); color: var(--encre); }
+
+  /* ----- Carte 02 DOIT GYM (pas épinglée) ----- */
+  .projet.projet--doit {
+    --u: min(1.28px, 100cqw / 375);
+    --vert-doit: #2eb873;
+    position: relative; z-index: 1; /* la coupe passe devant le bas de la carte Kamakura */
+    overflow-x: visible;
+    background: linear-gradient(#0e1a40, #20378a);
+    padding-bottom: calc(56 * var(--u));
+  }
+  .doit-coupe { position: absolute; left: 0; width: 100%; max-width: none; pointer-events: none; }
+  .doit-coupe--pc { display: none; }
+  .doit-coupe--mo { top: calc(-38 * var(--u)); height: calc(40 * var(--u)); }
+  .projet--doit .projet__scene { height: calc(589 * var(--u)); }
+  .doit__ecrans {
+    position: absolute; left: calc(10 * var(--u)); top: calc(24 * var(--u));
+    width: calc(355 * var(--u)); height: auto;
+  }
+  .projet--doit .projet__infos { top: calc(333 * var(--u)); width: calc(310 * var(--u)); }
+  .projet--doit .projet__numero { color: var(--vert-doit); }
+  .projet--doit .projet__nom, .projet--doit .projet__type { color: var(--papier); }
+
+  .frise { width: calc(335 * var(--u)); margin: 0 auto; color: var(--papier); }
+  .frise__titre { margin: 0; font: 400 calc(20 * var(--u))/1.1 var(--f-titre); }
+  .frise__etapes {
+    list-style: none; margin: calc(16 * var(--u)) 0 0; padding: 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: calc(16 * var(--u)) calc(13 * var(--u));
+  }
+  .doit-etape { position: relative; }
+  .doit-etape__image { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .doit-etape__numero {
+    margin: calc(14 * var(--u)) 0 0;
+    font: 500 max(11px, calc(12 * var(--u)))/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--vert-doit);
+  }
+  .doit-etape__texte { margin: calc(6 * var(--u)) 0 0; font: 400 max(13px, calc(15 * var(--u)))/1.6 var(--f-texte); }
+  .doit-etape__fleche { display: none; }
+
+  /* ----- Carte 03 Reborn (pas épinglée) ----- */
+  .projet.projet--reborn {
+    --u: min(1.28px, 100cqw / 375);
+    position: relative; z-index: 1; /* le trait de case passe devant le bas de la carte DOIT GYM */
+    overflow-x: visible;
+    background: var(--papier);
+  }
+  .reborn-trait { position: absolute; left: 0; width: 100%; max-width: none; pointer-events: none; }
+  .reborn-trait--pc { display: none; }
+  .reborn-trait--mo { top: calc(-34 * var(--u)); height: calc(40 * var(--u)); }
+  .reborn__trame { position: absolute; left: 0; top: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; pointer-events: none; }
+  .projet--reborn .projet__scene { height: calc(1402 * var(--u)); }
+
+  .reborn-case {
+    position: absolute;
+    left: calc(var(--xm) * var(--u)); top: calc(var(--ym) * var(--u));
+    width: calc(var(--wm) * var(--u)); height: calc(var(--hm) * var(--u));
+    border: calc(4 * var(--u)) solid var(--encre); background: var(--encre); overflow: hidden;
+  }
+  .reborn-case img, .reborn__timelapse { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* timelapse : visible seulement quand il joue (src/scripts/reborn-timelapse.js) */
+  .reborn__timelapse { opacity: 0; transition: opacity .3s ease-out; }
+  .reborn-case.joue .reborn__timelapse { opacity: 1; }
+  .reborn__encadre { display: none; }
+  .reborn__tomes { position: absolute; left: calc(193 * var(--u)); top: calc(881 * var(--u)); width: calc(163 * var(--u)); height: auto; }
+  .projet--reborn .projet__infos { top: calc(1138 * var(--u)); width: calc(302 * var(--u)); }
+  .projet--reborn .projet__numero { color: var(--encre); }
+
+  /* ===== PC (maquette 1280) ===== */
+  @media (min-width: 1100px) {
+    .projets { --bande: min(78px, 6.09375%); }
+    .vague--mo { display: none; }
+    .vague--pc { --v: min(1px, 100cqw / 1280); display: block; top: calc(-10 * var(--v)); height: calc(90 * var(--v)); }
+
+    .projet { --u: min(1px, 100cqw / 1280, 100svh / 1040); --hs: calc(1040 * var(--u)); --tour: 280svh; }
+    .projet__scene { width: calc(1280 * var(--u)); height: calc(1040 * var(--u)); }
+
+    .projets__titre { left: calc(40 * var(--u)); top: calc(40 * var(--u)); font-size: calc(96 * var(--u)); }
+
+    .cascade { top: calc(140 * var(--u)); width: calc(860 * var(--u)); height: calc(800 * var(--u)); }
+    .feuille {
+      left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
+      width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
+      rotate: var(--rr, var(--r));
+      --ombre: 0 calc(6 * var(--u)) calc(8 * var(--u)) #00000059, 0 calc(24 * var(--u)) calc(40 * var(--u)) #00000080,
+               0 calc(4 * var(--u)) 0 #a8a8a1, 0 calc(2 * var(--u)) 0 #dbdbd4;
+      --ombre-survol: 0 calc(12 * var(--u)) calc(16 * var(--u)) #0000004d, 0 calc(38 * var(--u)) calc(60 * var(--u)) #0000008c,
+               0 calc(4 * var(--u)) 0 #a8a8a1, 0 calc(2 * var(--u)) 0 #dbdbd4;
+    }
+    .feuille--pc { display: block; }
+    .feuille__papier::after { opacity: var(--oo, var(--o)); }
+
+    .projet__infos { left: calc(900 * var(--u)); top: calc(386 * var(--u)); width: auto; gap: calc(18 * var(--u)); }
+    .projet__numero { font-size: calc(120 * var(--u)); }
+    .projet__nom { font-size: calc(56 * var(--u)); }
+    .projet__type { font-size: 12px; }
+    .projet__bouton { margin-top: calc(30 * var(--u)); align-self: flex-start; }
+    .cta { padding: 17px 26px; font-size: 15px; letter-spacing: 0.06em; box-shadow: 5px 5px 0 var(--magenta); }
+    .cta:hover { box-shadow: 7px 7px 0 var(--magenta); }
+
+    .projet.projet--doit { --u: min(1px, 100cqw / 1280); padding-bottom: calc(117 * var(--u)); }
+    .doit-coupe--mo { display: none; }
+    .doit-coupe--pc { display: block; top: calc(-93 * var(--u)); height: calc(94 * var(--u)); }
+    .projet--doit .projet__scene { height: calc(817 * var(--u)); }
+    .doit__ecrans { left: calc(40 * var(--u)); top: calc(110 * var(--u)); width: calc(820 * var(--u)); }
+    .projet--doit .projet__infos { left: calc(890 * var(--u)); top: calc(289 * var(--u)); width: auto; }
+
+    .frise { width: calc(1200 * var(--u)); }
+    .frise__titre { font-size: calc(30 * var(--u)); }
+    .frise__etapes { margin-top: calc(24 * var(--u)); grid-template-columns: repeat(4, 1fr); gap: calc(40 * var(--u)); }
+    .doit-etape__numero { margin-top: calc(14 * var(--u)); font-size: 13px; letter-spacing: 0.12em; }
+    .doit-etape__texte { font-size: max(14px, calc(16 * var(--u))); }
+    .projet.projet--reborn { --u: min(1px, 100cqw / 1280); }
+    .reborn-trait--mo { display: none; }
+    .reborn-trait--pc { display: block; top: calc(-60 * var(--u)); height: calc(70 * var(--u)); }
+    .reborn__trame { top: calc(10 * var(--u)); height: calc(1511 * var(--u)); }
+    .projet--reborn .projet__scene { height: calc(1559 * var(--u)); }
+    .reborn-case {
+      left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
+      width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
+      border-width: calc(6 * var(--u));
+    }
+    .reborn__encadre {
+      display: flex; align-items: center; justify-content: center; margin: 0;
+      position: absolute; left: calc(648 * var(--u)); top: calc(1056 * var(--u));
+      width: calc(303 * var(--u)); height: calc(52 * var(--u));
+      background: #fff; border: calc(6 * var(--u)) solid var(--encre);
+      font: 500 12px/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--encre); white-space: nowrap;
+    }
+    .reborn__tomes { left: calc(944 * var(--u)); top: calc(60 * var(--u)); width: calc(296 * var(--u)); }
+    .projet--reborn .projet__infos { left: calc(944 * var(--u)); top: calc(372 * var(--u)); width: auto; }
+    /* la ligne d'infos part de 944 : à 12 px fixes elle dépasserait de l'écran sous 1280 px de large */
+    .projet--reborn .projet__type { font-size: max(10px, calc(12 * var(--u))); }
+    .projet--reborn .projet__bouton { margin-top: 0; } /* pas d'espace en plus dans la maquette PC */
+
+    /* flèche entre deux étapes, centrée sur la hauteur de l'image (171 / 2) */
+    .doit-etape__fleche {
+      display: block; position: absolute;
+      left: calc(100% + 8 * var(--u)); top: calc(85.5 * var(--u) - 8 * var(--u));
+      width: calc(24 * var(--u)); height: calc(16 * var(--u)); color: var(--vert-doit);
+    }
+
+    /* survol : la planche grandit un peu et se soulève, un reflet glisse ; elle garde sa place dans la pile */
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .feuille:hover .feuille__papier { scale: 1.04; box-shadow: var(--ombre-survol); }
+      .feuille:hover .feuille__reflet { translate: 120% 0; }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .feuille, .feuille__papier, .feuille__papier::after, .feuille__reflet, .cta { transition: none !important; }
+    .reborn__timelapse { display: none; }
+  }
+</style>
+
+<script>
+  import "../scripts/tour-planches.js";
+  import "../scripts/reborn-timelapse.js";
+</script>

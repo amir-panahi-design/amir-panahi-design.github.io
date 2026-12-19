@@ -1,0 +1,301 @@
+---
+// Page projet Jeu Roblox (étude de cas) : Figma PC 270:242, mobile 272:244.
+import Base from "../../layouts/Base.astro";
+import PiedDePage from "../../components/PiedDePage.astro";
+
+const infos = [
+  ["Année", "2026"],
+  ["Cadre", "Commande · créateur Roblox"],
+  ["Outils", "Blender · Clip Studio · Illustrator · InDesign"],
+];
+const miniature = {
+  src: "/tous-projets/roblox-miniature-600.webp",
+  srcset: "/tous-projets/roblox-miniature-600.webp 600w, /tous-projets/roblox-miniature-1200.webp 1200w",
+};
+---
+
+<Base titre="Jeu Roblox · visuels de jeu · Amir" actif="projets">
+  <div class="roblox">
+    <header class="haut">
+      <picture class="haut__lave">
+        <source media="(min-width: 1100px)" srcset="/roblox/lave-pc-1280.webp 1280w, /roblox/lave-pc-2560.webp 2560w" sizes="1280px" />
+        <img src="/roblox/lave-mobile-750.webp" width="750" height="1546" alt="" fetchpriority="high" />
+      </picture>
+      <picture class="haut__bord">
+        <source media="(min-width: 1100px)" srcset="/roblox/bord-pc.svg" />
+        <img src="/roblox/bord-mo.svg" width="375" height="33" alt="" />
+      </picture>
+      <div class="cadre haut__cadre">
+      <a class="retour" href="/projets"><img src="/roblox/retour.svg" width="18" height="18" alt="" />Tous les projets</a>
+      <img
+        class="haut__miniature"
+        src={miniature.src} srcset={miniature.srcset}
+        sizes="(min-width: 1100px) 600px, 90vw"
+        width="1200" height="675"
+        alt="Miniature finale du jeu « Lift, Run and Hatch » : le personnage soulève un œuf violet devant une créature de lave"
+      />
+      <div class="haut__texte">
+        <h1 class="haut__titre">Train yourself to grab an egg</h1>
+        <p class="haut__chapo">Un jeu Roblox pour lequel on m’a demandé de créer les visuels : deux grandes images et l’icône.</p>
+        <dl class="haut__infos">
+          {infos.map(([cle, valeur]) => (
+            <div class="info"><dt>{cle}</dt><dd>{valeur}</dd></div>
+          ))}
+        </dl>
+      </div>
+      </div>
+    </header>
+
+    <section class="cadre partie partie--brief" aria-labelledby="t-brief">
+      <div class="partie__texte">
+        <h2 id="t-brief" class="partie__titre" data-apparait>Le brief</h2>
+        <p class="partie__accroche" data-apparait>Un créateur voulait les images de son jeu.</p>
+        <p class="partie__corps" data-apparait>On s’entraîne pour soulever des œufs géants, on fuit un monstre et on collectionne des animaux.</p>
+      </div>
+      <div class="commande" data-apparait style="--delai:.1s">
+        <p class="commande__etiquette">La commande</p>
+        <p class="commande__chiffre">3</p>
+        <p class="commande__texte">visuels : deux grandes images pour la page du jeu et une icône carrée.</p>
+      </div>
+    </section>
+
+    <section class="cadre partie" aria-labelledby="t-miniature">
+      <h2 id="t-miniature" class="partie__titre" data-apparait>La miniature</h2>
+      <p class="partie__accroche" data-apparait>Du rendu 3D à l’image finale, en trois étapes.</p>
+      <p class="partie__corps" data-apparait>La scène est montée dans Blender avec l’IA, sur ma direction, puis tout le reste se fait à la main.</p>
+      <div class="etapes">
+        <figure class="etape" data-apparait>
+          <img src="/roblox/miniature-rendu-600.webp" srcset="/roblox/miniature-rendu-600.webp 600w, /roblox/miniature-rendu-1000.webp 1000w" sizes="(min-width: 1100px) 488px, 92vw" width="1000" height="563" alt="Rendu Blender brut de la scène : le personnage, l’œuf et la créature de lave, sans effets" loading="lazy" decoding="async" />
+          <figcaption><span class="etape__nom">A · Rendu Blender</span><span class="etape__texte">Scène 3D montée avec l’IA, sur ma direction.</span></figcaption>
+        </figure>
+        <img class="etapes__fleche" src="/roblox/fleche-etape.svg" width="24" height="24" alt="" />
+        <figure class="etape" data-apparait style="--delai:.08s">
+          <img src="/roblox/miniature-retouche-600.webp" srcset="/roblox/miniature-retouche-600.webp 600w, /roblox/miniature-retouche-1000.webp 1000w" sizes="(min-width: 1100px) 488px, 92vw" width="1000" height="563" alt="La même scène retouchée : lueurs, effets de lave et visage redessiné" loading="lazy" decoding="async" />
+          <figcaption><span class="etape__nom">B · Retouche</span><span class="etape__texte">Lueurs et effets dans Clip Studio, visage refait dans Illustrator.</span></figcaption>
+        </figure>
+        <figure class="etape etape--finale etape--large" data-apparait>
+          <img src={miniature.src} srcset={miniature.srcset} sizes="(min-width: 1100px) 1000px, 90vw" width="1200" height="675" alt="Image finale avec le titre « Lift, Run and Hatch »" loading="lazy" decoding="async" />
+          <figcaption><span class="etape__nom">C · Le titre</span><span class="etape__texte">Titre « LIFT, RUN AND HATCH » posé dans InDesign, puis export final.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cadre partie" aria-labelledby="t-triptyque">
+      <h2 id="t-triptyque" class="partie__titre" data-apparait>Le triptyque</h2>
+      <p class="partie__accroche" data-apparait>Trois scènes en une image : s’entraîner, fuir, faire éclore.</p>
+      <p class="partie__corps" data-apparait>Même méthode : trois scènes rendues dans Blender, puis assemblées et retouchées.</p>
+      <div class="etapes">
+        <figure class="etape" data-apparait>
+          <img src="/roblox/triptyque-rendu-600.webp" srcset="/roblox/triptyque-rendu-600.webp 600w, /roblox/triptyque-rendu-1000.webp 1000w" sizes="(min-width: 1100px) 488px, 92vw" width="1000" height="563" alt="Les trois scènes rendues dans Blender, côte à côte, sans retouche" loading="lazy" decoding="async" />
+          <figcaption><span class="etape__nom">A · Rendu Blender</span><span class="etape__texte">Les trois scènes, sorties de Blender.</span></figcaption>
+        </figure>
+        <img class="etapes__fleche" src="/roblox/fleche-etape.svg" width="24" height="24" alt="" />
+        <figure class="etape etape--finale" data-apparait style="--delai:.08s">
+          <img src="/tous-projets/roblox-triptyque-600.webp" srcset="/tous-projets/roblox-triptyque-600.webp 600w, /tous-projets/roblox-triptyque-1200.webp 1200w" sizes="(min-width: 1100px) 488px, 90vw" width="1200" height="675" alt="Le triptyque final : s’entraîner, fuir le monstre, faire éclore un œuf, avec le texte « +1 STRENGTH »" loading="lazy" decoding="async" />
+          <figcaption><span class="etape__nom">B · Image finale</span><span class="etape__texte">Retouche, effets et texte « +1 STRENGTH ».</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cadre partie partie--icone" aria-labelledby="t-icone">
+      <h2 id="t-icone" class="partie__titre" data-apparait>L’icône</h2>
+      <p class="partie__accroche" data-apparait>Une image carrée, simple, sans décor.</p>
+      <p class="partie__corps" data-apparait>Le personnage porte l’œuf, le boss du monde lave l’attaque par-derrière.</p>
+      <div class="etapes etapes--icone">
+        <figure class="etape" data-apparait>
+          <img src="/roblox/icone-rendu-400.webp" srcset="/roblox/icone-rendu-400.webp 400w, /roblox/icone-rendu-640.webp 640w" sizes="(min-width: 1100px) 320px, 44vw" width="640" height="640" alt="Rendu Blender de l’icône : la pose et la lumière, sans contours" loading="lazy" decoding="async" />
+          <figcaption><span class="etape__nom">A · Rendu Blender</span><span class="etape__texte">La pose et la lumière.</span></figcaption>
+        </figure>
+        <img class="etapes__fleche" src="/roblox/fleche-etape.svg" width="24" height="24" alt="" />
+        <figure class="etape etape--finale" data-apparait style="--delai:.08s">
+          <img src="/tous-projets/roblox-icone-600.webp" srcset="/tous-projets/roblox-icone-600.webp 600w, /tous-projets/roblox-icone-800.webp 800w" sizes="(min-width: 1100px) 320px, 42vw" width="800" height="800" alt="L’icône finale : le personnage porte l’œuf, le boss de lave attaque derrière lui" loading="lazy" decoding="async" />
+          <figcaption><span class="etape__nom">B · Icône finale</span><span class="etape__texte">Contours et effets ajoutés à la main.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <nav class="suivant" aria-label="Projet suivant">
+      <div class="cadre suivant__cadre">
+        <p class="suivant__etiquette">Projet suivant</p>
+        <a class="suivant__lien" href="/projets/kamakura">
+          <img class="suivant__vignette" src="/tous-projets/kamakura-600.webp" width="600" height="851" alt="" loading="lazy" decoding="async" />
+          <span class="suivant__texte">
+            <span class="suivant__nom">Kamakura</span>
+            <span class="suivant__info">Brochure A5 · InDesign</span>
+          </span>
+          <img class="suivant__fleche" src="/kamakura/fleche-suivant.svg" width="36" height="36" alt="" />
+        </a>
+        <a class="suivant__tous" href="/projets">Tous les projets</a>
+      </div>
+    </nav>
+  </div>
+
+  <PiedDePage slot="pied" />
+</Base>
+
+<style>
+  /* Mobile (maquette 375) ; PC à partir de 1100 px (maquette 1280, plafonnée à sa taille) */
+  .roblox {
+    container-type: inline-size;
+    --u: calc(100cqw / 375);
+    --orange: #ff7a1a;
+    overflow-x: clip;
+    background: var(--papier);
+  }
+  .cadre { position: relative; width: 100%; margin-inline: auto; }
+
+  /* ---------- Haut (lave) ---------- */
+  /* le texte reste dans le flux : s'il grandit (texte agrandi par le visiteur), le haut grandit avec lui */
+  /* la lave et son bord en blocs suivent la hauteur du haut, toute la largeur de l'écran */
+  .haut { position: relative; color: var(--papier); }
+  .haut__lave, .haut__bord { position: absolute; left: 0; right: 0; }
+  .haut__lave { inset: 0; }
+  .haut__lave img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
+  .haut__bord { bottom: calc(-1.5 * var(--u)); }
+  .haut__cadre { min-height: calc(773 * var(--u)); padding: calc(356 * var(--u)) calc(16 * var(--u)) calc(70 * var(--u)); }
+  .haut__cadre > * { position: absolute; margin: 0; }
+  .haut__cadre > .haut__texte { position: relative; }
+  .haut__bord img { display: block; width: 100%; height: calc(33 * var(--u)); }
+  .retour {
+    left: calc(16 * var(--u)); top: calc(84 * var(--u));
+    padding: 6px 10px; border: 2px solid currentColor; border-radius: 4px;   /* contour : le retour doit se voir (Amir) ; compact en mobile pour ne pas toucher l'image */
+    display: flex; align-items: center; gap: 10px; color: var(--papier);
+    font: 500 12px / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+  }
+  .retour img { width: 18px; height: 18px; transition: translate .15s ease-out; }
+  .retour:hover img { translate: -3px 0; }
+  .haut__miniature {
+    left: calc(16 * var(--u)); top: calc(132 * var(--u)); width: calc(337 * var(--u)); height: calc(190 * var(--u));
+    object-fit: cover; border-radius: 4px; box-shadow: 6px 6px 0 var(--orange);
+  }
+  .haut__texte { width: calc(343 * var(--u)); }
+  .haut__titre { margin: 0; font: 400 calc(40 * var(--u)) / 1.02 var(--f-titre); letter-spacing: -.02em; }
+  .haut__chapo { margin: calc(14.4 * var(--u)) 0 0; font: 400 calc(16 * var(--u)) / 1.5 var(--f-texte); opacity: .85; }
+  .haut__infos { margin: calc(20 * var(--u)) 0 0; }
+  .info { display: flex; padding: 12px 0; border-top: 1px solid #f6f6f333; font: 500 12px / normal var(--f-mono); }
+  .info dt { flex: none; width: calc(84 * var(--u)); letter-spacing: .08em; text-transform: uppercase; }
+  .info dd { margin: 0; letter-spacing: .04em; line-height: 1.5; }
+
+  /* ---------- Parties (sans numéros : décision d'Amir du 2026-12-19) ---------- */
+  .partie { padding: calc(40 * var(--u)) calc(16 * var(--u)) calc(60 * var(--u)); color: var(--encre); }
+  .partie + .partie::before {
+    content: ""; position: absolute; top: 0; left: calc(16 * var(--u)); right: calc(16 * var(--u));
+    height: 1px; background: #11111126;
+  }
+  .partie--brief { padding-top: calc(48 * var(--u)); }
+  .partie__titre {
+    margin: 0;
+    font: 400 calc(34 * var(--u)) / 1.1 var(--f-titre); letter-spacing: -.02em;
+  }
+  .partie__accroche { margin: calc(13.6 * var(--u)) 0 0; font: 600 calc(19 * var(--u)) / 1.35 var(--f-texte); letter-spacing: -.005em; opacity: .95; }
+  .partie__corps { margin: calc(16.7 * var(--u)) 0 0; font: 400 calc(16 * var(--u)) / 1.55 var(--f-texte); opacity: .85; }
+
+  .commande {
+    display: flex; flex-direction: column; align-items: flex-start;
+    min-height: calc(220 * var(--u)); margin-top: calc(28.4 * var(--u)); padding: 26px 28px 20px;
+    border-radius: 6px; background: linear-gradient(to right, #ffb020, #ff5a1f); box-shadow: 6px 6px 0 #0e1a40; color: #1a0a26;
+  }
+  .commande__etiquette { margin: 0; font: 500 12px / 16px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .commande__chiffre { margin: 22.8px 0 0; font: 400 80px / 1 var(--f-titre); }
+  .commande__texte { margin: 5.2px 0 0; max-width: calc(290 * var(--u)); font: 600 16px / 1.4 var(--f-texte); }
+
+  .etapes { display: flex; flex-direction: column; gap: calc(28.4 * var(--u)); margin-top: calc(28.4 * var(--u)); }
+  .etape { margin: 0; }
+  .etape img { display: block; width: 100%; height: auto; aspect-ratio: 343 / 193; object-fit: cover; border-radius: 4px; }
+  .etape--finale img { width: calc(337 * var(--u)); aspect-ratio: 337 / 190; box-shadow: 6px 6px 0 var(--orange); }
+  .etape figcaption { display: flex; flex-direction: column; margin-top: calc(12 * var(--u)); }
+  .etape__nom { font: 500 calc(11 * var(--u)) / calc(20 * var(--u)) var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+  .etape__texte { font: 400 calc(14 * var(--u)) / 1.4 var(--f-texte); opacity: .8; }
+  .etapes__fleche { display: none; }
+
+  .etapes--icone { display: grid; grid-template-columns: calc(164 * var(--u)) calc(164 * var(--u)); justify-content: space-between; column-gap: 0; }
+  .etapes--icone .etape img { aspect-ratio: 1; }
+  .etapes--icone .etape--finale img { width: calc(158 * var(--u)); }
+
+  /* ---------- Projet suivant (comme Kamakura, DOIT GYM et Reborn) ---------- */
+  .suivant { border-bottom: 3px solid var(--orange); color: var(--encre); }
+  .suivant__cadre {
+    display: flex; flex-direction: column; align-items: flex-start;
+    margin-top: calc(48.8 * var(--u)); padding: calc(32 * var(--u)) calc(16 * var(--u)) calc(76 * var(--u));
+  }
+  .suivant__cadre::before {
+    content: ""; position: absolute; top: 0; left: calc(16 * var(--u)); right: calc(16 * var(--u));
+    height: 1px; background: #11111133;
+  }
+  .suivant__etiquette { margin: 0; font: 500 calc(11 * var(--u)) / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+  .suivant__lien { display: flex; align-items: center; gap: calc(16 * var(--u)); margin-top: calc(15.7 * var(--u)); color: var(--encre); text-decoration: none; }
+  .suivant__vignette { flex: none; width: calc(112 * var(--u)); height: calc(80 * var(--u)); object-fit: cover; border: 2px solid var(--encre); border-radius: 4px; }
+  .suivant__texte { display: flex; flex-direction: column; gap: 8px; width: calc(175 * var(--u)); }
+  .suivant__nom { font: 400 calc(26 * var(--u)) / normal var(--f-titre); letter-spacing: -.02em; }
+  .suivant__info { font: 500 calc(10 * var(--u)) / normal var(--f-mono); letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .suivant__fleche { flex: none; width: calc(24 * var(--u)); height: auto; transition: translate .18s ease-out; }
+  .suivant__lien:hover .suivant__fleche { translate: 6px 0; }
+  .suivant__tous { margin-top: calc(28 * var(--u)); color: var(--encre); font: 500 calc(11 * var(--u)) / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .retour:focus-visible { outline: 3px solid var(--jaune); outline-offset: 4px; }
+  .suivant a:focus-visible { outline: 3px solid var(--encre); outline-offset: 4px; }
+
+  /* ---------- PC ---------- */
+  @media (min-width: 1100px) {
+    .roblox { --u: min(1px, calc(100cqw / 1280)); }
+    .cadre { width: calc(1280 * var(--u)); }
+
+    .haut__cadre { min-height: calc(685 * var(--u)); padding: calc(190 * var(--u)) calc(80 * var(--u)) calc(90 * var(--u)); }
+    /* au-delà de 1280 px, la lave (object-fit: cover) grandit avec la largeur : la ligne orange aussi, sinon ses créneaux
+       ne tombent plus sur ceux découpés dans l'image */
+    .haut__bord { bottom: calc(-2.5 * 100cqw / 1280); }
+    .haut__bord img { height: auto; aspect-ratio: 1280 / 69; }
+    .retour { left: calc(80 * var(--u)); top: calc(112 * var(--u)); padding: 10px 14px; }
+    .haut__miniature { left: calc(630 * var(--u)); top: calc(197 * var(--u)); width: calc(600 * var(--u)); height: calc(338 * var(--u)); box-shadow: 10px 10px 0 var(--orange); }
+    .haut__texte { width: calc(500 * var(--u)); }
+    .haut__titre { font-size: calc(56 * var(--u)); }
+    .haut__chapo { width: calc(470 * var(--u)); margin-top: calc(27.8 * var(--u)); font-size: calc(18 * var(--u)); }
+    .haut__infos { width: calc(470 * var(--u)); margin-top: calc(32 * var(--u)); }
+    .info dt { width: calc(110 * var(--u)); }
+    .info dd { line-height: normal; }
+
+    .partie { padding: calc(50 * var(--u)) calc(80 * var(--u)) calc(100 * var(--u)); }
+    .partie + .partie::before { left: calc(80 * var(--u)); right: calc(80 * var(--u)); }
+    .partie__titre { font-size: calc(52 * var(--u)); }
+    .partie__accroche { width: calc(560 * var(--u)); margin-top: calc(17.8 * var(--u)); font-size: calc(24 * var(--u)); }
+    .partie__corps { width: calc(520 * var(--u)); margin-top: calc(19.6 * var(--u)); font-size: calc(17 * var(--u)); }
+
+    .partie--brief { display: grid; grid-template-columns: 1fr calc(400 * var(--u)); padding-top: calc(70 * var(--u)); padding-bottom: calc(49 * var(--u)); }
+    .commande { min-height: calc(230 * var(--u)); margin-top: 0; box-shadow: 8px 8px 0 #0e1a40; }
+    .commande__texte { max-width: calc(340 * var(--u)); }
+
+    .etapes { display: grid; grid-template-columns: 1fr calc(24 * var(--u)) 1fr; row-gap: calc(40 * var(--u)); column-gap: 0; margin-top: calc(39.3 * var(--u)); }
+    .etape img, .etape--finale img { width: 100%; aspect-ratio: 488 / 274; }
+    .etape--finale img { box-shadow: 10px 10px 0 var(--orange); }
+    .etape--large { grid-column: 1 / -1; }
+    .etape--large img { aspect-ratio: 1000 / 562; }
+    .etape figcaption { margin-top: calc(16 * var(--u)); }
+    .etape__nom { font-size: calc(12 * var(--u)); line-height: calc(22 * var(--u)); }
+    .etape__texte { max-width: calc(440 * var(--u)); font-size: calc(15 * var(--u)); }
+    .etape--large .etape__texte { max-width: calc(700 * var(--u)); }
+    .etapes__fleche { display: block; width: calc(24 * var(--u)); height: auto; margin-top: calc(125 * var(--u)); }
+
+    .etapes--icone { grid-template-columns: calc(320 * var(--u)) calc(140 * var(--u)) calc(320 * var(--u)); justify-content: center; }
+    .etapes--icone .etape img, .etapes--icone .etape--finale img { width: 100%; aspect-ratio: 1; }
+    .etapes--icone .etapes__fleche { justify-self: center; margin-top: calc(148 * var(--u)); }
+    .etapes--icone .etape__texte { max-width: calc(320 * var(--u)); }
+    .partie--icone { padding-bottom: 0; }
+
+    .suivant__cadre {
+      flex-flow: row wrap; justify-content: space-between; align-items: center;
+      margin-top: calc(160 * var(--u)); padding: calc(40 * var(--u)) calc(80 * var(--u)) calc(32 * var(--u));
+    }
+    .suivant__cadre::before { left: calc(80 * var(--u)); right: calc(80 * var(--u)); }
+    .suivant__etiquette { flex: 0 0 100%; font-size: calc(12 * var(--u)); }
+    .suivant__lien { gap: calc(28 * var(--u)); margin-top: calc(20.4 * var(--u)); }
+    .suivant__vignette { width: calc(192 * var(--u)); height: calc(128 * var(--u)); }
+    .suivant__texte { width: auto; }
+    .suivant__nom { font-size: calc(44 * var(--u)); }
+    .suivant__info { font-size: calc(12 * var(--u)); }
+    .suivant__fleche { width: calc(36 * var(--u)); }
+    .suivant__tous { margin-top: calc(20.4 * var(--u)); font-size: calc(12 * var(--u)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .retour img, .suivant__fleche { transition: none; }
+  }
+</style>

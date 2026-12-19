@@ -1,0 +1,210 @@
+---
+// Page « Tous les projets » : mosaïque façon Pinterest (Figma PC 220:360, mobile 220:607).
+// Clic sur une tuile : visionneuse (Figma 262:238, 262:514, 274:250 ; mobile 262:378, 262:669, 274:395).
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import PiedDePage from "../components/PiedDePage.astro";
+import Visionneuse from "../components/Visionneuse.astro";
+
+type Metier = "design" | "illustration" | "ui-ux";
+const METIERS: Record<Metier, string> = { design: "Design graphique", illustration: "Illustration", "ui-ux": "UI UX" };
+
+type Projet = {
+  nom: string; metier: Metier; image: string;
+  tailles: [number, number]; // largeur réelle des deux fichiers WebP
+  format: string; formatMobile?: string; // cadre de la maquette (largeur / hauteur)
+  large?: boolean; largePc?: boolean; // 2 colonnes partout / sur PC seulement
+  info?: string; // ligne sous le titre dans la visionneuse
+  vues?: string[]; prefixe?: string; // plusieurs images à feuilleter (sinon : la grande image de la tuile)
+  voir?: string; // bouton « Voir le projet »
+};
+
+const REBORN = "MANGA · UNIVERS ORIGINAL";
+const ROBLOX = "VISUELS DE JEU · BLENDER";
+const pages = (dossier: string, n: number) => Array.from({ length: n }, (_, i) => `/tous-projets/${dossier}/page-${String(i + 1).padStart(2, "0")}.webp`);
+
+const projets: Projet[] = [
+  { nom: "DOIT GYM", metier: "ui-ux", image: "doit-gym", tailles: [1100, 2160], format: "550 / 345", large: true, info: "SITE WEB · FIGMA · HTML/CSS/JS", voir: "/projets/doit-gym" },
+  { nom: "Kamakura", metier: "design", image: "kamakura", tailles: [600, 700], format: "265 / 375", info: "BROCHURE A5 · INDESIGN", vues: pages("kamakura", 16), prefixe: "P. ", voir: "/projets/kamakura" },
+  { nom: "Reborn · tome", metier: "illustration", image: "reborn-tome", tailles: [600, 1130], format: "265 / 413", info: REBORN, voir: "/projets/reborn" },
+  { nom: "Les Huit Salopards", metier: "design", image: "huit-salopards", tailles: [600, 1200], format: "265 / 375", info: "AFFICHE DE FILM · A3", prefixe: "ÉTAPE ", voir: "/projets/huit-salopards",
+    vues: [1, 2, 3].map((n) => `/tous-projets/huit-salopards-croquis-${n}-973.webp`).concat("/tous-projets/huit-salopards-1200.webp") },
+  // ordre calculé pour que les 4 colonnes finissent à la même hauteur en PC
+  { nom: "Jeu Roblox · miniature", metier: "design", image: "roblox-miniature", tailles: [600, 1200], format: "265 / 149", info: ROBLOX, voir: "/projets/jeu-roblox" },
+  { nom: "Jeu Roblox · triptyque", metier: "design", image: "roblox-triptyque", tailles: [600, 1200], format: "265 / 149", info: ROBLOX, voir: "/projets/jeu-roblox" },
+  { nom: "Jeu Roblox · icône", metier: "design", image: "roblox-icone", tailles: [600, 800], format: "265 / 265", info: ROBLOX, voir: "/projets/jeu-roblox" },
+  { nom: "Do you feel lonely?", metier: "design", image: "lonely", tailles: [600, 1200], format: "265 / 375" },
+  { nom: "L'Empanneur", metier: "design", image: "empanneur", tailles: [600, 1200], format: "265 / 379" },
+  { nom: "Reborn · portrait", metier: "illustration", image: "reborn-portrait", tailles: [600, 1200], format: "265 / 184", info: REBORN },
+  { nom: "Reborn · fiche personnage", metier: "illustration", image: "reborn-fiche", tailles: [600, 1200], format: "265 / 381", info: REBORN },
+  { nom: "Personne sur une montagne", metier: "illustration", image: "montagne", tailles: [600, 787], format: "265 / 472", formatMobile: "165 / 220", info: "ILLUSTRATION · CLIP STUDIO PAINT" },
+  { nom: "Reborn · planche 1", metier: "illustration", image: "reborn-planche-1", tailles: [600, 1200], format: "265 / 184", info: REBORN },
+  { nom: "Reborn · planche 2", metier: "illustration", image: "reborn-planche-2", tailles: [600, 1200], format: "265 / 184", info: REBORN },
+  { nom: "Reborn · carte", metier: "illustration", image: "reborn-carte", tailles: [1100, 2200], format: "550 / 310", formatMobile: "165 / 93", largePc: true, info: REBORN },
+  { nom: "Reborn · planche 3", metier: "illustration", image: "reborn-planche-3", tailles: [600, 1200], format: "265 / 184", info: REBORN },
+  { nom: "Carte de vœux 2026", metier: "design", image: "carte-voeux", tailles: [600, 1200], format: "265 / 189", info: "CARTE DE VŒUX · HAPPY NEW YEAR" },
+];
+
+// plus petite version (400 px, 700 px pour les grandes tuiles) : écrans de densité 1 et téléphones
+const petite = (p: Projet) => (p.large || p.largePc ? 700 : 400);
+const grande = (p: Projet) => `/tous-projets/${p.image}-${p.tailles[1]}.webp`;
+// données de la visionneuse (composant Visionneuse)
+const visionneuse = projets.map((p) => ({
+  nom: p.nom, info: p.info ?? METIERS[p.metier].toUpperCase(), vues: p.vues ?? [grande(p)], prefixe: p.prefixe ?? "", voir: p.voir ?? "",
+}));
+
+const filtres = [
+  { cle: "tout", nom: "Tout", nombre: projets.length },
+  ...(Object.keys(METIERS) as Metier[]).map((cle) => ({ cle, nom: METIERS[cle], nombre: projets.filter((p) => p.metier === cle).length })),
+];
+---
+
+<Base titre="Tous les projets · Amir, design et illustration" actif="projets">
+  <section class="tous" aria-labelledby="tous-titre">
+    <div class="tous__dedans">
+    <h1 id="tous-titre" class="tous__titre" data-apparait>Tous les projets</h1>
+
+    <div class="filtres" role="group" aria-label="Filtrer par métier" data-apparait style="--delai:.06s">
+      {filtres.map((f, i) => (
+        <button class="filtre" type="button" data-filtre={f.cle} aria-pressed={i === 0 ? "true" : "false"}>
+          {f.nom}<span class="filtre__nombre">{f.nombre}</span>
+        </button>
+      ))}
+    </div>
+
+    <ul class="mosaique" role="list">
+      {projets.map((p, i) => {
+        return (
+          <li class:list={["tuile", { "tuile--large": p.large, "tuile--large-pc": p.largePc }]} data-metier={p.metier} data-apparait style={`--format:${p.format};--format-mobile:${p.formatMobile ?? p.format};--delai:${(i % 4) * 0.06}s`}>
+            <a class="tuile__lien" href={grande(p)} data-visio={i}>
+              <span class="tuile__cadre">
+                <img
+                  src={`/tous-projets/${p.image}-${p.tailles[0]}.webp`}
+                  srcset={`/tous-projets/${p.image}-${petite(p)}.webp ${petite(p)}w, /tous-projets/${p.image}-${p.tailles[0]}.webp ${p.tailles[0]}w, /tous-projets/${p.image}-${p.tailles[1]}.webp ${p.tailles[1]}w`}
+                  sizes={p.large || p.largePc ? "(min-width: 1100px) 43vw, 92vw" : "(min-width: 1100px) 21vw, 45vw"}
+                  alt="" loading={i < 4 ? "eager" : "lazy"} decoding="async"
+                />
+                <span class="tuile__etiquette" aria-hidden="true">{METIERS[p.metier]}</span>
+              </span>
+              <span class="tuile__nom">{p.nom}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    </div>
+  </section>
+
+  <Visionneuse projets={visionneuse} />
+
+  <Contact papier="blanc" />
+  <PiedDePage slot="pied" />
+</Base>
+
+<script>
+  import "../scripts/mosaique.js";
+</script>
+
+<style>
+  /* Mobile (maquette 375) */
+  .tous {
+    container-type: inline-size;
+    --u: calc(100cqw / 375);
+    --ut: var(--u);
+    --colonnes: 2;
+    --gouttiere: calc(13 * var(--ut));
+    --ecart: calc(17 * var(--ut)); /* entre deux tuiles d'une même colonne */
+    background: url("/autres/quadrille.png") 0 0 / 16px 16px repeat, var(--papier);
+  }
+  /* le remplissage est sur l'enfant : les unités cqw se mesurent sur la section entière */
+  .tous__dedans { padding: calc(98 * var(--ut)) calc(16 * var(--ut)) calc(42 * var(--ut)); }
+  .tous__titre {
+    width: calc(290 * var(--u)); margin: 0 0 0 calc(11 * var(--ut));
+    font: 400 calc(36 * var(--u)) / 1 var(--f-titre); color: var(--encre);
+  }
+
+  .filtres {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: calc(30 * var(--ut));
+  }
+  .filtre {
+    display: inline-flex; gap: 6px; align-items: baseline;
+    padding: 15px 12px; border: 2px solid var(--encre); border-radius: 4px;
+    background: var(--papier); color: var(--encre);
+    font: 500 11px / normal var(--f-mono); letter-spacing: .1em; text-transform: uppercase;
+    cursor: pointer;
+  }
+  /* sans le script, les filtres ne feraient rien : on ne les montre qu'une fois la mosaïque rangée */
+  .tous:not(:has(.rangee)) .filtres { display: none; }
+  .filtre[aria-pressed="true"] { background: var(--encre); color: var(--papier); }
+  .filtre[aria-pressed="true"] .filtre__nombre { color: var(--jaune); }
+  .filtre:focus-visible { outline: 2px solid var(--magenta); outline-offset: 3px; }
+
+  /* Mosaïque : sans JS, une grille simple ; src/scripts/mosaique.js range ensuite chaque tuile
+     dans la première place libre (lignes de 1 px), comme une colonne Pinterest. */
+  .mosaique {
+    display: grid; grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
+    column-gap: var(--gouttiere); row-gap: var(--ecart);
+    margin: calc(23 * var(--ut)) 0 0; padding: 0; list-style: none;
+  }
+  .mosaique.rangee { grid-auto-rows: 1px; grid-auto-flow: row dense; row-gap: 0; }
+  .mosaique.rangee .tuile { align-self: start; margin-bottom: var(--ecart); }
+  .tuile--large { grid-column: span 2; }
+  .tuile[hidden] { display: none; }
+
+  .tuile__lien { display: block; color: inherit; text-decoration: none; }
+  .tuile__cadre {
+    position: relative; display: block; aspect-ratio: var(--format-mobile);
+    border-radius: 6px; transition: box-shadow .18s ease-out;
+  }
+  .tuile__cadre img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+  .tuile__cadre::after {
+    content: ""; position: absolute; inset: 0; border: 2px solid var(--encre); border-radius: 6px;
+    opacity: 0; transition: opacity .18s ease-out;
+  }
+  .tuile__etiquette {
+    position: absolute; left: calc(12 * var(--ut)); bottom: calc(12 * var(--ut));
+    padding: 7px 10px; border-radius: 4px; background: var(--encre); color: var(--jaune);
+    font: 500 10px / normal var(--f-mono); letter-spacing: .1em; text-transform: uppercase;
+    opacity: 0; translate: 0 4px; transition: opacity .18s ease-out, translate .18s ease-out;
+  }
+  /* survol (toutes les tuiles) : cadre encre, ombre magenta, étiquette du métier */
+  @media (hover: hover) {
+    .tuile__lien:hover .tuile__cadre { box-shadow: 5px 5px 0 var(--magenta); }
+    .tuile__lien:hover .tuile__cadre::after,
+    .tuile__lien:hover .tuile__etiquette { opacity: 1; translate: none; }
+  }
+  .tuile__lien:focus-visible { outline: none; }
+  .tuile__lien:focus-visible .tuile__cadre { box-shadow: 5px 5px 0 var(--magenta); }
+  .tuile__lien:focus-visible .tuile__cadre::after,
+  .tuile__lien:focus-visible .tuile__etiquette { opacity: 1; translate: none; }
+
+  /* le métier n'est plus écrit sous la tuile : l'étiquette du survol le montre déjà (demande d'Amir) */
+  .tuile__nom {
+    display: block; margin-top: 6px;
+    font: 600 calc(13 * var(--u)) / calc(16 * var(--u)) var(--f-texte); color: var(--encre);
+  }
+
+  /* PC (maquette 1280) : 4 colonnes de 265, textes plafonnés à leur taille de maquette */
+  @media (min-width: 1100px) {
+    .tous {
+      --ut: calc(100cqw / 1280);
+      --u: min(1px, var(--ut));
+      --colonnes: 4;
+      --gouttiere: calc(20 * var(--ut));
+      --ecart: calc(24 * var(--ut));
+    }
+    .tous__dedans { padding: calc(123 * var(--ut)) calc(80 * var(--ut)) calc(41 * var(--ut)); }
+    .tous__titre { width: auto; margin: 0; font-size: calc(64 * var(--u)); }
+    .filtres { margin-top: calc(65 * var(--ut)); }
+    .filtre { gap: 8px; padding: 11px 14px; font-size: 12px; }
+    .mosaique { margin-top: calc(28 * var(--ut)); }
+    .tuile__cadre { aspect-ratio: var(--format); }
+    .tuile--large-pc { grid-column: span 2; }
+    .tuile__nom { margin-top: 8px; white-space: nowrap; font-size: calc(15 * var(--u)); line-height: calc(18 * var(--u)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tuile__cadre, .tuile__cadre::after, .tuile__etiquette { transition: none; }
+  }
+</style>

@@ -1,0 +1,317 @@
+---
+// Section « À propos » (validée dans Figma : PC 86:2, mobile 86:61).
+import "@fontsource/archivo/500.css";
+import "@fontsource/caveat/700.css";
+
+// l = largeur du logo dans sa tuile (les logos Adobe et les images remplissent la tuile)
+const outils = [
+  { nom: "Photoshop", src: "/apropos/logos/photoshop.svg" },
+  { nom: "Illustrator", src: "/apropos/logos/illustrator.svg" },
+  { nom: "InDesign", src: "/apropos/logos/indesign.svg" },
+  { nom: "Premiere Pro", src: "/apropos/logos/premiere.svg" },
+  { nom: "After Effects", src: "/apropos/logos/after-effects.svg" },
+  { nom: "Figma", src: "/apropos/logos/figma.svg", fond: "#1e1e1e", l: "37.5%" },
+  { nom: "Clip Studio Paint", src: "/apropos/logos/clip-studio.webp" },
+  { nom: "Procreate", src: "/apropos/logos/procreate.webp" },
+  { nom: "Suite Office", src: "/apropos/logos/office.svg", fond: "#faf9f5", l: "56.8%" },
+  { nom: "Claude", src: "/apropos/logos/claude.svg", fond: "#faf9f5", l: "62.3%" },
+  { nom: "Codex", src: "/apropos/logos/codex.svg", fond: "#111", l: "58.3%" },
+];
+
+// les légendes diffèrent entre les maquettes PC et mobile : on garde les deux
+const polaroids = [
+  { src: "/apropos/polaroid-1.webp", alt: "Croquis au crayon dans un carnet", pc: "croquis", mo: "croquis" },
+  { src: "/apropos/polaroid-2.webp", alt: "Amir dessine sur une tablette graphique", pc: "illustration", mo: "manga" },
+  { src: "/apropos/polaroid-3.webp", alt: "Amir travaille sur son ordinateur", pc: "design", mo: "<3" },
+];
+
+const domaines = ["Design graphique", "Illustration", "UI UX", "3D"];
+---
+
+<section id="a-propos" class="apropos" aria-labelledby="apropos-titre">
+  <picture class="apropos__bord" aria-hidden="true">
+    <source media="(min-width: 1100px)" srcset="/apropos/bord-pc.svg" />
+    <img src="/apropos/bord-mobile.svg" alt="" />
+  </picture>
+
+  <div class="apropos__scene">
+    <div class="contenu">
+      <h2 id="apropos-titre" class="apropos__titre">
+        <span class="salut" data-apparait>Salut ! Moi c'est</span>
+        <span class="nom" data-apparait style="--delai:.08s"><span class="nom__prenom">Amir</span> Panahi</span>
+      </h2>
+      <p class="accroche" data-apparait style="--delai:.16s">Je crée des identités visuelles, des interfaces et des illustrations.</p>
+      <p class="lecture" data-apparait style="--delai:.24s">Médiamaticien en 2e année au CPNV, je me tourne vers le design digital et je cherche une entreprise pour mon stage de 4e année. En dehors des cours, je dessine et fais du sport.</p>
+
+      <div class="polaroids">
+        {polaroids.map((p, i) => (
+          <figure class="polaroid" data-apparait style={`--delai:${0.1 + i * 0.1}s`}>
+            <img src={p.src} alt={p.alt} width="280" height="280" loading="lazy" decoding="async" />
+            <figcaption><span class="pc">{p.pc}</span><span class="mo">{p.mo}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <hr class="filet" data-apparait />
+
+      <dl class="infos">
+        <div class="info" data-apparait>
+          <dt class="etiquette">Formation</dt>
+          <dd>
+            <span class="annees">2025 → 2029</span>
+            <span class="info__fort">Médiamaticien CFC</span>
+            <span class="info__detail">CPNV, Sainte-Croix</span>
+          </dd>
+        </div>
+        <div class="info" data-apparait style="--delai:.08s">
+          <dt class="etiquette">Basé à</dt>
+          <dd>
+            <span class="info__fort">Yverdon-les-Bains</span>
+            <span class="info__detail">Suisse</span>
+          </dd>
+        </div>
+        <div class="info info--domaines" data-apparait style="--delai:.16s">
+          <dt class="etiquette">Domaines</dt>
+          <dd>
+            <ul class="domaines">
+              {domaines.map((d, i) => <li><span class="num" aria-hidden="true">0{i + 1}</span>{d}</li>)}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="outils">
+        <p class="etiquette" data-apparait>Outils</p>
+        <ul class="outils__liste">
+          {outils.map((o, i) => (
+            <li data-apparait style={`--delai:${0.05 + i * 0.04}s`}>
+              <button type="button" class="outil" style={o.fond ? `--fond:${o.fond}` : undefined}>
+                <img src={o.src} alt="" style={o.l ? `width:${o.l}` : undefined} loading="lazy" decoding="async" />
+                <span class="outil__nom">{o.nom}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="boutons" data-apparait>
+        <a class="cta cta--plein" href="/cv/amir-panahi-cv.pdf" target="_blank" rel="noopener">Voir mon CV<span class="sr-only"> (nouvel onglet)</span></a>
+        <a class="cta cta--trait" href="/rendez-vous" aria-label="Prendre rendez-vous"><span class="pc" aria-hidden="true">Prendre rendez-vous</span><span class="mo" aria-hidden="true">Rendez-vous</span></a>
+      </div>
+    </div>
+
+    <div class="portrait" data-apparait>
+      <img src="/apropos/amir.webp" srcset="/apropos/amir-400.webp 400w, /apropos/amir.webp 743w" sizes="(min-width: 1100px) min(460px, 36vw), 189px" alt="Portrait d'Amir Panahi" width="743" height="1289" loading="lazy" decoding="async" />
+      <p class="note" aria-hidden="true" data-apparait style="--delai:.45s">par ici !</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .apropos {
+    --rose: #e0006a;
+    --rose-fonce: #b8005a;
+    --haut: 62px; /* hauteur du bord déchiré avant le papier */
+    position: relative; z-index: 1;
+    margin-top: calc(-1 * var(--haut));
+    padding-top: var(--haut);
+    background: url("/apropos/papier.png") 0 0 / 25px repeat, var(--jaune);
+    background-origin: content-box; background-clip: content-box;
+    overflow: clip;
+    container-type: inline-size;
+  }
+  /* le papier continue sous la vague de la section Projets (même valeur que --bande dans Projets.astro) */
+  .apropos::after { content: ""; display: block; padding-top: min(61.44px, 12.8%); }
+  .apropos__bord img {
+    position: absolute; top: -0.8px; left: -1.6%;
+    width: 103.2%; height: 104.8px; max-width: none;
+    pointer-events: none;
+  }
+
+  /* ===== Mobile (maquette 375) ===== */
+  .apropos__scene {
+    position: relative; z-index: 1;
+    max-width: 480px; margin: 0 auto;
+    padding: 58px 20px 386px;
+  }
+  .pc { display: none; }
+
+  .apropos__titre { margin: 0; font-weight: 400; }
+  .salut { display: block; font: 20px/1.1 var(--f-titre); margin-bottom: 4px; }
+  .nom { display: block; font: min(74px, 19.7cqw)/0.9 var(--f-titre); letter-spacing: -0.02em; }
+  .nom__prenom { display: block; color: var(--rose); }
+
+  .accroche { margin: 38px 0 0; font: 500 20px/1.32 var(--f-texte); letter-spacing: -0.01em; max-width: 560px; }
+  .lecture { margin: 12px 0 0; font-size: 15px; line-height: 1.6; max-width: 520px; }
+
+  /* polaroïds : tailles en --pu (0.66 px sur mobile, 1 px à 1280 sur PC) */
+  .polaroids { --pu: min(0.66px, (100cqw - 40px) * 0.00197); position: relative; height: calc(168 / 0.66 * var(--pu)); }
+  .polaroid {
+    position: absolute; margin: 0;
+    width: calc(160 * var(--pu));
+    padding: calc(10 * var(--pu)) calc(10 * var(--pu)) calc(8 * var(--pu));
+    background: var(--papier);
+    /* box-shadow et pas filter: drop-shadow : avec le filtre, Chrome n'affichait pas les légendes penchées */
+    box-shadow: 0 calc(6 * var(--pu)) calc(7 * var(--pu)) #00000038;
+  }
+  .polaroid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  .polaroid figcaption { margin-top: calc(6 * var(--pu)); font: 700 calc(22 * var(--pu))/1 "Caveat", cursive; }
+  /* en % de la maquette 335 px, pour suivre les écrans plus étroits */
+  .polaroid:nth-child(1) { left: max(-8.7px, -2.6%); top: calc(50.6 * var(--pu)); rotate: 6deg; }
+  .polaroid:nth-child(2) { left: min(111.2px, 33.2%); top: calc(26.4 * var(--pu)); rotate: -3deg; }
+  .polaroid:nth-child(3) { left: min(214.7px, 64.1%); top: calc(49.8 * var(--pu)); rotate: 3deg; }
+
+  .filet { margin: 28px 0 0; border: 0; height: 1px; background: var(--encre); }
+
+  .etiquette {
+    justify-self: start; width: max-content; margin: 0; padding: 4px 7px;
+    background: var(--encre); color: var(--acide);
+    font: 500 12px/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .infos { display: flex; flex-wrap: wrap; column-gap: 20px; row-gap: 22px; margin: 20px 0 0; }
+  .info { display: grid; gap: 10px; align-content: start; }
+  .info dd { display: grid; margin: 0; }
+  .info--domaines { flex-basis: 100%; }
+  .annees { font: 22px/1 var(--f-titre); color: var(--rose); margin-bottom: 10px; white-space: nowrap; }
+  .info__fort { font-weight: 600; font-size: 16px; line-height: 1.35; margin-bottom: 2px; }
+  .info__detail { font-size: 14px; line-height: 1.45; }
+
+  .domaines { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 0; padding: 0; list-style: none; }
+  .domaines li { display: flex; align-items: baseline; gap: 8px; width: 161px; font-weight: 600; font-size: 16px; line-height: 1.35; }
+  .num { font: 500 12px/1 var(--f-mono); letter-spacing: 0.1em; color: var(--rose-fonce); }
+
+  .outils { display: grid; gap: 10px; margin-top: 22px; }
+  .outils__liste { --t: 34px; display: flex; flex-wrap: wrap; gap: 26px 8px; max-width: 244px; margin: 0; padding: 0; list-style: none; }
+  .outil {
+    --decal: 0px;
+    position: relative; display: grid; place-items: center;
+    width: var(--t); height: var(--t); padding: 0; border: 0; cursor: pointer;
+    background: var(--fond, transparent); border-radius: calc(var(--t) * 0.225);
+  }
+  .outil > img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+  .outil[style*="--fond"] > img { height: auto; object-fit: contain; }
+  .outil::after { content: ""; position: absolute; inset: 0; border: 1.5px solid var(--encre); border-radius: inherit; }
+  .outil__nom {
+    position: absolute; left: 50%; top: calc(100% + 7px); z-index: 2;
+    translate: calc(-50% + var(--decal)) 0;
+    padding: 3px 6px; border-radius: 2px;
+    background: var(--encre); color: var(--acide);
+    font: 500 12px/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity .12s ease-out;
+  }
+  .outil.ouvert .outil__nom, .outil:focus-visible .outil__nom { opacity: 1; }
+  @media (hover: hover) { .outil:hover .outil__nom { opacity: 1; } }
+  .outil.masque .outil__nom { opacity: 0; } /* Échap */
+
+  .boutons {
+    position: absolute; z-index: 2; left: min(208px, 100% - 152px); top: calc(100% - 214px);
+    display: grid; gap: 12px; width: 132px;
+  }
+  .cta {
+    display: flex; align-items: center; justify-content: center;
+    padding: 13px 14px; border-radius: 4px;
+    font: 600 13px/1 var(--f-texte); letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+    transition: transform .15s ease-out, box-shadow .15s ease-out, background-color .15s ease-out, color .15s ease-out;
+  }
+  .cta--plein { background: var(--encre); color: var(--papier); box-shadow: 4px 4px 0 var(--magenta); }
+  .cta--plein:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--magenta); }
+  .cta--trait { padding: 11px 12px; border: 2px solid var(--encre); color: var(--encre); }
+  .cta--trait:hover { background: var(--encre); color: var(--papier); }
+  .cta:active { transform: translate(2px, 2px); }
+
+  .portrait { position: absolute; left: 6px; bottom: -30px; width: 189px; }
+  .portrait img { width: 100%; height: auto; }
+  .note {
+    position: absolute; left: 163px; top: 54px; margin: 0;
+    font: 700 24px/1 "Caveat", cursive; color: var(--rose-fonce); white-space: nowrap;
+    rotate: -12deg; transform-origin: left bottom;
+  }
+
+  /* ===== PC (maquette 1280) : la colonne de gauche suit la largeur via --u ===== */
+  @media (min-width: 1100px) {
+    .apropos { --haut: 68px; }
+    .apropos::after { padding-top: min(78px, 6.09375%); }
+    .apropos__bord img { left: -0.78%; width: 102.34%; height: 106.8px; }
+    .pc { display: inline; }
+    .mo { display: none; }
+
+    .apropos__scene {
+      --u: min(1px, 100cqw / 1280);
+      max-width: 1280px;
+      padding: 48px 40px 92px calc(600 * var(--u));
+    }
+    .contenu { max-width: 600px; }
+    .apropos__titre { padding-top: 26px; }
+    .salut { font-size: 30px; }
+    .nom { font-size: min(132px, 10.3125cqw); }
+    .accroche { margin-top: 30px; font-size: 26px; }
+    .lecture { margin-top: 16px; font-size: 16px; }
+
+    .polaroids { --pu: var(--u); position: absolute; left: 0; top: 0; height: 0; }
+    .polaroid:nth-child(1) { left: calc(80.5 * var(--u)); top: calc(49 * var(--u)); }
+    .polaroid:nth-child(2) { left: calc(236.7 * var(--u)); top: calc(30 * var(--u)); }
+    .polaroid:nth-child(3) { left: calc(400.7 * var(--u)); top: calc(48 * var(--u)); }
+
+    .filet { margin-top: 36px; }
+    .infos { flex-wrap: nowrap; gap: 40px; margin-top: 24px; }
+    .info--domaines { flex-basis: auto; }
+    .annees { font-size: 26px; }
+    .domaines { flex-direction: column; flex-wrap: nowrap; gap: 6px; }
+    .domaines li { width: auto; }
+
+    .outils { margin-top: 28px; }
+    .outils__liste { --t: 40px; gap: 10px; max-width: none; }
+
+    .boutons { position: static; display: flex; gap: 16px; width: auto; margin-top: 34px; }
+    .cta { padding: 17px 26px; font-size: 15px; letter-spacing: 0.06em; }
+    .cta--plein { box-shadow: 5px 5px 0 var(--magenta); }
+    .cta--plein:hover { box-shadow: 7px 7px 0 var(--magenta); }
+    .cta--trait { padding: 15px 24px; }
+
+    .portrait { left: calc(70 * var(--u)); bottom: calc(-40 * var(--u)); width: calc(460 * var(--u)); }
+    .note { left: calc(411 * var(--u)); top: calc(177 * var(--u)); font-size: calc(28 * var(--u)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta, .outil__nom { transition: none; }
+  }
+</style>
+
+<script>
+  // Nom des outils : survol sur ordinateur, toucher sur téléphone (toucher encore pour cacher).
+  const outils = [...document.querySelectorAll<HTMLButtonElement>(".outil")];
+
+  // garde l'étiquette dans l'écran (8 px de marge), recalculé à chaque ouverture
+  const placer = (outil: HTMLButtonElement) => {
+    const nom = outil.querySelector<HTMLElement>(".outil__nom");
+    if (!nom) return;
+    const largeur = document.documentElement.clientWidth;
+    outil.style.setProperty("--decal", "0px");
+    const { left, right } = nom.getBoundingClientRect();
+    const decal = left < 8 ? 8 - left : right > largeur - 8 ? largeur - 8 - right : 0;
+    outil.style.setProperty("--decal", `${decal}px`);
+  };
+  const fermer = (outil: HTMLButtonElement) => outil.classList.remove("ouvert", "masque");
+
+  for (const outil of outils) {
+    outil.addEventListener("pointerenter", () => placer(outil));
+    outil.addEventListener("focus", () => placer(outil));
+    outil.addEventListener("click", () => {
+      const ouvrir = !outil.classList.contains("ouvert");
+      for (const autre of outils) fermer(autre);
+      placer(outil);
+      outil.classList.toggle("ouvert", ouvrir);
+    });
+    outil.addEventListener("blur", () => fermer(outil));
+    outil.addEventListener("pointerleave", () => outil.classList.remove("masque"));
+    outil.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { outil.classList.remove("ouvert"); outil.classList.add("masque"); }
+    });
+  }
+  document.addEventListener("click", (e) => {
+    if (!(e.target instanceof Element) || !e.target.closest(".outil")) {
+      for (const outil of outils) outil.classList.remove("ouvert");
+    }
+  });
+
+</script>

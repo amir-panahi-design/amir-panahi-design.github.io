@@ -1,0 +1,31 @@
+---
+import PageTexte from "../layouts/PageTexte.astro";
+const EMAIL = "panahiamir335@gmail.com";
+---
+
+<PageTexte titre="Mentions légales" description="Mentions légales du portfolio d’Amir Panahi : éditeur, hébergement, droits d’auteur." miseAJour="19 décembre 2026">
+  <h2>Éditeur du site</h2>
+  <p>Ce site est le portfolio personnel d’Amir Panahi, médiamaticien en formation, basé à Yverdon-les-Bains (Suisse).</p>
+  <p>Contact : <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+
+  <h2>Hébergement</h2>
+  <p>Le site est hébergé par GitHub Pages, un service de GitHub, Inc., San Francisco, États-Unis.</p>
+
+  <h2>Droits d’auteur</h2>
+  <p>Les travaux présentés sur ce site (design graphique, illustrations, maquettes et textes) sont créés par moi, Amir Panahi, sauf mention contraire. Toute reproduction, modification ou utilisation, même partielle, demande mon accord écrit, sauf exceptions prévues par la loi (citation, usage privé).</p>
+  <p>Pour réutiliser un travail ou en parler, écris-moi à l’adresse ci-dessus.</p>
+
+  <h2>Contenus de tiers</h2>
+  <ul>
+    <li>Les noms et logos des logiciels cités (Adobe, Figma, Clip Studio Paint, Procreate et autres) appartiennent à leurs propriétaires. Ils indiquent seulement les outils utilisés.</li>
+    <li>Les films, mangas et autres œuvres évoqués dans certains projets d’école appartiennent à leurs ayants droit.</li>
+    <li>Mock-up d’affiche dans la rue : « Free Street Poster Mockup » de Wendelin Jacober.</li>
+    <li>Musique de la vidéo DOIT GYM : « Smooth Grooves », licence Mixkit (gratuite).</li>
+  </ul>
+
+  <h2>Liens externes</h2>
+  <p>Le site renvoie vers des sites externes, par exemple Instagram ou le site en ligne du projet DOIT GYM. Je ne suis pas responsable de leur contenu ni de leur fonctionnement.</p>
+
+  <h2>Responsabilité</h2>
+  <p>Les informations de ce site sont données avec soin, sans garantie d’exactitude ou d’exhaustivité. Elles peuvent changer à tout moment.</p>
+</PageTexte>

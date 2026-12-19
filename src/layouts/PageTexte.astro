@@ -1,0 +1,58 @@
+---
+// Gabarit des pages de texte (mentions légales, protection des données) : même papier quadrillé et mêmes polices que le reste du site.
+import Base from "./Base.astro";
+import PiedDePage from "../components/PiedDePage.astro";
+
+interface Props {
+  titre: string;
+  description: string;
+  miseAJour: string;
+}
+const { titre, description, miseAJour } = Astro.props;
+---
+
+<Base titre={`${titre} · Amir`} description={description}>
+  <div class="texte-page">
+    <article class="cadre">
+      <h1 class="titre">{titre}</h1>
+      <p class="maj">Dernière mise à jour : {miseAJour}</p>
+      <div class="contenu">
+        <slot />
+      </div>
+    </article>
+  </div>
+  <PiedDePage slot="pied" />
+</Base>
+
+<style>
+  .texte-page {
+    container-type: inline-size;
+    --u: calc(100cqw / 375);
+    background: url("/autres/quadrille.png") 0 0 / 16px 16px repeat, var(--papier);
+    color: var(--encre);
+  }
+  .cadre { padding: 100px 16px 80px; }
+  .titre { margin: 0; font: 400 calc(36 * var(--u)) / 1.1 var(--f-titre); overflow-wrap: break-word; }
+  .maj {
+    display: inline-block; margin: 16px 0 0; padding: 4px 7px;
+    background: var(--encre); color: #E8FF3A;
+    font: 500 12px / 1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase;
+  }
+  .contenu { max-width: 66ch; margin-top: 40px; font: 400 16px / 1.6 var(--f-texte); }
+  .contenu :global(h2) { margin: 40px 0 10px; font: 600 20px / 1.3 var(--f-texte); }
+  .contenu :global(h2:first-child) { margin-top: 0; }
+  .contenu :global(p), .contenu :global(ul) { margin: 0 0 12px; }
+  .contenu :global(ul) { padding-left: 20px; }
+  .contenu :global(li) { margin-bottom: 4px; }
+  .contenu :global(a) { color: var(--encre); text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .contenu :global(a:hover) { color: #B8005A; }
+  .contenu :global(a:focus-visible) { outline: 3px solid var(--magenta); outline-offset: 2px; }
+
+  @media (min-width: 1100px) {
+    .texte-page { --u: min(1px, calc(100cqw / 1280)); }
+    .cadre { width: calc(1280 * var(--u)); margin-inline: auto; padding: 124px calc(80 * var(--u)) 120px; }
+    .titre { font-size: calc(72 * var(--u)); }
+    .contenu { margin-top: 56px; font-size: 17px; }
+    .contenu :global(h2) { font-size: 22px; }
+  }
+</style>

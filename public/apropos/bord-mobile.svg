@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="387" height="104.8" viewBox="0 0 387 104.8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Transition &#194;&#183; papier d&#195;&#169;chir&#195;&#169;">
+<g id="Fibres du papier (blanc)" filter="url(#filter0_d_0_4)">
+<path d="M6 62.8V10.7L13.2 11.7L16.3 14.1L21.5 16.6L25.1 13.3L31.4 14.4L34.6 18.5L37.1 19L40.7 16.8L44.6 17.5L50.5 13L56.5 15.6L60.5 16.6L63.7 15.7L69.2 15.2L73.4 16.5L78.3 18.3L84.3 15.5L87 17.8L89.5 19.1L94.9 16.4L98.3 18.2L104.6 14.4L108.8 14L115.2 13.3L121.7 20L128.9 18.2L134.5 21.8L141.6 20.9L145.7 20.6L148.9 19L152.2 17.1L157.4 21.7L162.9 23.8L167.5 21.3L170.2 23.9L173.3 25.4L179 30L183.6 25.8L187.6 26.1L194.4 28.5L199.3 26.4L203.3 25.7L207.6 24L213.3 24.4L216.2 22.1L223.1 22.7L229.4 24.2L235.7 22.2L239.6 21.4L245.6 18.4L251.3 21.3L256.6 17.2L261.4 19.2L267.9 18.7L274.1 22.7H280.8L288.2 23.5L293.3 18.9H300.5L306.6 20.6L313 18.1L317.6 18L323.3 21.4L326.6 18.3L330.2 18.9L332.9 19.3L335.7 17.3L339.1 17.6L343.9 14.4L349.3 10.9L351.9 13L356.4 9L360.8 9.2L363.7 11.9L369.2 12.2L373.7 13.4L378.1 12.3L381 14.3V62.8H6Z" fill="#F6F6F3"/>
+</g>
+<path id="Papier (jaune Fond)" d="M6 62.8V13.8L13.2 16.3H16.3L21.5 18H25.1L31.4 18.6L34.6 20.3L37.1 21.1L40.7 21.3L44.6 20.8L50.5 17.8L56.5 20.2L60.5 18.6L63.7 18.1L69.2 19L73.4 20.8L78.3 21.4L84.3 20.3L87 22.2L89.5 21.8L94.9 18L98.3 20.2L104.6 19.2L108.8 17.2L115.2 17.3L121.7 21.5L128.9 20.8L134.5 24.3L141.6 23.4L145.7 22.2L148.9 23.9L152.2 22L157.4 23.9L162.9 26.8L167.5 25.9L170.2 28.3L173.3 30.2L179 31.8L183.6 30.2L187.6 31L194.4 31.5L199.3 29.5L203.3 27.6L207.6 28.8L213.3 26.9L216.2 26.3L223.1 26.9L229.4 28L235.7 26.1L239.6 25.5L245.6 23.2L251.3 22.7L256.6 20.9L261.4 22.9L267.9 22.4L274.1 25.3L280.8 26.5L288.2 26.7L293.3 23.3L300.5 22.7L306.6 22.6L313 21.8L317.6 22.1L323.3 22.8L326.6 21.9L330.2 22.5L332.9 21.5L335.7 19.8L339.1 19L343.9 18L349.3 15.5L351.9 15.3L356.4 13.3L360.8 12.7L363.7 14.5L369.2 16.5L373.7 17L378.1 15.7L381 19.2V62.8H6Z" fill="#FFD23F"/>
+<rect id="Cache-ombre (jaune Fond)" x="6" y="40.8" width="375" height="64" fill="#FFD23F"/>
+</g>
+<defs>
+<filter id="filter0_d_0_4" x="0" y="0" width="387" height="65.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="-3"/>
+<feGaussianBlur stdDeviation="3"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_4"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_4" result="shape"/>
+</filter>
+</defs>
+</svg>
