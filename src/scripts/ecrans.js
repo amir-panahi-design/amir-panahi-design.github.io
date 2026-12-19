@@ -81,6 +81,7 @@ function poser(scene) {
     const ecran = document.createElement("div");
     ecran.className = "ecran";
     ecran.style.cssText = `width:${w}px;height:${h}px;transform:matrix3d(${m.join(",")});--i:${i};--decalage:${-i * 1.3}s`;
+    geometrie.set(ecran, { w, h, q });
     for (const [etat, id] of [["repos", cfg.repos], ["survol", cfg.survol]]) {
       const face = document.createElement("div");
       face.className = `face face--${etat}`;
@@ -93,10 +94,19 @@ function poser(scene) {
   });
 }
 
+// La scène est mise à l'échelle par zoom (hero.css). Safari et Chrome n'appliquent pas le zoom pareil à un matrix3d
+// (perspective) : chaque écran annule donc le zoom (zoom 1/k) et reçoit une matrice calculée en px réels.
+const geometrie = new WeakMap();
 function echelle() {
   const vw = innerWidth, vh = document.querySelector(".hero").clientHeight;
   for (const s of document.querySelectorAll(".scene")) {
-    s.style.setProperty("--k", Math.max(vw / s.dataset.w, vh / s.dataset.h));
+    const k = Math.max(vw / s.dataset.w, vh / s.dataset.h);
+    s.style.setProperty("--k", k);
+    for (const ecran of s.querySelectorAll(".ecran")) {
+      const { w, h, q } = geometrie.get(ecran);
+      ecran.style.zoom = 1 / k;
+      ecran.style.transform = `matrix3d(${matrice(w, h, q.map(([x, y]) => [x * k, y * k])).join(",")})`;
+    }
   }
 }
 
