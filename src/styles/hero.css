@@ -1,8 +1,11 @@
-/* ===== Hero : une scène à la taille du rendu, mise à l'échelle « cover » par ecrans.js ===== */
+/* ===== Hero : une scène à la taille du rendu, mise à l'échelle « cover » par ecrans.js =====
+   zoom et non transform: scale : la scène est mise en page à sa vraie taille à l'écran. Avec scale, Safari (iPhone)
+   garde des calques de 1080 x 2340 multipliés par la densité de l'écran et la page plante faute de mémoire. */
 .hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--jaune); }
 .scene {
   position: absolute; left: 50%; top: 50%;
-  transform: translate(-50%, -50%) scale(var(--k, 1));
+  zoom: var(--k, 1);
+  transform: translate(-50%, -50%);
   transform-origin: center;
   opacity: 0; transition: opacity .4s ease-out;
 }

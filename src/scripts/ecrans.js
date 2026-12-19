@@ -155,11 +155,12 @@ function impact(bat) {
   const zoom = 1 + 2 * Math.max(...pas.map(([x, y]) => Math.max((Math.abs(y) + 1) / hero.clientHeight, (Math.abs(x) + 1) / hero.clientWidth)));
   const scene = bat.closest(".scene");
   const k = Number(getComputedStyle(scene).getPropertyValue("--k")) || 1;
-  // même transform que le CSS (centrée, échelle k), plus le décalage et le zoom : le zoom part du centre de l'écran
-  const pose = (x, y, z) => ({ transform: `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${k * z})` });
+  // même transform que le CSS (centrée ; l'échelle k vient du zoom), plus le décalage et le zoom : le zoom part du centre de l'écran.
+  // Les px d'un transform sont multipliés par le zoom de la scène : le décalage est donc divisé par k.
+  const pose = (x, y, z) => ({ transform: `translate(${x / k}px, ${y / k}px) translate(-50%, -50%) scale(${z})` });
   scene.animate([pose(0, 0, 1), ...pas.map(([x, y]) => pose(x, y, zoom)), pose(0, 0, 1)], { duration: 380, easing: "ease-out" });
   const zone = bat.querySelector(".eclats");
-  const largeur = zone.offsetWidth;
+  const largeur = parseFloat(zone.style.width); // largeur posée en unités de la scène (offsetWidth varie selon le navigateur avec zoom)
   const f = Math.min(1, Math.max(0.35, largeur / 550)); // éclats à l'échelle de l'immeuble
   // éclats de béton projetés en arc
   for (let n = 0; n < 7; n += 1) {
