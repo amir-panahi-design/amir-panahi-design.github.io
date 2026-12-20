@@ -9,6 +9,18 @@ const PC = matchMedia("(min-width: 1100px)");
 const FIN = 0.92; // la rame est arrivée à 92 % du défilement épinglé : courte pause, puis la page continue (on voit qu'il y a une suite)
 
 if (section) {
+  // images du train téléchargées dès la fin du chargement de la page (hors barre de chargement) :
+  // en défilant vite, la rame arrivait parfois avant ses images. Celles cachées à cette taille d'écran restent en attente.
+  const precharger = () => {
+    for (const img of section.querySelectorAll("img[loading=lazy]")) {
+      if (getComputedStyle(img).display === "none") continue;
+      img.loading = "eager";
+      img.decode().catch(() => {}); // image cassée : rien de plus
+    }
+  };
+  if (document.readyState === "complete") precharger();
+  else addEventListener("load", precharger, { once: true });
+
   let image = 0;
 
   const mettreAJour = () => {
