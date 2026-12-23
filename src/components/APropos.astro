@@ -221,6 +221,11 @@ const domaines = ["Design graphique", "Illustration", "UI UX"];
 
   .portrait { position: absolute; left: 6px; bottom: -30px; width: 189px; }
   .portrait img { width: 100%; height: auto; }
+  /* même survol que les polaroïds ; sur l'image, pas sur .portrait : la zone survolée ne bouge pas, donc pas de tremblement au bord */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .portrait img { transition: scale .3s cubic-bezier(.3, 1.4, .5, 1), rotate .3s cubic-bezier(.3, 1.4, .5, 1); }
+    .portrait:hover img { scale: 1.03; rotate: 1.5deg; }
+  }
   .note {
     position: absolute; left: 163px; top: 54px; margin: 0;
     font: 700 24px/1 "Caveat", cursive; color: var(--rose-fonce); white-space: nowrap;
