@@ -100,7 +100,11 @@ const dechire = (format: "pc" | "mo") => (papier === "blanc" ? `/contact/dechire
     display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; margin: 0; padding: 0; list-style: none; /* petit téléphone : Instagram passe à la ligne */
     font: 500 14px/1 var(--f-texte); white-space: nowrap;
   }
-  .contact__liens a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .contact__liens a { color: inherit; text-decoration: underline; text-underline-offset: 3px; transition: color .15s ease-out, text-underline-offset .15s ease-out; }
+  /* même survol que les liens du menu (Header.astro) */
+  @media (hover: hover) {
+    .contact__liens a:hover { color: var(--jaune); text-decoration: underline wavy 2px var(--magenta); text-underline-offset: 6px; }
+  }
   .contact__mail { letter-spacing: 0.04em; }
 
   /* ===== PC (maquette 1280 x 820) : le rendu suit la largeur, les textes ne grossissent pas au-delà de la maquette ===== */
@@ -122,7 +126,7 @@ const dechire = (format: "pc" | "mo") => (papier === "blanc" ? `/contact/dechire
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .contact__bouton { transition: none; }
+    .contact__bouton, .contact__liens a { transition: none; }
     /* mouvement réduit activé en cours de route : feu vert fixe, sans grésillement */
     .contact .contact__calque--feu-rouge { opacity: 0 !important; animation: none !important; }
     .contact .contact__calque--feu-vert { opacity: 1 !important; animation: none !important; }
