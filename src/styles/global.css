@@ -60,13 +60,13 @@ button { font: inherit; color: inherit; }
   .cta { transition: none; }
 }
 
-/* ===== Barre de défilement : curseur jaune à ombre magenta sur encre, comme les boutons =====
+/* ===== Barre de défilement : curseur jaune sur encre, magenta tant qu'on le tient =====
    Souris seulement : sur téléphone, le système garde la sienne. */
 @media (hover: hover) and (pointer: fine) {
   ::-webkit-scrollbar { width: 16px; height: 16px; }
   ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--encre); }
-  ::-webkit-scrollbar-thumb { background: var(--jaune); border: 3px solid var(--encre); box-shadow: inset -3px 0 0 var(--magenta); }
-  ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background: var(--magenta); }
+  ::-webkit-scrollbar-thumb { background: var(--jaune); border: 3px solid var(--encre); }
+  ::-webkit-scrollbar-thumb:active { background: var(--magenta); }
 
   /* Firefox ne connaît que les couleurs. Pas ailleurs : Chrome ignorerait les règles ci-dessus. */
   @supports not selector(::-webkit-scrollbar) {
