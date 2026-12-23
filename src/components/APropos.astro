@@ -160,13 +160,24 @@ const domaines = ["Design graphique", "Illustration", "UI UX"];
   .polaroid:nth-child(1) { left: max(-8.7px, -2.6%); top: calc(50.6 * var(--pu)); rotate: 6deg; }
   .polaroid:nth-child(2) { left: min(111.2px, 33.2%); top: calc(26.4 * var(--pu)); rotate: -3deg; }
   .polaroid:nth-child(3) { left: min(214.7px, 64.1%); top: calc(49.8 * var(--pu)); rotate: 3deg; }
+  /* survol : la photo grandit, tourne un peu et passe devant (opacity et translate : apparition, voir global.css) */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .polaroids .polaroid {
+      transition: opacity .7s cubic-bezier(.22, 1, .36, 1) var(--delai), translate .7s cubic-bezier(.22, 1, .36, 1) var(--delai),
+        scale .3s cubic-bezier(.3, 1.4, .5, 1), rotate .3s cubic-bezier(.3, 1.4, .5, 1);
+    }
+    .polaroid:hover { z-index: 1; scale: 1.08; }
+    .polaroid:nth-child(1):hover { rotate: 2deg; }
+    .polaroid:nth-child(2):hover { rotate: 1deg; }
+    .polaroid:nth-child(3):hover { rotate: -1deg; }
+  }
 
   .filet { margin: 28px 0 0; border: 0; height: 1px; background: var(--encre); }
 
   .etiquette {
     justify-self: start; width: max-content; margin: 0; padding: 4px 7px;
     background: var(--encre); color: var(--acide);
-    font: 500 12px/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase;
+    font: 500 14px/1 var(--f-texte);
   }
   .infos { display: flex; flex-wrap: wrap; column-gap: 20px; row-gap: 22px; margin: 20px 0 0; }
   .info { display: grid; gap: 10px; align-content: start; }
@@ -178,7 +189,7 @@ const domaines = ["Design graphique", "Illustration", "UI UX"];
 
   .domaines { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 0; padding: 0; list-style: none; }
   .domaines li { display: flex; align-items: baseline; gap: 8px; width: 161px; font-weight: 600; font-size: 16px; line-height: 1.35; }
-  .num { font: 500 12px/1 var(--f-mono); letter-spacing: 0.1em; color: var(--rose-fonce); }
+  .num { font: 500 14px/1 var(--f-texte); color: var(--rose-fonce); }
 
   .outils { display: grid; gap: 10px; margin-top: 22px; }
   .outils__liste { --t: 34px; display: flex; flex-wrap: wrap; gap: 26px 8px; max-width: 244px; margin: 0; padding: 0; list-style: none; }
@@ -196,7 +207,7 @@ const domaines = ["Design graphique", "Illustration", "UI UX"];
     translate: calc(-50% + var(--decal)) 0;
     padding: 3px 6px; border-radius: 2px;
     background: var(--encre); color: var(--acide);
-    font: 500 12px/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+    font: 500 14px/1 var(--f-texte); white-space: nowrap;
     opacity: 0; pointer-events: none; transition: opacity .12s ease-out;
   }
   .outil.ouvert .outil__nom, .outil:focus-visible .outil__nom { opacity: 1; }

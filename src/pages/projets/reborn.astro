@@ -227,7 +227,7 @@ const total = String(dessins.length).padStart(2, "0");
     left: calc(16 * var(--u)); top: calc(84 * var(--u));
     padding: 6px 10px; border: 2px solid currentColor; border-radius: 4px;   /* contour : le retour doit se voir (Amir) ; compact en mobile pour ne pas toucher l'image */
     display: flex; align-items: center; gap: 10px; color: var(--encre);
-    font: 500 12px / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+    font: 500 14px / normal var(--f-texte); text-decoration: none;
   }
   .retour img { width: 18px; height: 18px; transition: translate .15s ease-out; }
   .retour:hover img { translate: -3px 0; }
@@ -241,9 +241,9 @@ const total = String(dessins.length).padStart(2, "0");
     font: 400 calc(16 * var(--u)) / 1.5 var(--f-texte);
   }
   .haut__infos { left: calc(16 * var(--u)); top: calc(649 * var(--u)); width: calc(343 * var(--u)); }
-  .info { display: flex; padding: 12px 0; border-top: 1px solid #11111140; font: 500 12px / normal var(--f-mono); }
-  .info dt { flex: none; width: calc(84 * var(--u)); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
-  .info dd { margin: 0; letter-spacing: .04em; }
+  .info { display: flex; padding: 12px 0; border-top: 1px solid #11111140; font: 500 14px / normal var(--f-texte); }
+  .info dt { flex: none; width: calc(84 * var(--u)); font-weight: 600; opacity: .7; }
+  .info dd { margin: 0; }
 
   /* ---------- Les dessins ---------- */
   .dessins { position: relative; }
@@ -251,7 +251,7 @@ const total = String(dessins.length).padStart(2, "0");
   .dessins__tete > * { position: absolute; margin: 0; }
   .dessins__titre { left: calc(16 * var(--u)); top: 0; font: 400 calc(34 * var(--u)) / 1.1 var(--f-titre); letter-spacing: -.02em; white-space: nowrap; }
   .dessins__accroche { left: calc(16 * var(--u)); top: calc(47 * var(--u)); width: calc(343 * var(--u)); font: 600 calc(19 * var(--u)) / 1.35 var(--f-texte); letter-spacing: -.005em; }
-  .dessins__compteur { right: calc(16 * var(--u)); top: calc(14 * var(--u)); font: 500 calc(13 * var(--u)) / normal var(--f-mono); letter-spacing: .06em; }
+  .dessins__compteur { right: calc(16 * var(--u)); top: calc(14 * var(--u)); font: 500 calc(15 * var(--u)) / normal var(--f-texte); }
   .dessins__bouton { display: none; }
 
   .galerie {
@@ -273,11 +273,11 @@ const total = String(dessins.length).padStart(2, "0");
     position: absolute; left: calc(8 * var(--u)); bottom: calc(12 * var(--u)); z-index: 1;
     display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 0; border-radius: 4px;
     background: var(--encre); color: #fff; cursor: pointer;
-    font: 500 10px / normal var(--f-mono); letter-spacing: .06em; text-transform: uppercase;
+    font: 500 12px / normal var(--f-texte);
   }
   .case__etiquette img { position: static; width: 8px; height: 9px; }
   .case__etiquette:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
-  .case__legende { margin: 12px 0 0; font: 500 11px / normal var(--f-mono); letter-spacing: .06em; text-transform: uppercase; white-space: pre; }
+  .case__legende { margin: 12px 0 0; font: 500 13px / normal var(--f-texte); white-space: pre; }
 
   /* aides : souris ou doigt */
   .etiquette--souris, .aide--souris { display: none; }
@@ -289,7 +289,7 @@ const total = String(dessins.length).padStart(2, "0");
   .progression { margin-top: calc(34 * var(--u)); padding: 0 calc(16 * var(--u)); }
   .progression__piste { height: 3px; background: #11111126; }
   .progression__barre { width: calc(var(--part) * 100%); height: 100%; background: var(--encre); transition: width .25s ease-out; }
-  .progression__aide { margin: 13px 0 0; font: 500 11px / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+  .progression__aide { margin: 13px 0 0; font: 500 13px / normal var(--f-texte); opacity: .8; }
 
   /* ---------- Projet suivant (comme Kamakura et DOIT GYM) ---------- */
   .suivant__cadre {
@@ -300,15 +300,15 @@ const total = String(dessins.length).padStart(2, "0");
     content: ""; position: absolute; top: 0; left: calc(16 * var(--u)); right: calc(16 * var(--u));
     height: 1px; background: #11111133;
   }
-  .suivant__etiquette { margin: 0; font: 500 calc(11 * var(--u)) / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+  .suivant__etiquette { margin: 0; font: 500 calc(13 * var(--u)) / normal var(--f-texte); opacity: .75; }
   .suivant__lien { display: flex; align-items: center; gap: calc(16 * var(--u)); margin-top: calc(15.7 * var(--u)); color: var(--encre); text-decoration: none; }
   .suivant__vignette { flex: none; width: calc(112 * var(--u)); height: calc(80 * var(--u)); object-fit: cover; border: 2px solid var(--encre); border-radius: 4px; }
   .suivant__texte { display: flex; flex-direction: column; gap: 8px; width: calc(175 * var(--u)); }
   .suivant__nom { font: 400 calc(26 * var(--u)) / normal var(--f-titre); letter-spacing: -.02em; }
-  .suivant__info { font: 500 calc(10 * var(--u)) / normal var(--f-mono); letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .suivant__info { font: 500 calc(12 * var(--u)) / normal var(--f-texte); opacity: .75; }
   .suivant__fleche { flex: none; width: calc(24 * var(--u)); height: auto; transition: translate .18s ease-out; }
   .suivant__lien:hover .suivant__fleche { translate: 6px 0; }
-  .suivant__tous { margin-top: calc(28 * var(--u)); color: var(--encre); font: 500 calc(11 * var(--u)) / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .suivant__tous { margin-top: calc(28 * var(--u)); color: var(--encre); font: 500 calc(13 * var(--u)) / normal var(--f-texte); }
 
   /* ---------- PC ---------- */
   @media (min-width: 1100px) {
@@ -348,9 +348,9 @@ const total = String(dessins.length).padStart(2, "0");
       scroll-padding-inline: max(calc(80 * var(--u)), calc(50% - 560 * var(--u)));
     }
     .case { width: calc(var(--l) * var(--u)); }
-    .case__etiquette { left: calc(14 * var(--u)); bottom: calc(21 * var(--u)); font-size: 11px; }
+    .case__etiquette { left: calc(14 * var(--u)); bottom: calc(21 * var(--u)); font-size: 13px; }
     .case__etiquette img { width: 9px; height: 10px; }
-    .case__legende { font-size: 12px; }
+    .case__legende { font-size: 14px; }
 
     .progression { margin-top: calc(40 * var(--u)); padding: 0 calc(80 * var(--u)); }
     .progression__aide { margin-top: 13px; }
@@ -360,14 +360,14 @@ const total = String(dessins.length).padStart(2, "0");
       margin-top: calc(196 * var(--u)); padding: calc(40 * var(--u)) calc(80 * var(--u)) calc(36 * var(--u));
     }
     .suivant__cadre::before { left: calc(80 * var(--u)); right: calc(80 * var(--u)); }
-    .suivant__etiquette { flex: 0 0 100%; font-size: calc(12 * var(--u)); }
+    .suivant__etiquette { flex: 0 0 100%; font-size: calc(14 * var(--u)); }
     .suivant__lien { gap: calc(28 * var(--u)); margin-top: calc(20.4 * var(--u)); }
     .suivant__vignette { width: calc(192 * var(--u)); height: calc(128 * var(--u)); }
     .suivant__texte { width: auto; }
     .suivant__nom { font-size: calc(44 * var(--u)); }
-    .suivant__info { font-size: calc(12 * var(--u)); }
+    .suivant__info { font-size: calc(14 * var(--u)); }
     .suivant__fleche { width: calc(36 * var(--u)); }
-    .suivant__tous { margin-top: calc(20.4 * var(--u)); font-size: calc(12 * var(--u)); }
+    .suivant__tous { margin-top: calc(20.4 * var(--u)); font-size: calc(14 * var(--u)); }
   }
 
   @media (prefers-reduced-motion: reduce) {

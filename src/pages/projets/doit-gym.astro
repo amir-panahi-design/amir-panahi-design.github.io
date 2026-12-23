@@ -212,7 +212,7 @@ const pages = [
     left: calc(16 * var(--u)); top: calc(84 * var(--u));
     padding: 6px 10px; border: 2px solid currentColor; border-radius: 4px;   /* contour : le retour doit se voir (Amir) ; compact en mobile pour ne pas toucher l'image */
     display: flex; align-items: center; gap: 10px;
-    font: 500 12px / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+    font: 500 14px / normal var(--f-texte); text-decoration: none;
   }
   .retour img { width: 18px; height: 18px; transition: translate .15s ease-out; }
   .retour:hover img { translate: -3px 0; }
@@ -226,15 +226,15 @@ const pages = [
     font: 400 calc(16 * var(--u)) / 1.5 var(--f-texte); opacity: .85;
   }
   .haut__infos { left: calc(16 * var(--u)); top: calc(613 * var(--u)); width: calc(343 * var(--u)); }
-  .info { display: flex; padding: 12px 0; border-top: 1px solid #f6f6f333; font: 500 12px / normal var(--f-mono); }
-  .info dt { flex: none; width: calc(84 * var(--u)); letter-spacing: .08em; text-transform: uppercase; }
-  .info dd { margin: 0; letter-spacing: .04em; }
+  .info { display: flex; padding: 12px 0; border-top: 1px solid #f6f6f333; font: 500 14px / normal var(--f-texte); }
+  .info dt { flex: none; width: calc(84 * var(--u)); font-weight: 600; }
+  .info dd { margin: 0; }
   .haut__bouton { left: calc(16 * var(--u)); top: calc(760 * var(--u)); }
 
   .bouton-site {
     display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px;
     border-radius: 4px; background: var(--vert); color: var(--nuit); box-shadow: 4px 4px 0 var(--nuit);
-    font: 500 14px / normal var(--f-mono); letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+    font: 600 15px / normal var(--f-texte); letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
     transition: translate .15s ease-out, box-shadow .15s ease-out;
   }
   .bouton-site img { width: 16px; height: 16px; }
@@ -268,7 +268,7 @@ const pages = [
     border-radius: 6px; background: var(--vert); color: var(--nuit); box-shadow: 6px 6px 0 var(--nuit);
   }
   .smart p { position: absolute; left: 28px; margin: 0; }
-  .smart__etiquette { top: 26px; font: 500 12px / normal var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .smart__etiquette { top: 26px; font: 500 14px / normal var(--f-texte); }
   .smart__nombre { top: 46px; font: 400 80px / normal var(--f-titre); }
   .smart__texte { top: 150px; width: calc(290 * var(--u)); font: 600 16px / 1.4 var(--f-texte); }
 
@@ -283,7 +283,7 @@ const pages = [
   .matrice__axe--v { left: calc(199 * var(--m)); top: calc(49 * var(--m)); width: 1px; height: calc(260 * var(--m)); }
   .matrice__axe--h { left: calc(39 * var(--m)); top: calc(179 * var(--m)); width: calc(320 * var(--m)); height: 1px; }
   .matrice__label {
-    font: 500 calc(10 * var(--m)) / normal var(--f-mono); letter-spacing: .06em; text-transform: uppercase; opacity: .7; white-space: nowrap;
+    font: 500 calc(12 * var(--m)) / normal var(--f-texte); opacity: .7; white-space: nowrap;
   }
   .matrice__label--haut { left: 50%; translate: -50% 0; top: calc(25 * var(--m)); }
   .matrice__label--bas { left: 50%; translate: -50% 0; top: calc(317 * var(--m)); }
@@ -319,7 +319,7 @@ const pages = [
     border: 1px solid #11111126; border-radius: 5px;
   }
   /* tailles de texte arrondies vers le haut sur mobile : la maquette (6,7 et 8,3 px) serait illisible sur un téléphone */
-  .etape__lettre { margin: calc(12 * var(--f)) 0 0; font: 500 9px / 1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
+  .etape__lettre { margin: calc(12 * var(--f)) 0 0; font: 500 11px / 1 var(--f-texte); }
   .etape__texte { margin: 4px 0 0; font: 400 11px / 1.5 var(--f-texte); }
   .etape__fleche {
     position: absolute; left: calc(100% + 6.67 * var(--f)); top: calc(64.6 * var(--f));
@@ -327,7 +327,7 @@ const pages = [
   }
   .aide {
     margin: calc(10 * var(--u)) 0 0;
-    font: 500 calc(11 * var(--u)) / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .8;
+    font: 500 calc(13 * var(--u)) / normal var(--f-texte); opacity: .8;
   }
 
   /* pages du site : grille 2 × 2 */
@@ -347,7 +347,7 @@ const pages = [
   .film__lecture img { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; translate: -50% -50%; transition: scale .18s ease-out; }
   .film__lecture:hover img { scale: 1.08; }
   .film__lecture:focus-visible { outline: 3px solid var(--magenta); outline-offset: -6px; }
-  .film__duree { position: absolute; right: calc(26 * var(--u)); bottom: calc(13 * var(--u)); color: var(--papier); font: 500 12px / normal var(--f-mono); letter-spacing: .06em; }
+  .film__duree { position: absolute; right: calc(26 * var(--u)); bottom: calc(13 * var(--u)); color: var(--papier); font: 500 14px / normal var(--f-texte); }
   .partie__bouton { justify-self: start; margin-top: calc(41 * var(--u)); }
 
   /* ---------- Projet suivant ---------- */
@@ -360,15 +360,15 @@ const pages = [
     content: ""; position: absolute; top: 0; left: calc(16 * var(--u)); right: calc(16 * var(--u));
     height: 1px; background: #11111133;
   }
-  .suivant__etiquette { margin: 0; font: 500 calc(11 * var(--u)) / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+  .suivant__etiquette { margin: 0; font: 500 calc(13 * var(--u)) / normal var(--f-texte); opacity: .75; }
   .suivant__lien { display: flex; align-items: center; gap: calc(16 * var(--u)); margin-top: calc(15.7 * var(--u)); color: var(--encre); text-decoration: none; }
   .suivant__vignette { flex: none; width: calc(112 * var(--u)); height: calc(80 * var(--u)); object-fit: cover; border: 2px solid var(--encre); border-radius: 4px; }
   .suivant__texte { display: flex; flex-direction: column; gap: 8px; width: calc(175 * var(--u)); }
   .suivant__nom { font: 400 calc(26 * var(--u)) / normal var(--f-titre); letter-spacing: -.02em; }
-  .suivant__info { font: 500 calc(10 * var(--u)) / normal var(--f-mono); letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .suivant__info { font: 500 calc(12 * var(--u)) / normal var(--f-texte); opacity: .75; }
   .suivant__fleche { flex: none; width: calc(24 * var(--u)); height: auto; transition: translate .18s ease-out; }
   .suivant__lien:hover .suivant__fleche { translate: 6px 0; }
-  .suivant__tous { margin-top: calc(28 * var(--u)); color: var(--encre); font: 500 calc(11 * var(--u)) / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .suivant__tous { margin-top: calc(28 * var(--u)); color: var(--encre); font: 500 calc(13 * var(--u)) / normal var(--f-texte); }
 
   /* ---------- PC ---------- */
   @media (min-width: 1100px) {
@@ -413,7 +413,7 @@ const pages = [
     .frise { --f: calc(1.12 * var(--u)); /* 4 étapes + 3 écarts = 1000 f : la frise remplit les 1120 de large */ margin: calc(60 * var(--u)) 0 0; padding: 0; overflow: visible; }
     .frise__titre { font-size: calc(26 * var(--u)); }
     .frise__etapes { width: auto; margin-top: calc(18.9 * var(--u)); }
-    .etape__lettre { margin-top: calc(11.7 * var(--f)); font-size: calc(10.833 * var(--f)); }
+    .etape__lettre { margin-top: calc(11.7 * var(--f)); font-size: calc(12.5 * var(--f)); }
     .etape__texte { margin-top: calc(5 * var(--f)); font-size: calc(13.333 * var(--f)); line-height: 1.6; }
     .aide--glisser { display: none; }
 
@@ -432,14 +432,14 @@ const pages = [
       margin-top: calc(60 * var(--u)); padding: calc(40 * var(--u)) calc(80 * var(--u)) calc(36 * var(--u));
     }
     .suivant__cadre::before { left: calc(80 * var(--u)); right: calc(80 * var(--u)); }
-    .suivant__etiquette { flex: 0 0 100%; font-size: calc(12 * var(--u)); }
+    .suivant__etiquette { flex: 0 0 100%; font-size: calc(14 * var(--u)); }
     .suivant__lien { gap: calc(28 * var(--u)); margin-top: calc(20.4 * var(--u)); }
     .suivant__vignette { width: calc(192 * var(--u)); height: calc(128 * var(--u)); }
     .suivant__texte { width: auto; }
     .suivant__nom { font-size: calc(44 * var(--u)); }
-    .suivant__info { font-size: calc(12 * var(--u)); }
+    .suivant__info { font-size: calc(14 * var(--u)); }
     .suivant__fleche { width: calc(36 * var(--u)); }
-    .suivant__tous { margin-top: calc(20.4 * var(--u)); font-size: calc(12 * var(--u)); }
+    .suivant__tous { margin-top: calc(20.4 * var(--u)); font-size: calc(14 * var(--u)); }
   }
 
   @media (prefers-reduced-motion: reduce) {

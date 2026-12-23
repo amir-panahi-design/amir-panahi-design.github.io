@@ -5,7 +5,7 @@ export interface ProjetVisionneuse {
   nom: string;
   info: string; // ligne sous le titre
   vues: string[]; // images à feuilleter
-  prefixe: string; // devant le compteur de pages (« P. », « ÉTAPE »)
+  prefixe: string; // devant le compteur de pages (« P. », « Étape »)
   voir: string; // lien du bouton « Voir le projet », vide = pas de bouton
 }
 interface Props { projets: ProjetVisionneuse[] }
@@ -24,7 +24,7 @@ const { projets } = Astro.props;
   </div>
   <div class="visio__scene">
     <img class="visio__oeuvre" alt="" decoding="async" />
-    <a class="visio__voir" href="/" hidden>Voir le projet&nbsp;&nbsp;→</a>
+    <a class="visio__voir" href="/" hidden>Voir le projet</a>
   </div>
   <button class="visio__fleche visio__fleche--prec" type="button" data-sens="-1">
     <img src="/tous-projets/precedent.svg" width="24" height="24" alt="Précédent" />
@@ -62,7 +62,7 @@ const { projets } = Astro.props;
   .visio__haut { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 28px 16px 0; }
   .visio__legende { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .visio__titre { margin: 0; font: 400 22px / normal var(--f-titre); letter-spacing: -.01em; }
-  .visio__infos { margin: 0; font: 500 11px / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+  .visio__infos { margin: 0; font: 500 13px / normal var(--f-texte); opacity: .7; }
   .visio__fermer {
     flex: none; display: grid; place-items: center; width: 48px; height: 48px;
     border: 0; border-radius: 4px; background: var(--papier); cursor: pointer;
@@ -84,7 +84,7 @@ const { projets } = Astro.props;
   .visio__voir {
     display: inline-flex; align-items: center; height: 38px; padding: 0 22px;
     border: 2px solid var(--encre); border-radius: 6px; background: var(--jaune); color: var(--encre);
-    box-shadow: 3px 3px 0 var(--magenta); white-space: pre;
+    box-shadow: 3px 3px 0 var(--magenta); white-space: nowrap;
     font: 600 12px / normal var(--f-texte); letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
     transition: translate .15s ease-out, box-shadow .15s ease-out;
   }
@@ -114,8 +114,8 @@ const { projets } = Astro.props;
     .visio__fleche:hover { background: #f6f6f326; }
   }
   .visio__bas { padding: 0 16px 33px; text-align: center; }
-  .visio__compteur { margin: 0; font: 500 14px / normal var(--f-mono); letter-spacing: .06em; }
-  .visio__aide { margin: 8px 0 0; font: 500 11px / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+  .visio__compteur { margin: 0; font: 500 15px / normal var(--f-texte); }
+  .visio__aide { margin: 8px 0 0; font: 500 13px / normal var(--f-texte); opacity: .8; }
   .visio__aide--clavier { display: none; }
   @media (hover: hover) and (pointer: fine) {
     .visio__aide--clavier { display: block; }
@@ -126,7 +126,7 @@ const { projets } = Astro.props;
   @media (min-width: 1100px) {
     .visio__haut { padding: 32px 40px 0; }
     .visio__titre { font-size: 28px; }
-    .visio__infos { font-size: 12px; }
+    .visio__infos { font-size: 14px; }
     .visio__scene { gap: 26px; padding: 16px 136px; }
     .visio__oeuvre { max-width: min(58.5vw, 100%); max-height: calc(100dvh - 208px - var(--voir)); }
     .visio__fleche {

@@ -259,7 +259,7 @@ const style = (p) => {
   .projet__infos { position: absolute; left: calc(20 * var(--u)); top: calc(516 * var(--u)); width: calc(243 * var(--u)); display: flex; flex-direction: column; gap: calc(12 * var(--u)); }
   .projet__numero { margin: 0; font: 400 calc(72 * var(--u))/0.9 var(--f-titre); color: #fff; }
   .projet__nom { margin: 0; font: 400 calc(36 * var(--u))/1 var(--f-titre); letter-spacing: -0.01em; color: var(--encre); }
-  .projet__type { margin: 0; font: 500 max(11px, calc(12 * var(--u)))/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--encre); white-space: nowrap; }
+  .projet__type { margin: 0; font: 500 max(13px, calc(14 * var(--u)))/1 var(--f-texte); color: var(--encre); white-space: nowrap; }
   .projet__bouton { margin-top: calc(20 * var(--u)); } /* espace Figma (8) + gap */
 
   .cta {
@@ -304,7 +304,7 @@ const style = (p) => {
   .doit-etape__image { display: block; width: 100%; height: auto; border-radius: 6px; }
   .doit-etape__numero {
     margin: calc(14 * var(--u)) 0 0;
-    font: 500 max(11px, calc(12 * var(--u)))/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--vert-doit);
+    font: 500 max(13px, calc(14 * var(--u)))/1 var(--f-texte); color: var(--vert-doit);
   }
   .doit-etape__texte { margin: calc(6 * var(--u)) 0 0; font: 400 max(13px, calc(15 * var(--u)))/1.6 var(--f-texte); }
   .doit-etape__fleche { display: none; }
@@ -364,7 +364,7 @@ const style = (p) => {
     .projet__infos { left: calc(900 * var(--u)); top: calc(386 * var(--u)); width: auto; gap: calc(18 * var(--u)); }
     .projet__numero { font-size: calc(120 * var(--u)); }
     .projet__nom { font-size: calc(56 * var(--u)); }
-    .projet__type { font-size: 12px; }
+    .projet__type { font-size: 14px; }
     .projet__bouton { margin-top: calc(30 * var(--u)); align-self: flex-start; }
     .cta { padding: 17px 26px; font-size: 15px; letter-spacing: 0.06em; box-shadow: 5px 5px 0 var(--magenta); }
     .cta:hover { box-shadow: 7px 7px 0 var(--magenta); }
@@ -379,7 +379,7 @@ const style = (p) => {
     .frise { width: calc(1200 * var(--u)); }
     .frise__titre { font-size: calc(30 * var(--u)); }
     .frise__etapes { margin-top: calc(24 * var(--u)); grid-template-columns: repeat(4, 1fr); gap: calc(40 * var(--u)); }
-    .doit-etape__numero { margin-top: calc(14 * var(--u)); font-size: 13px; letter-spacing: 0.12em; }
+    .doit-etape__numero { margin-top: calc(14 * var(--u)); font-size: 15px; }
     .doit-etape__texte { font-size: max(14px, calc(16 * var(--u))); }
     .projet.projet--reborn { --u: min(1px, 100cqw / 1280); }
     .reborn-trait--mo { display: none; }
@@ -396,12 +396,12 @@ const style = (p) => {
       position: absolute; left: calc(648 * var(--u)); top: calc(1056 * var(--u));
       width: calc(303 * var(--u)); height: calc(52 * var(--u));
       background: #fff; border: calc(6 * var(--u)) solid var(--encre);
-      font: 500 12px/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--encre); white-space: nowrap;
+      font: 500 14px/1 var(--f-texte); color: var(--encre); white-space: nowrap;
     }
     .reborn__tomes { left: calc(944 * var(--u)); top: calc(60 * var(--u)); width: calc(296 * var(--u)); }
     .projet--reborn .projet__infos { left: calc(944 * var(--u)); top: calc(372 * var(--u)); width: auto; }
     /* la ligne d'infos part de 944 : à 12 px fixes elle dépasserait de l'écran sous 1280 px de large */
-    .projet--reborn .projet__type { font-size: max(10px, calc(12 * var(--u))); }
+    .projet--reborn .projet__type { font-size: max(12px, calc(14 * var(--u))); }
     .projet--reborn .projet__bouton { margin-top: 0; } /* pas d'espace en plus dans la maquette PC */
 
     /* flèche entre deux étapes, centrée sur la hauteur de l'image (171 / 2) */

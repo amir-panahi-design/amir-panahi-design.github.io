@@ -21,12 +21,61 @@ if (dialogue && source) {
   // projets dans l'ordre de la page ; ceux cachés par un filtre sont sautés
   const visibles = () => [...new Set(declencheurs.filter((d) => !d.closest("[hidden]")).map((d) => Number(d.dataset.visio)))];
 
-  const afficher = () => {
+  // Glissade : l'image actuelle part d'un côté pendant que la nouvelle arrive de l'autre (sens : 1 = suivante, -1 = précédente).
+  // Une copie garde l'ancienne image à l'écran tant que la nouvelle n'est pas chargée.
+  let sortante = null;
+  let demande = 0;
+  const glisser = async (sens, src) => {
+    const moi = ++demande;
+    if (!sortante) {
+      const { left, top, width, height } = oeuvre.getBoundingClientRect();
+      sortante = oeuvre.cloneNode();
+      sortante.alt = "";
+      sortante.decoding = "sync";
+      sortante.style.cssText = `position:absolute;left:${left}px;top:${top}px;width:${width}px;height:${height}px;max-width:none;max-height:none`;
+      oeuvre.before(sortante);
+      oeuvre.style.visibility = "hidden";
+    }
+    oeuvre.src = src;
+    await oeuvre.decode().catch(() => {}); // image introuvable : on affiche quand même son texte
+    if (moi !== demande) return; // on est déjà passé à une autre image
+    const distance = sens * dialogue.clientWidth;
+    const reglages = { duration: 450, easing: "cubic-bezier(.22, 1, .36, 1)" };
+    const copie = sortante;
+    sortante = null;
+    copie.animate({ translate: ["0px", `${-distance}px`] }, reglages).onfinish = () => copie.remove();
+    oeuvre.style.visibility = "";
+    oeuvre.animate({ translate: [`${distance}px`, "0px"] }, reglages);
+  };
+  // à l'ouverture : plus rien d'une glissade précédente (visionneuse fermée en plein mouvement)
+  const arreterGlissade = () => {
+    demande += 1;
+    sortante = null;
+    for (const image of dialogue.querySelectorAll(".visio__oeuvre")) if (image !== oeuvre) image.remove();
+    for (const animation of oeuvre.getAnimations()) animation.cancel();
+    oeuvre.style.visibility = "";
+  };
+
+  // image d'à côté : page suivante du projet, sinon projet suivant visible
+  const voisine = (sens) => {
+    if (projets[projet].vues[page + sens]) return { projet, page: page + sens };
+    const liste = visibles();
+    const autre = liste[(liste.indexOf(projet) + sens + liste.length) % liste.length];
+    return { projet: autre, page: sens > 0 ? 0 : projets[autre].vues.length - 1 };
+  };
+
+  const afficher = (sens = 0) => {
     const p = projets[projet];
     const total = p.vues.length;
     titre.textContent = p.nom;
     infos.textContent = p.info;
-    oeuvre.src = p.vues[page];
+    if (sens && !calme.matches) {
+      glisser(sens, p.vues[page]);
+    } else {
+      arreterGlissade();
+      oeuvre.src = p.vues[page];
+      if (!calme.matches) oeuvre.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
+    }
     oeuvre.alt = total > 1 ? `${p.nom}, ${page + 1} sur ${total}` : p.nom;
     // le lien porte le focus et va disparaître : le focus passe sur « Fermer »
     if (!p.voir && document.activeElement === voir) fermer.focus();
@@ -39,20 +88,16 @@ if (dialogue && source) {
       compteur.textContent = `${deux(liste.indexOf(projet) + 1)} / ${deux(liste.length)}`;
     }
     annonce.textContent = `${p.nom}, ${compteur.textContent}`;
-    if (!calme.matches) oeuvre.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
+    // les deux images d'à côté se chargent d'avance, pour que la glissade ne montre pas de vide
+    for (const cote of [1, -1]) {
+      const v = voisine(cote);
+      new Image().src = projets[v.projet].vues[v.page];
+    }
   };
 
   const changer = (sens) => {
-    const suivante = page + sens;
-    if (suivante >= 0 && suivante < projets[projet].vues.length) {
-      page = suivante;
-    } else {
-      const liste = visibles();
-      const i = liste.indexOf(projet);
-      projet = liste[(i + sens + liste.length) % liste.length];
-      page = sens > 0 ? 0 : projets[projet].vues.length - 1;
-    }
-    afficher();
+    ({ projet, page } = voisine(sens));
+    afficher(sens);
   };
 
   document.addEventListener("click", (e) => {

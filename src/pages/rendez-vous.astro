@@ -125,14 +125,14 @@ const objets = ["Stage", "Projet", "Question"];
   .billet__bandeau {
     display: flex; justify-content: space-between; align-items: center; gap: 16px;
     padding: 16px; background: var(--encre);
-    font: 500 13px / normal var(--f-mono); letter-spacing: .1em; text-transform: uppercase;
+    font: 500 15px / normal var(--f-texte);
   }
   .billet__bandeau h2 { margin: 0; font: inherit; color: var(--jaune); }
   .billet__numero { display: none; margin: 0; color: var(--papier); }
   .billet__champs { display: flex; flex-direction: column; gap: 16px; padding: 20px 16px; }
   .ligne { display: flex; flex-direction: column; gap: 16px; }
   .champ { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
-  .champ label { font: 500 11px / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .champ label { font: 500 13px / normal var(--f-texte); }
   .champ input, .champ select, .champ textarea {
     width: 100%; height: 46px; padding: 0 12px 0 14px;
     background: #fff; color: var(--encre); border: 2px solid var(--encre); border-radius: 4px;
@@ -163,7 +163,7 @@ const objets = ["Stage", "Projet", "Question"];
 
   /* ---------- Cartes de contact ---------- */
   .contacts { display: flex; flex-direction: column; gap: 16px; }
-  .contacts__titre { margin: 0; font: 500 12px / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .contacts__titre { margin: 0; font: 500 14px / normal var(--f-texte); }
   .carte {
     display: flex; align-items: center; gap: 16px; padding: 16px 20px 16px 16px;
     background: var(--papier); color: var(--encre); text-decoration: none;
@@ -175,7 +175,7 @@ const objets = ["Stage", "Projet", "Question"];
   .carte__icone { display: grid; place-items: center; flex: none; width: 48px; height: 48px; background: var(--jaune); border: 2px solid var(--encre); border-radius: 4px; }
   .carte__texte { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
   .carte__nom { font: 600 18px / normal var(--f-texte); }
-  .carte__detail { font: 500 12px / normal var(--f-mono); color: #707070; overflow-wrap: anywhere; }
+  .carte__detail { font: 500 14px / normal var(--f-texte); color: #707070; overflow-wrap: anywhere; }
   .carte__fleche { flex: none; transition: translate .15s ease-out; }
   .carte:hover .carte__fleche { translate: 3px 0; }
 

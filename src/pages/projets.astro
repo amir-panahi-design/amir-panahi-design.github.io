@@ -19,15 +19,15 @@ type Projet = {
   voir?: string; // bouton « Voir le projet »
 };
 
-const REBORN = "MANGA · UNIVERS ORIGINAL";
-const ROBLOX = "VISUELS DE JEU · BLENDER";
+const REBORN = "Manga · univers original";
+const ROBLOX = "Visuels de jeu · Blender";
 const pages = (dossier: string, n: number) => Array.from({ length: n }, (_, i) => `/tous-projets/${dossier}/page-${String(i + 1).padStart(2, "0")}.webp`);
 
 const projets: Projet[] = [
-  { nom: "DOIT GYM", metier: "ui-ux", image: "doit-gym", tailles: [1100, 2160], format: "550 / 345", large: true, info: "SITE WEB · FIGMA · HTML/CSS/JS", voir: "/projets/doit-gym" },
-  { nom: "Kamakura", metier: "design", image: "kamakura", tailles: [600, 700], format: "265 / 375", info: "BROCHURE A5 · INDESIGN", vues: pages("kamakura", 16), prefixe: "P. ", voir: "/projets/kamakura" },
+  { nom: "DOIT GYM", metier: "ui-ux", image: "doit-gym", tailles: [1100, 2160], format: "550 / 345", large: true, info: "Site web · Figma · HTML/CSS/JS", voir: "/projets/doit-gym" },
+  { nom: "Kamakura", metier: "design", image: "kamakura", tailles: [600, 700], format: "265 / 375", info: "Brochure A5 · InDesign", vues: pages("kamakura", 16), prefixe: "P. ", voir: "/projets/kamakura" },
   { nom: "Reborn · tome", metier: "illustration", image: "reborn-tome", tailles: [600, 1130], format: "265 / 413", info: REBORN, voir: "/projets/reborn" },
-  { nom: "Les Huit Salopards", metier: "design", image: "huit-salopards", tailles: [600, 1200], format: "265 / 375", info: "AFFICHE DE FILM · A3", prefixe: "ÉTAPE ", voir: "/projets/huit-salopards",
+  { nom: "Les Huit Salopards", metier: "design", image: "huit-salopards", tailles: [600, 1200], format: "265 / 375", info: "Affiche de film · A3", prefixe: "Étape ", voir: "/projets/huit-salopards",
     vues: [1, 2, 3].map((n) => `/tous-projets/huit-salopards-croquis-${n}-973.webp`).concat("/tous-projets/huit-salopards-1200.webp") },
   // ordre calculé pour que les 4 colonnes finissent à la même hauteur en PC
   { nom: "Jeu Roblox · miniature", metier: "design", image: "roblox-miniature", tailles: [600, 1200], format: "265 / 149", info: ROBLOX, voir: "/projets/jeu-roblox" },
@@ -35,14 +35,14 @@ const projets: Projet[] = [
   { nom: "Jeu Roblox · icône", metier: "design", image: "roblox-icone", tailles: [600, 800], format: "265 / 265", info: ROBLOX, voir: "/projets/jeu-roblox" },
   { nom: "Do you feel lonely?", metier: "design", image: "lonely", tailles: [600, 1200], format: "265 / 375" },
   { nom: "L'Empanneur", metier: "design", image: "empanneur", tailles: [600, 1200], format: "265 / 379" },
-  { nom: "Reborn · portrait", metier: "illustration", image: "reborn-portrait", tailles: [600, 1200], format: "265 / 184", info: REBORN },
-  { nom: "Reborn · fiche personnage", metier: "illustration", image: "reborn-fiche", tailles: [600, 1200], format: "265 / 381", info: REBORN },
-  { nom: "Personne sur une montagne", metier: "illustration", image: "montagne", tailles: [600, 787], format: "265 / 472", formatMobile: "165 / 220", info: "ILLUSTRATION · CLIP STUDIO PAINT" },
-  { nom: "Reborn · planche 1", metier: "illustration", image: "reborn-planche-1", tailles: [600, 1200], format: "265 / 184", info: REBORN },
-  { nom: "Reborn · planche 2", metier: "illustration", image: "reborn-planche-2", tailles: [600, 1200], format: "265 / 184", info: REBORN },
-  { nom: "Reborn · carte", metier: "illustration", image: "reborn-carte", tailles: [1100, 2200], format: "550 / 310", formatMobile: "165 / 93", largePc: true, info: REBORN },
-  { nom: "Reborn · planche 3", metier: "illustration", image: "reborn-planche-3", tailles: [600, 1200], format: "265 / 184", info: REBORN },
-  { nom: "Carte de vœux 2026", metier: "design", image: "carte-voeux", tailles: [600, 1200], format: "265 / 189", info: "CARTE DE VŒUX · HAPPY NEW YEAR" },
+  { nom: "Reborn · portrait", metier: "illustration", image: "reborn-portrait", tailles: [600, 1200], format: "265 / 184", info: REBORN, voir: "/projets/reborn" },
+  { nom: "Reborn · fiche personnage", metier: "illustration", image: "reborn-fiche", tailles: [600, 1200], format: "265 / 381", info: REBORN, voir: "/projets/reborn" },
+  { nom: "Personne sur une montagne", metier: "illustration", image: "montagne", tailles: [600, 787], format: "265 / 472", formatMobile: "165 / 220", info: "Illustration · Clip Studio Paint" },
+  { nom: "Reborn · planche 1", metier: "illustration", image: "reborn-planche-1", tailles: [600, 1200], format: "265 / 184", info: REBORN, voir: "/projets/reborn" },
+  { nom: "Reborn · planche 2", metier: "illustration", image: "reborn-planche-2", tailles: [600, 1200], format: "265 / 184", info: REBORN, voir: "/projets/reborn" },
+  { nom: "Reborn · carte", metier: "illustration", image: "reborn-carte", tailles: [1100, 2200], format: "550 / 310", formatMobile: "165 / 93", largePc: true, info: REBORN, voir: "/projets/reborn" },
+  { nom: "Reborn · planche 3", metier: "illustration", image: "reborn-planche-3", tailles: [600, 1200], format: "265 / 184", info: REBORN, voir: "/projets/reborn" },
+  { nom: "Carte de vœux 2026", metier: "design", image: "carte-voeux", tailles: [600, 1200], format: "265 / 189", info: "Carte de vœux · Happy New Year" },
 ];
 
 // plus petite version (400 px, 700 px pour les grandes tuiles) : écrans de densité 1 et téléphones
@@ -50,7 +50,7 @@ const petite = (p: Projet) => (p.large || p.largePc ? 700 : 400);
 const grande = (p: Projet) => `/tous-projets/${p.image}-${p.tailles[1]}.webp`;
 // données de la visionneuse (composant Visionneuse)
 const visionneuse = projets.map((p) => ({
-  nom: p.nom, info: p.info ?? METIERS[p.metier].toUpperCase(), vues: p.vues ?? [grande(p)], prefixe: p.prefixe ?? "", voir: p.voir ?? "",
+  nom: p.nom, info: p.info ?? METIERS[p.metier], vues: p.vues ?? [grande(p)], prefixe: p.prefixe ?? "", voir: p.voir ?? "",
 }));
 
 const filtres = [
@@ -131,7 +131,7 @@ const filtres = [
     display: inline-flex; gap: 6px; align-items: baseline;
     padding: 15px 12px; border: 2px solid var(--encre); border-radius: 4px;
     background: var(--papier); color: var(--encre);
-    font: 500 11px / normal var(--f-mono); letter-spacing: .1em; text-transform: uppercase;
+    font: 500 13px / normal var(--f-texte);
     cursor: pointer;
   }
   /* sans le script, les filtres ne feraient rien : on ne les montre qu'une fois la mosaïque rangée */
@@ -165,7 +165,7 @@ const filtres = [
   .tuile__etiquette {
     position: absolute; left: calc(12 * var(--ut)); bottom: calc(12 * var(--ut));
     padding: 7px 10px; border-radius: 4px; background: var(--encre); color: var(--jaune);
-    font: 500 10px / normal var(--f-mono); letter-spacing: .1em; text-transform: uppercase;
+    font: 500 12px / normal var(--f-texte);
     opacity: 0; translate: 0 4px; transition: opacity .18s ease-out, translate .18s ease-out;
   }
   /* survol (toutes les tuiles) : cadre encre, ombre magenta, étiquette du métier */
@@ -197,7 +197,7 @@ const filtres = [
     .tous__dedans { padding: calc(123 * var(--ut)) calc(80 * var(--ut)) calc(41 * var(--ut)); }
     .tous__titre { width: auto; margin: 0; font-size: calc(64 * var(--u)); }
     .filtres { margin-top: calc(65 * var(--ut)); }
-    .filtre { gap: 8px; padding: 11px 14px; font-size: 12px; }
+    .filtre { gap: 8px; padding: 11px 14px; font-size: 14px; }
     .mosaique { margin-top: calc(28 * var(--ut)); }
     .tuile__cadre { aspect-ratio: var(--format); }
     .tuile--large-pc { grid-column: span 2; }

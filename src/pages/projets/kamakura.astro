@@ -5,7 +5,7 @@ import PiedDePage from "../../components/PiedDePage.astro";
 import Visionneuse from "../../components/Visionneuse.astro";
 
 const pages = Array.from({ length: 16 }, (_, i) => `/tous-projets/kamakura/page-${String(i + 1).padStart(2, "0")}.webp`);
-const visionneuse = [{ nom: "Kamakura", info: "BROCHURE A5 · INDESIGN", vues: pages, prefixe: "P. ", voir: "" }];
+const visionneuse = [{ nom: "Kamakura", info: "Brochure A5 · InDesign", vues: pages, prefixe: "P. ", voir: "" }];
 
 const infos = [
   ["Année", "2026"],
@@ -136,7 +136,7 @@ const mockups = [
     left: calc(16 * var(--u)); top: calc(84 * var(--u));
     padding: 6px 10px; border: 2px solid currentColor; border-radius: 4px;   /* contour : le retour doit se voir (Amir) ; compact en mobile pour ne pas toucher l'image */
     display: flex; align-items: center; gap: 10px;
-    font: 500 12px / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+    font: 500 14px / normal var(--f-texte); text-decoration: none;
   }
   .retour img { width: 18px; height: 18px; transition: translate .15s ease-out; }
   .retour:hover img { translate: -3px 0; }
@@ -155,10 +155,10 @@ const mockups = [
   .haut__infos { left: calc(16 * var(--u)); top: calc(719 * var(--u)); width: calc(343 * var(--u)); }
   .info {
     display: flex; padding: 12px 0; border-top: 1px solid #ffffff59;
-    font: 500 12px / normal var(--f-mono);
+    font: 500 14px / normal var(--f-texte);
   }
-  .info dt { flex: none; width: calc(84 * var(--u)); opacity: .85; letter-spacing: .08em; text-transform: uppercase; }
-  .info dd { margin: 0; letter-spacing: .04em; }
+  .info dt { flex: none; width: calc(84 * var(--u)); font-weight: 600; opacity: .85; }
+  .info dd { margin: 0; }
 
   /* vague : un liseré blanc puis le bleu clair, qui rejoint le blanc de la page */
   .vague { position: absolute; left: 0; right: 0; bottom: -2px; aspect-ratio: 16 / 1; }
@@ -215,14 +215,14 @@ const mockups = [
   }
   .pages__num {
     display: block; margin-top: calc(5 * var(--u));
-    font: 500 calc(10 * var(--u)) / calc(13 * var(--u)) var(--f-mono); letter-spacing: .06em; opacity: .6;
+    font: 500 calc(12 * var(--u)) / calc(13 * var(--u)) var(--f-texte); opacity: .6;
   }
   @media (hover: hover) {
     .pages__lien:hover img { translate: 0 -3px; box-shadow: 0 10px 20px #051a3338; }
   }
   .aide {
     margin: calc(16 * var(--u)) 0 0; color: var(--bleu);
-    font: 500 calc(11 * var(--u)) / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase;
+    font: 500 calc(13 * var(--u)) / normal var(--f-texte);
   }
   .aide--souris { display: none; }
   @media (hover: hover) and (pointer: fine) {
@@ -254,7 +254,7 @@ const mockups = [
     height: 1px; background: #11111133;
   }
   .suivant__etiquette {
-    margin: 0; font: 500 calc(11 * var(--u)) / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .75;
+    margin: 0; font: 500 calc(13 * var(--u)) / normal var(--f-texte); opacity: .75;
   }
   .suivant__lien {
     display: flex; align-items: center; gap: calc(16 * var(--u)); margin-top: calc(15.7 * var(--u));
@@ -266,12 +266,12 @@ const mockups = [
   }
   .suivant__texte { display: flex; flex-direction: column; gap: 8px; width: calc(175 * var(--u)); }
   .suivant__nom { font: 400 calc(26 * var(--u)) / normal var(--f-titre); letter-spacing: -.02em; }
-  .suivant__info { font: 500 calc(10 * var(--u)) / normal var(--f-mono); letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .suivant__info { font: 500 calc(12 * var(--u)) / normal var(--f-texte); opacity: .75; }
   .suivant__fleche { flex: none; width: calc(24 * var(--u)); height: auto; transition: translate .18s ease-out; }
   .suivant__lien:hover .suivant__fleche { translate: 6px 0; }
   .suivant__tous {
     margin-top: calc(28 * var(--u)); color: var(--encre);
-    font: 500 calc(11 * var(--u)) / normal var(--f-mono); letter-spacing: .08em; text-transform: uppercase;
+    font: 500 calc(13 * var(--u)) / normal var(--f-texte);
   }
 
   /* ---------- PC ---------- */
@@ -315,8 +315,8 @@ const mockups = [
       margin-top: calc(47.6 * var(--u));
     }
     .pages__lien img { aspect-ratio: 131 / 186; }
-    .pages__num { margin-top: calc(8 * var(--u)); font-size: calc(11 * var(--u)); line-height: calc(14 * var(--u)); }
-    .aide { margin-top: calc(24 * var(--u)); font-size: calc(12 * var(--u)); }
+    .pages__num { margin-top: calc(8 * var(--u)); font-size: calc(13 * var(--u)); line-height: calc(14 * var(--u)); }
+    .aide { margin-top: calc(24 * var(--u)); font-size: calc(14 * var(--u)); }
 
     .mockups { gap: calc(20 * var(--u)); overflow: visible; margin: calc(47.6 * var(--u)) 0 0; padding: 0; }
     .mockups li { flex: 1; width: auto; }
@@ -328,14 +328,14 @@ const mockups = [
       margin-top: calc(60 * var(--u)); padding: calc(40 * var(--u)) calc(80 * var(--u)) calc(36 * var(--u));
     }
     .suivant__cadre::before { left: calc(80 * var(--u)); right: calc(80 * var(--u)); }
-    .suivant__etiquette { flex: 0 0 100%; font-size: calc(12 * var(--u)); }
+    .suivant__etiquette { flex: 0 0 100%; font-size: calc(14 * var(--u)); }
     .suivant__lien { gap: calc(28 * var(--u)); margin-top: calc(20.4 * var(--u)); }
     .suivant__vignette { width: calc(192 * var(--u)); height: calc(128 * var(--u)); }
     .suivant__texte { width: auto; }
     .suivant__nom { font-size: calc(44 * var(--u)); }
-    .suivant__info { font-size: calc(12 * var(--u)); }
+    .suivant__info { font-size: calc(14 * var(--u)); }
     .suivant__fleche { width: calc(36 * var(--u)); }
-    .suivant__tous { margin-top: calc(20.4 * var(--u)); font-size: calc(12 * var(--u)); }
+    .suivant__tous { margin-top: calc(20.4 * var(--u)); font-size: calc(14 * var(--u)); }
   }
 
   @media (prefers-reduced-motion: reduce) {

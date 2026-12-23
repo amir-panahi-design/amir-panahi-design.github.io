@@ -242,7 +242,7 @@
 }
 .chargement__texte {
   margin: 0; font: 900 18px/1.2 "Zalando Sans Expanded", sans-serif;
-  letter-spacing: .2em; text-transform: uppercase; color: var(--encre);
+  color: var(--encre);
 }
 .chargement__barre { width: 100%; height: 18px; background: var(--papier); border: 2px solid var(--encre); overflow: hidden; }
 .chargement__plein { height: 100%; background: var(--magenta); transform: scaleX(0); transform-origin: left; }
