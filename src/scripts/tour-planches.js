@@ -6,7 +6,7 @@
 const carte = document.querySelector(".projet--kamakura");
 const mouvementReduit = matchMedia("(prefers-reduced-motion: reduce)");
 const pc = matchMedia("(min-width: 1100px)");
-const proprietes = ["--tx", "--ty", "--s", "--rr", "--oo", "--op", "--z"];
+const proprietes = ["--tx", "--ty", "--s", "--rr", "--oo", "--z"];
 
 if (carte) {
   const collant = carte.querySelector(".projet__collant");
@@ -28,7 +28,7 @@ if (carte) {
     feuilles = toutes.filter((f) => getComputedStyle(f).display !== "none");
     places = feuilles.map((f) => {
       const [x, y, w, h, r, o] = ["x", "y", "w", "h", "r", "o"].map((k) => nombre(f, `--${k}${m}`));
-      return { cx: x + w / 2, cy: y + h / 2, w, h, taille: Math.sqrt(w * h), r, o };
+      return { cx: x + w / 2, cy: y + h / 2, taille: Math.sqrt(w * h), r, o };
     });
     haut = parseFloat(getComputedStyle(collant).top) || 0;
     const cadre = carte.querySelector(".cascade").getBoundingClientRect();
@@ -86,7 +86,7 @@ if (carte) {
       p = { cx: courbe(a.cx, b.cx, c.cx, d.cx, f), cy: courbe(a.cy, b.cy, c.cy, d.cy, f), taille: melange(b.taille, c.taille, f), r: melange(b.r, c.r, f), o: melange(b.o, c.o, f) };
       z = f < 0.5 ? b.z : c.z; // l'ordre change à mi-chemin, en même temps pour toutes
     }
-    return { tx: p.cx - moi.cx, ty: p.cy - moi.cy, s: p.taille / moi.taille, rr: p.r, oo: p.o, op: 1, z };
+    return { tx: p.cx - moi.cx, ty: p.cy - moi.cy, s: p.taille / moi.taille, rr: p.r, oo: p.o, z };
   };
 
   // Lissage : le tour affiché (vu) rattrape le tour voulu par le défilement, image par image.
@@ -111,7 +111,6 @@ if (carte) {
       feuille.style.setProperty("--s", e.s.toFixed(4));
       feuille.style.setProperty("--rr", `${e.rr.toFixed(2)}deg`);
       feuille.style.setProperty("--oo", e.oo.toFixed(3));
-      feuille.style.setProperty("--op", e.op.toFixed(3));
       feuille.style.setProperty("--z", String(e.z));
     });
   };

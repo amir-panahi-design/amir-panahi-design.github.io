@@ -3,7 +3,7 @@
 const section = document.querySelector(".contact");
 const mouvementReduit = matchMedia("(prefers-reduced-motion: reduce)");
 
-if (section && !mouvementReduit.matches && "IntersectionObserver" in window) {
+if (section && !mouvementReduit.matches) {
   section.classList.add("attend");
   const observateur = new IntersectionObserver(
     ([entree]) => {

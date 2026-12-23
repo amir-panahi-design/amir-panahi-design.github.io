@@ -1,0 +1,44 @@
+---
+// Une scène du hero (PC ou mobile) : le sol, les immeubles qui tombent au chargement, puis le logo.
+// Mesures dans src/data/hero.json, en px du rendu Blender ; styles dans src/styles/hero.css.
+import type scenes from "../data/hero.json";
+
+type Props = (typeof scenes)[number];
+const { nom, l: largeur, h: hauteur, logo, immeubles } = Astro.props;
+
+const place = (o: { x: number; y: number }) => `left:${o.x}px;top:${o.y}px`;
+// les gravats existent en deux morceaux : devant la façade (tombent avec l'immeuble) et le reste (déjà au sol)
+const decoupe = ([g, d]: number[], l: number) => ({
+  facade: `clip-path:inset(0 ${l - d}px 0 ${g}px)`,
+  sol: `clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${g}px 0,${g}px 100%,${d}px 100%,${d}px 0,${g}px 0)`,
+});
+---
+
+<div class={`scene scene--${nom}`} data-w={largeur} data-h={hauteur} data-ecrans={nom}>
+  <img class="calque" src={`/hero/${nom}/sol.webp`} alt="" width={largeur} height={hauteur} loading="lazy" decoding="async" />
+  {immeubles.map(({ n, sol, gravats, occultant, chute, trajet }) => {
+    const srcGravats = `/hero/${nom}/batiment-${n}-gravats.webp`;
+    const morceau = decoupe(gravats.facade, gravats.l);
+    return (
+      <div class="immeuble" data-bat={n} data-trajet={JSON.stringify(trajet)}>
+        <div class="ombre" style={`${place(sol)};width:${sol.l}px`}></div>
+        <img class="gravats gravats--sol" src={srcGravats} alt="" style={`${morceau.sol};${place(gravats)}`} width={gravats.l} height={gravats.h} loading="lazy" decoding="async" />
+        <div class="corps">
+          <img class="gravats" src={srcGravats} alt="" style={`${morceau.facade};${place(gravats)}`} width={gravats.l} height={gravats.h} loading="lazy" decoding="async" />
+          <img class="calque" src={`/hero/${nom}/batiment-${n}-corps.webp`} alt="" width={largeur} height={hauteur} loading="lazy" decoding="async" />
+          {occultant && <img class="occultants" src={`/hero/${nom}/occultant-${n}.webp`} alt="" style={place(occultant)} loading="lazy" decoding="async" />}
+        </div>
+        <div class="chute" aria-hidden="true">
+          {chute.map((c) => (
+            <img class="image-chute" src={`/hero/${nom}/chute/b${n}-${Math.round(c.s * 100)}.webp`} alt="" style={place(c)} width={c.l} height={c.h} data-s={c.s} data-dx={c.dx} data-dy={c.dy} loading="lazy" decoding="async" />
+          ))}
+        </div>
+        <div class="eclats" style={`${place({ x: sol.x, y: sol.y + 20 })};width:${sol.l}px`}></div>
+      </div>
+    );
+  })}
+  <div class="logo" style={`${place(logo)};width:${logo.l}px`}>
+    <h1><img src="/hero/logo.svg" alt="Portfolio" width="1390" height="657" /></h1>
+    <a class="entrer" href="#a-propos" aria-label="Entrer dans le portfolio"></a>
+  </div>
+</div>

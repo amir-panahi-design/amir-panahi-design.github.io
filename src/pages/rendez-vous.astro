@@ -4,8 +4,8 @@
 // shortcut: envoi par mailto, à remplacer par un service de formulaire si Amir en veut un (compte à créer).
 import Base from "../layouts/Base.astro";
 import PiedDePage from "../components/PiedDePage.astro";
+import { EMAIL, INSTAGRAM } from "../liens";
 
-const EMAIL = "panahiamir335@gmail.com";
 const objets = ["Stage", "Projet", "Question"];
 ---
 
@@ -63,7 +63,7 @@ const objets = ["Stage", "Projet", "Question"];
             <span class="carte__texte"><span class="carte__nom">E-mail</span><span class="carte__detail">{EMAIL}</span></span>
             <img class="carte__fleche" src="/rendez-vous/fleche.svg" width="24" height="24" alt="" />
           </a>
-          <a class="carte" href="https://www.instagram.com/amir.panahi.design/" target="_blank" rel="noopener">
+          <a class="carte" href={INSTAGRAM} target="_blank" rel="noopener">
             <span class="carte__icone"><img src="/rendez-vous/insta.svg" width="24" height="24" alt="" /></span>
             <span class="carte__texte"><span class="carte__nom">Instagram<span class="sr-only"> (nouvel onglet)</span></span><span class="carte__detail">@amir.panahi.design</span></span>
             <img class="carte__fleche" src="/rendez-vous/fleche.svg" width="24" height="24" alt="" />

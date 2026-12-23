@@ -10,8 +10,8 @@ const fenetres = [
   { nom: "arhon", alt: "Illustration : une personne sur une montagne enneigée", x: 605.36, y: 404.58, w: 112.23, h: 166.62 },
   { nom: "roblox", alt: "Miniature du jeu Roblox « Lift, Run and Hatch »", x: 194.82, y: 399.19, w: 266.45, h: 166.54 },
 ];
-const geo = (f) => ["x", "y", "w", "h", "xm", "ym", "wm", "hm"].filter((k) => f[k] !== undefined).map((k) => `--${k}:${f[k]}`).join(";");
-const calque = (nom) => ({ pc: `/autres/${nom}-pc-1280.webp 1280w, /autres/${nom}-pc-2560.webp 2560w`, mo: `/autres/${nom}-mo.webp` });
+const geo = (f: Record<string, unknown>) => ["x", "y", "w", "h", "xm", "ym", "wm", "hm"].filter((k) => f[k] !== undefined).map((k) => `--${k}:${f[k]}`).join(";");
+const calque = (nom: string) => ({ pc: `/autres/${nom}-pc-1280.webp 1280w, /autres/${nom}-pc-2560.webp 2560w`, mo: `/autres/${nom}-mo.webp` });
 ---
 
 <section id="autres-projets" class="autres" aria-labelledby="autres-titre">
@@ -47,7 +47,7 @@ const calque = (nom) => ({ pc: `/autres/${nom}-pc-1280.webp 1280w, /autres/${nom
       <img class="autres__enseigne" src="/autres/enseigne.svg" alt="" aria-hidden="true" width="41" height="127" data-apparait />
       <h2 id="autres-titre" class="autres__titre" data-apparait style="--delai:.08s">Autres<br />projets</h2>
       <div class="autres__bouton" data-apparait style="--delai:.16s">
-        <a class="cta" href="/projets">Voir tous les projets</a>
+        <a class="cta cta--plein" href="/projets">Voir tous les projets</a>
       </div>
     </div>
   </div>
@@ -116,15 +116,8 @@ const calque = (nom) => ({ pc: `/autres/${nom}-pc-1280.webp 1280w, /autres/${nom
   }
   .autres__bouton { position: absolute; left: calc(20 * var(--u)); bottom: calc(71 * var(--u)); width: calc(302 * var(--u)); }
 
-  .cta {
-    display: flex; align-items: center; justify-content: center;
-    padding: calc(13 * var(--u)) calc(14 * var(--u)); border-radius: 4px;
-    background: var(--encre); color: var(--papier); box-shadow: 4px 4px 0 var(--magenta);
-    font: 600 max(11px, calc(13 * var(--u)))/1 var(--f-texte); letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
-    transition: transform .15s ease-out, box-shadow .15s ease-out;
-  }
-  .cta:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--magenta); }
-  .cta:active { transform: translate(2px, 2px); }
+  /* le bouton suit l'échelle du train (le reste du style : global.css) */
+  .cta { padding: calc(13 * var(--u)) calc(14 * var(--u)); font-size: max(11px, calc(13 * var(--u))); }
 
   /* ===== PC (maquette 1280) ===== */
   @media (min-width: 1100px) {
@@ -152,14 +145,10 @@ const calque = (nom) => ({ pc: `/autres/${nom}-pc-1280.webp 1280w, /autres/${nom
     .autres__titre { left: calc(866.9 * var(--ut)); top: calc(28 * var(--ut)); font-size: calc(53.2 * var(--ut)); }
     .autres__bouton { left: calc(847.9 * var(--ut)); top: calc(170.5 * var(--ut)); bottom: auto; width: auto; }
     .cta {
-      padding: calc(16.2 * var(--ut)) calc(24.7 * var(--ut)); font-size: max(13px, calc(14.25 * var(--ut))); letter-spacing: 0.06em;
+      padding: calc(16.2 * var(--ut)) calc(24.7 * var(--ut)); font-size: max(13px, calc(14.25 * var(--ut)));
       box-shadow: calc(4.75 * var(--ut)) calc(4.75 * var(--ut)) 0 var(--magenta);
     }
     .cta:hover { box-shadow: calc(6.75 * var(--ut)) calc(6.75 * var(--ut)) 0 var(--magenta); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cta { transition: none; }
   }
 </style>
 

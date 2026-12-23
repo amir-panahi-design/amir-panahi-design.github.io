@@ -1,0 +1,28 @@
+---
+// Lien « Tous les projets » en haut des pages projet. Il prend la couleur du texte de la page ;
+// --u (unité de la maquette) vient de la page, --focus change la couleur du contour au clavier.
+---
+
+<a class="retour" href="/projets">
+  <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.25 9H4.5M8.25 4.5L3.75 9L8.25 13.5" /></svg>
+  Tous les projets
+</a>
+
+<style>
+  .retour {
+    position: absolute; left: calc(16 * var(--u)); top: calc(84 * var(--u));
+    display: flex; align-items: center; gap: 10px;
+    padding: 6px 10px; border: 2px solid currentColor; border-radius: 4px; /* contour : le retour doit se voir (Amir) ; compact en mobile pour ne pas toucher l'image */
+    font: 500 14px / normal var(--f-texte); text-decoration: none;
+  }
+  .retour svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; transition: translate .15s ease-out; }
+  .retour:hover svg { translate: -3px 0; }
+  .retour:focus-visible { outline: 3px solid var(--focus, var(--magenta)); outline-offset: 4px; }
+
+  @media (min-width: 1100px) {
+    .retour { left: calc(80 * var(--u)); top: calc(112 * var(--u)); padding: 10px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .retour svg { transition: none; }
+  }
+</style>

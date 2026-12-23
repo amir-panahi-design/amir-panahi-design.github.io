@@ -1,7 +1,7 @@
 ---
 // Section « À propos » (validée dans Figma : PC 86:2, mobile 86:61).
-import "@fontsource/archivo/500.css";
 import "@fontsource/caveat/700.css";
+import { CV } from "../liens";
 
 // l = largeur du logo dans sa tuile (les logos Adobe et les images remplissent la tuile)
 const outils = [
@@ -95,7 +95,7 @@ const domaines = ["Design graphique", "Illustration", "UI UX"];
       </div>
 
       <div class="boutons" data-apparait>
-        <a class="cta cta--plein" href="/cv/amir-panahi-cv.pdf" target="_blank" rel="noopener">Voir mon CV<span class="sr-only"> (nouvel onglet)</span></a>
+        <a class="cta cta--plein" href={CV} target="_blank" rel="noopener">Voir mon CV<span class="sr-only"> (nouvel onglet)</span></a>
         <a class="cta cta--trait" href="/rendez-vous" aria-label="Prendre rendez-vous"><span class="pc" aria-hidden="true">Prendre rendez-vous</span><span class="mo" aria-hidden="true">Rendez-vous</span></a>
       </div>
     </div>
@@ -218,17 +218,6 @@ const domaines = ["Design graphique", "Illustration", "UI UX"];
     position: absolute; z-index: 2; left: min(208px, 100% - 152px); top: calc(100% - 214px);
     display: grid; gap: 12px; width: 132px;
   }
-  .cta {
-    display: flex; align-items: center; justify-content: center;
-    padding: 13px 14px; border-radius: 4px;
-    font: 600 13px/1 var(--f-texte); letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
-    transition: transform .15s ease-out, box-shadow .15s ease-out, background-color .15s ease-out, color .15s ease-out;
-  }
-  .cta--plein { background: var(--encre); color: var(--papier); box-shadow: 4px 4px 0 var(--magenta); }
-  .cta--plein:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--magenta); }
-  .cta--trait { padding: 11px 12px; border: 2px solid var(--encre); color: var(--encre); }
-  .cta--trait:hover { background: var(--encre); color: var(--papier); }
-  .cta:active { transform: translate(2px, 2px); }
 
   .portrait { position: absolute; left: 6px; bottom: -30px; width: 189px; }
   .portrait img { width: 100%; height: auto; }
@@ -274,17 +263,13 @@ const domaines = ["Design graphique", "Illustration", "UI UX"];
     .outils__liste { --t: 40px; gap: 10px; max-width: none; }
 
     .boutons { position: static; display: flex; gap: 16px; width: auto; margin-top: 34px; }
-    .cta { padding: 17px 26px; font-size: 15px; letter-spacing: 0.06em; }
-    .cta--plein { box-shadow: 5px 5px 0 var(--magenta); }
-    .cta--plein:hover { box-shadow: 7px 7px 0 var(--magenta); }
-    .cta--trait { padding: 15px 24px; }
 
     .portrait { left: calc(70 * var(--u)); bottom: calc(-40 * var(--u)); width: calc(460 * var(--u)); }
     .note { left: calc(411 * var(--u)); top: calc(177 * var(--u)); font-size: calc(28 * var(--u)); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .cta, .outil__nom { transition: none; }
+    .outil__nom { transition: none; }
   }
 </style>
 
@@ -324,5 +309,4 @@ const domaines = ["Design graphique", "Illustration", "UI UX"];
       for (const outil of outils) outil.classList.remove("ouvert");
     }
   });
-
 </script>

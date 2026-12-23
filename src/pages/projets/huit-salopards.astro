@@ -1,7 +1,10 @@
 ---
 // Page projet Les Huit Salopards (affiche dans la rue) : Figma PC 246:230, mobile 246:307.
 import Base from "../../layouts/Base.astro";
+import InfosProjet from "../../components/InfosProjet.astro";
 import PiedDePage from "../../components/PiedDePage.astro";
+import ProjetSuivant from "../../components/ProjetSuivant.astro";
+import Retour from "../../components/Retour.astro";
 
 const infos = [
   ["Année", "2026"],
@@ -19,7 +22,7 @@ const etapes = [
 <Base titre="Les Huit Salopards · affiche de film · Amir" actif="projets">
   <div class="huit">
     <header class="cadre haut">
-      <a class="retour" href="/projets"><img src="/huit-salopards/retour.svg" width="18" height="18" alt="" />Tous les projets</a>
+      <Retour />
       <img
         class="haut__affiche"
         src="/huit-salopards/affiche-rue-500.webp"
@@ -32,11 +35,7 @@ const etapes = [
       <div class="haut__texte">
         <h1 class="haut__titre">Les Huit<br />Salopards</h1>
         <p class="haut__chapo">Projet de Design Thinking en 2e année : imaginer l’affiche d’un film qui existe. Trois croquis, puis l’affiche finale, imprimée en A3.</p>
-        <dl class="haut__infos">
-          {infos.map(([cle, valeur]) => (
-            <div class="info"><dt>{cle}</dt><dd>{valeur}</dd></div>
-          ))}
-        </dl>
+        <InfosProjet class="haut__infos" infos={infos} />
       </div>
     </header>
 
@@ -55,20 +54,7 @@ const etapes = [
       </ol>
     </section>
 
-    <nav class="suivant" aria-label="Projet suivant">
-      <div class="cadre suivant__cadre">
-        <p class="suivant__etiquette">Projet suivant</p>
-        <a class="suivant__lien" href="/projets/jeu-roblox">
-          <img class="suivant__vignette" src="/tous-projets/roblox-miniature-600.webp" width="600" height="338" alt="" loading="lazy" decoding="async" />
-          <span class="suivant__texte">
-            <span class="suivant__nom">Jeu Roblox</span>
-            <span class="suivant__info">Visuels de jeu · Blender</span>
-          </span>
-          <img class="suivant__fleche" src="/huit-salopards/fleche.svg" width="36" height="36" alt="" />
-        </a>
-        <a class="suivant__tous" href="/projets">Tous les projets</a>
-      </div>
-    </nav>
+    <ProjetSuivant href="/projets/jeu-roblox" nom="Jeu Roblox" info="Visuels de jeu · Blender" image="/tous-projets/roblox-miniature-600.webp" largeur={600} hauteur={338} />
   </div>
 
   <PiedDePage slot="pied" />
@@ -81,6 +67,8 @@ const etapes = [
     --u: calc(100cqw / 375);
     --rouge: #c11209;
     background: var(--encre); color: var(--papier);
+    --focus: var(--jaune);
+    --suivant-ecart: 131; --suivant-bord: 3px solid var(--rouge);
   }
   .cadre { position: relative; width: 100%; margin-inline: auto; }
 
@@ -89,14 +77,6 @@ const etapes = [
   .haut { min-height: calc(1120 * var(--u)); padding: calc(674 * var(--u)) calc(16 * var(--u)) calc(40 * var(--u)); }
   .haut > * { position: absolute; margin: 0; }
   .haut > .haut__texte { position: static; }
-  .retour {
-    left: calc(16 * var(--u)); top: calc(84 * var(--u));
-    padding: 6px 10px; border: 2px solid currentColor; border-radius: 4px;   /* contour : le retour doit se voir (Amir) ; compact en mobile pour ne pas toucher l'image */
-    display: flex; align-items: center; gap: 10px; color: var(--papier);
-    font: 500 14px / normal var(--f-texte); text-decoration: none;
-  }
-  .retour img { width: 18px; height: 18px; transition: translate .15s ease-out; }
-  .retour:hover img { translate: -3px 0; }
   .haut__affiche {
     left: calc(16 * var(--u)); top: calc(132 * var(--u)); width: calc(335 * var(--u)); height: calc(502 * var(--u));
     object-fit: cover; border-radius: 4px; box-shadow: 6px 6px 0 var(--rouge);
@@ -104,10 +84,7 @@ const etapes = [
   .haut__texte { width: calc(343 * var(--u)); }
   .haut__titre { margin: 0; font: 400 calc(44 * var(--u)) / calc(50 * var(--u)) var(--f-titre); white-space: nowrap; }
   .haut__chapo { margin: calc(18 * var(--u)) 0 0; font: 400 calc(16 * var(--u)) / 1.5 var(--f-texte); opacity: .85; }
-  .haut__infos { margin: calc(18 * var(--u)) 0 0; }
-  .info { display: flex; padding: 12px 0; border-top: 1px solid #f6f6f333; font: 500 14px / normal var(--f-texte); }
-  .info dt { flex: none; width: calc(90 * var(--u)); font-weight: 600; }
-  .info dd { margin: 0; }
+  .haut__infos { --trait: #f6f6f333; --cle: 90; margin: calc(18 * var(--u)) 0 0; }
 
   /* ---------- Le process ---------- */
   .process { padding: 0 calc(16 * var(--u)); }
@@ -123,63 +100,22 @@ const etapes = [
   .etape--finale .etape__cadre img { object-fit: cover; }
   .etape__legende { margin: 10px 0 0; font: 500 13px / normal var(--f-texte); }
 
-  /* ---------- Projet suivant (comme les autres pages projet, en clair sur noir) ---------- */
-  .suivant { border-bottom: 3px solid var(--rouge); }
-  .suivant__cadre {
-    display: flex; flex-direction: column; align-items: flex-start;
-    margin-top: calc(131 * var(--u)); padding: calc(32 * var(--u)) calc(16 * var(--u)) calc(76 * var(--u));
-  }
-  .suivant__cadre::before {
-    content: ""; position: absolute; top: 0; left: calc(16 * var(--u)); right: calc(16 * var(--u));
-    height: 1px; background: #f6f6f333;
-  }
-  .suivant__etiquette { margin: 0; font: 500 calc(13 * var(--u)) / normal var(--f-texte); opacity: .75; }
-  .suivant__lien { display: flex; align-items: center; gap: calc(16 * var(--u)); margin-top: calc(15.7 * var(--u)); color: var(--papier); text-decoration: none; }
-  .suivant__vignette { flex: none; width: calc(112 * var(--u)); height: calc(80 * var(--u)); object-fit: cover; border: 2px solid var(--papier); border-radius: 4px; }
-  .suivant__texte { display: flex; flex-direction: column; gap: 8px; width: calc(175 * var(--u)); }
-  .suivant__nom { font: 400 calc(26 * var(--u)) / normal var(--f-titre); letter-spacing: -.02em; }
-  .suivant__info { font: 500 calc(12 * var(--u)) / normal var(--f-texte); opacity: .75; }
-  .suivant__fleche { flex: none; width: calc(24 * var(--u)); height: auto; transition: translate .18s ease-out; }
-  .suivant__lien:hover .suivant__fleche { translate: 6px 0; }
-  .suivant__tous { margin-top: calc(28 * var(--u)); color: var(--papier); font: 500 calc(13 * var(--u)) / normal var(--f-texte); }
-  .retour:focus-visible, .suivant a:focus-visible { outline: 3px solid var(--jaune); outline-offset: 4px; }
-
   /* ---------- PC ---------- */
   @media (min-width: 1100px) {
-    .huit { --u: min(1px, calc(100cqw / 1280)); }
+    .huit { --u: min(1px, calc(100cqw / 1280)); --suivant-ecart: 148; }
     .cadre { width: calc(1280 * var(--u)); }
 
     .haut { min-height: calc(920 * var(--u)); padding: calc(220 * var(--u)) calc(80 * var(--u)) calc(40 * var(--u)); }
-    .retour { left: calc(80 * var(--u)); top: calc(112 * var(--u)); padding: 10px 14px; }
     .haut__affiche { left: calc(720 * var(--u)); top: calc(112 * var(--u)); width: calc(480 * var(--u)); height: calc(720 * var(--u)); box-shadow: 10px 10px 0 var(--rouge); }
     .haut__texte { width: calc(500 * var(--u)); }
     .haut__titre { font-size: calc(76 * var(--u)); line-height: calc(86 * var(--u)); }
     .haut__chapo { margin-top: calc(24 * var(--u)); font-size: calc(18 * var(--u)); }
-    .haut__infos { margin-top: calc(24 * var(--u)); }
-    .info dt { width: calc(120 * var(--u)); }
+    .haut__infos { --cle: 120; margin-top: calc(24 * var(--u)); }
 
     .process { padding: 0 calc(80 * var(--u)); }
     .process__titre { margin-top: calc(13 * var(--u)); font-size: calc(44 * var(--u)); }
     .etapes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(20 * var(--u)); margin-top: calc(26 * var(--u)); }
     .etape__cadre { aspect-ratio: 265 / 375; }
     .etape__legende { margin-top: 16px; font-size: 14px; }
-
-    .suivant__cadre {
-      flex-flow: row wrap; justify-content: space-between; align-items: center;
-      margin-top: calc(148 * var(--u)); padding: calc(40 * var(--u)) calc(80 * var(--u)) calc(36 * var(--u));
-    }
-    .suivant__cadre::before { left: calc(80 * var(--u)); right: calc(80 * var(--u)); }
-    .suivant__etiquette { flex: 0 0 100%; font-size: calc(14 * var(--u)); }
-    .suivant__lien { gap: calc(28 * var(--u)); margin-top: calc(20.4 * var(--u)); }
-    .suivant__vignette { width: calc(192 * var(--u)); height: calc(128 * var(--u)); }
-    .suivant__texte { width: auto; }
-    .suivant__nom { font-size: calc(44 * var(--u)); }
-    .suivant__info { font-size: calc(14 * var(--u)); }
-    .suivant__fleche { width: calc(36 * var(--u)); }
-    .suivant__tous { margin-top: calc(20.4 * var(--u)); font-size: calc(14 * var(--u)); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .retour img, .suivant__fleche { transition: none; }
   }
 </style>

@@ -1,4 +1,4 @@
-/* ===== Hero : une scène à la taille du rendu, mise à l'échelle « cover » par ecrans.js =====
+/* ===== Hero : une scène à la taille du rendu, mise à l'échelle « cover » par src/scripts/ecrans.js =====
    zoom et non transform: scale : la scène est mise en page à sa vraie taille à l'écran. Avec scale, Safari (iPhone)
    garde des calques de 1080 x 2340 multipliés par la densité de l'écran et la page plante faute de mémoire. */
 .hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--jaune); }
@@ -35,6 +35,8 @@
 /* pendant la chute, le script montre les images rendues en 3D à chaque hauteur (on y voit le dessous du modèle) ;
    le calque du site reprend la main à l'impact */
 .chute { position: absolute; inset: 0; pointer-events: none; }
+/* site chargé : ces images ne servent plus, elles ne restent pas en mémoire */
+.hero.charge .chute { display: none; }
 .image-chute { position: absolute; max-width: none; visibility: hidden; will-change: transform; }
 .hero.anime:not(.charge) .immeuble.pose .corps { animation: chute var(--chute) both; }
 .hero.anime:not(.charge) .immeuble.pose .corps .gravats { animation: gravats var(--chute) both; transform-origin: 50% 100%; }
@@ -64,9 +66,6 @@
   78% { opacity: 1; transform: scaleX(1); }
   92%, 100% { opacity: 0; transform: scaleX(1.1); }
 }
-@keyframes allumer {
-  0% { opacity: 0; } 10% { opacity: .8; } 18% { opacity: .1; } 30% { opacity: 1; } 40% { opacity: .35; } 55%, 100% { opacity: 1; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   /* !important : doit l'emporter sur les règles de chute, plus précises, même si la préférence change en cours de route */
@@ -85,7 +84,6 @@
 @media (prefers-reduced-motion: reduce) { .logo img { transition: none; } }
 .entrer:focus-visible { outline: 6px solid var(--encre); outline-offset: 6px; }
 
-
 /* ===== Un écran : boîte aux unités de dessin, posée en perspective (matrix3d) ===== */
 .ecran { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .face { position: absolute; inset: 0; }
@@ -95,7 +93,7 @@
 .affiche { position: absolute; inset: 0; overflow: hidden; }
 .affiche > * { position: absolute; }
 .affiche svg { overflow: visible; }
-.affiche > svg:not(.repere):not(.curseur) { inset: 0; width: 100%; height: 100%; }
+.affiche > svg:not(.curseur) { inset: 0; width: 100%; height: 100%; }
 .titre { font-family: "Unbounded", sans-serif; font-weight: 900; line-height: 1; white-space: nowrap; }
 .mono { font-family: "IBM Plex Mono", monospace; font-weight: 600; line-height: 1; color: var(--papier); opacity: .85; white-space: nowrap; }
 .mono.sombre { color: var(--encre); opacity: 1; }
@@ -119,11 +117,8 @@
 .design .coupe path { stroke: var(--papier); stroke-width: 1.2; fill: none; }
 .bandeau { background: var(--magenta); }
 .nuance { top: 146px; width: 18px; height: 18px; background: var(--c); animation: nuance 6s ease-in-out infinite; animation-delay: calc(var(--n) * .35s + 1.4s); }
-.repere { width: 30px; height: 30px; animation: tourner 8s linear infinite; }
-.repere circle, .repere path { stroke: var(--papier); stroke-width: 1.2; fill: none; }
 @keyframes tracer { 0% { stroke-dashoffset: 1; } 25%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes nuance { 0%, 12%, 100% { transform: none; outline: 0 solid transparent; } 4%, 8% { transform: translateY(-4px) scale(1.15); outline: 1.5px solid var(--papier); outline-offset: 2px; } }
-@keyframes tourner { to { transform: rotate(360deg); } }
 
 /* ===== 02 Illustration ===== */
 .illu { background: var(--magenta); }
@@ -215,6 +210,7 @@
   animation: coche .35s cubic-bezier(.3, 0, .2, 1) both;
   animation-delay: calc(var(--i) * 110ms + .5s);
 }
+/* sert aussi à l'allumage après la chute */
 @keyframes allumer { 0% { opacity: 0; } 15% { opacity: 1; } 30% { opacity: .25; } 45% { opacity: 1; } 60% { opacity: .5; } 75%, 100% { opacity: 1; } }
 @keyframes coche { to { stroke-dashoffset: 0; } }
 
@@ -222,6 +218,9 @@
 .face--repos * { animation-delay: var(--decalage, 0s); }
 .face--repos .nuance { animation-delay: calc(var(--decalage, 0s) + var(--n) * .35s + 1.4s); }
 .face--repos .b2 { animation-delay: calc(var(--decalage, 0s) + .25s); }
+
+/* hero sorti de l'écran (classe posée par ecrans.js) : les affiches s'arrêtent, elles reprennent au retour */
+.hero.hors-champ .ecran * { animation-play-state: paused; }
 
 /* ===== Mouvement réduit : affiches fixes, survol sans clignotement ===== */
 @media (prefers-reduced-motion: reduce) {
@@ -232,7 +231,6 @@
   .scene:has(.entrer:hover, .entrer:focus-visible) .face--survol { animation: none; opacity: 1; }
   .scene:has(.entrer:hover, .entrer:focus-visible) .coche polyline { animation: none; stroke-dashoffset: 0; }
 }
-
 
 /* ===== Chargement (Figma 71:14) : texte + barre au centre, puis le logo prend la place ===== */
 .chargement {

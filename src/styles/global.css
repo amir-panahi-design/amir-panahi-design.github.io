@@ -37,6 +37,43 @@ button { font: inherit; color: inherit; }
   overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
 
+/* ===== Boutons principaux : plein (encre), clair (sur fond foncé) ou trait (contour seul) ===== */
+.cta {
+  display: flex; align-items: center; justify-content: center;
+  padding: 13px 14px; border-radius: 4px;
+  font: 600 13px/1 var(--f-texte); letter-spacing: .05em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+  transition: transform .15s ease-out, box-shadow .15s ease-out, background-color .15s ease-out, color .15s ease-out;
+}
+.cta--plein { background: var(--encre); color: var(--papier); box-shadow: 4px 4px 0 var(--magenta); }
+.cta--plein:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--magenta); }
+.cta--clair { background: var(--papier); color: var(--encre); }
+.cta--trait { padding: 11px 12px; border: 2px solid var(--encre); color: var(--encre); }
+.cta--trait:hover { background: var(--encre); color: var(--papier); }
+.cta:active { transform: translate(2px, 2px); }
+@media (min-width: 1100px) {
+  .cta { padding: 17px 26px; font-size: 15px; letter-spacing: .06em; }
+  .cta--plein { box-shadow: 5px 5px 0 var(--magenta); }
+  .cta--plein:hover { box-shadow: 7px 7px 0 var(--magenta); }
+  .cta--trait { padding: 15px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta { transition: none; }
+}
+
+/* ===== Barre de défilement : curseur jaune à ombre magenta sur encre, comme les boutons =====
+   Souris seulement : sur téléphone, le système garde la sienne. */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 16px; height: 16px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--encre); }
+  ::-webkit-scrollbar-thumb { background: var(--jaune); border: 3px solid var(--encre); box-shadow: inset -3px 0 0 var(--magenta); }
+  ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background: var(--magenta); }
+
+  /* Firefox ne connaît que les couleurs. Pas ailleurs : Chrome ignorerait les règles ci-dessus. */
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: var(--jaune) var(--encre); }
+  }
+}
+
 /* lien d'évitement, visible au clavier seulement */
 .evitement {
   position: fixed; left: 12px; top: -60px; z-index: 100;

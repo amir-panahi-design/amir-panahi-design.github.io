@@ -1,0 +1,79 @@
+---
+// Bloc « Projet suivant » en bas des pages projet. Il prend la couleur du texte de la page.
+// Réglages posés par la page, en unités de maquette (--u) : --suivant-ecart (espace au-dessus), --suivant-bas (marge du bas) ;
+// --suivant-bord (trait du bas) et --focus (contour au clavier).
+interface Props {
+  href: string;
+  nom: string;
+  info: string;
+  image: string;
+  largeur: number;
+  hauteur: number;
+}
+const { href, nom, info, image, largeur, hauteur } = Astro.props;
+---
+
+<nav class="suivant" aria-label="Projet suivant">
+  <div class="suivant__cadre">
+    <p class="suivant__etiquette">Projet suivant</p>
+    <a class="suivant__lien" href={href}>
+      <img class="suivant__vignette" src={image} width={largeur} height={hauteur} alt="" loading="lazy" decoding="async" />
+      <span class="suivant__texte">
+        <span class="suivant__nom">{nom}</span>
+        <span class="suivant__info">{info}</span>
+      </span>
+      <svg class="suivant__fleche" viewBox="0 0 36 36" aria-hidden="true"><path d="M7.5 18H27M19.5 9L28.5 18L19.5 27" /></svg>
+    </a>
+    <a class="suivant__tous" href="/projets">Tous les projets</a>
+  </div>
+</nav>
+
+<style>
+  .suivant { border-bottom: var(--suivant-bord, 0); }
+  .suivant a:focus-visible { outline: 3px solid var(--focus, var(--magenta)); outline-offset: 4px; }
+  .suivant__cadre {
+    position: relative; display: flex; flex-direction: column; align-items: flex-start;
+    margin-top: calc(var(--suivant-ecart, 40) * var(--u));
+    padding: calc(32 * var(--u)) calc(16 * var(--u)) calc(var(--suivant-bas, 76) * var(--u));
+  }
+  .suivant__cadre::before {
+    content: ""; position: absolute; top: 0; left: calc(16 * var(--u)); right: calc(16 * var(--u));
+    height: 1px; background: currentColor; opacity: .2;
+  }
+  .suivant__etiquette { margin: 0; font: 500 calc(13 * var(--u)) / normal var(--f-texte); opacity: .75; }
+  .suivant__lien { display: flex; align-items: center; gap: calc(16 * var(--u)); margin-top: calc(15.7 * var(--u)); text-decoration: none; }
+  .suivant__vignette {
+    flex: none; width: calc(112 * var(--u)); height: calc(80 * var(--u)); object-fit: cover;
+    border: 2px solid currentColor; border-radius: 4px;
+  }
+  .suivant__texte { display: flex; flex-direction: column; gap: 8px; width: calc(175 * var(--u)); }
+  .suivant__nom { font: 400 calc(26 * var(--u)) / normal var(--f-titre); letter-spacing: -.02em; }
+  .suivant__info { font: 500 calc(12 * var(--u)) / normal var(--f-texte); opacity: .75; }
+  .suivant__fleche {
+    flex: none; width: calc(24 * var(--u)); height: auto;
+    fill: none; stroke: currentColor; stroke-width: 3.3; stroke-linecap: round; stroke-linejoin: round;
+    transition: translate .18s ease-out;
+  }
+  .suivant__lien:hover .suivant__fleche { translate: 6px 0; }
+  .suivant__tous { margin-top: calc(28 * var(--u)); font: 500 calc(13 * var(--u)) / normal var(--f-texte); }
+
+  @media (min-width: 1100px) {
+    .suivant__cadre {
+      flex-flow: row wrap; justify-content: space-between; align-items: center;
+      width: calc(1280 * var(--u)); margin: calc(var(--suivant-ecart, 60) * var(--u)) auto 0;
+      padding: calc(40 * var(--u)) calc(80 * var(--u)) calc(var(--suivant-bas, 36) * var(--u));
+    }
+    .suivant__cadre::before { left: calc(80 * var(--u)); right: calc(80 * var(--u)); }
+    .suivant__etiquette { flex: 0 0 100%; font-size: calc(14 * var(--u)); }
+    .suivant__lien { gap: calc(28 * var(--u)); margin-top: calc(20.4 * var(--u)); }
+    .suivant__vignette { width: calc(192 * var(--u)); height: calc(128 * var(--u)); }
+    .suivant__texte { width: auto; }
+    .suivant__nom { font-size: calc(44 * var(--u)); }
+    .suivant__info { font-size: calc(14 * var(--u)); }
+    .suivant__fleche { width: calc(36 * var(--u)); }
+    .suivant__tous { margin-top: calc(20.4 * var(--u)); font-size: calc(14 * var(--u)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .suivant__fleche { transition: none; }
+  }
+</style>

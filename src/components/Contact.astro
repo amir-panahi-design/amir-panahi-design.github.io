@@ -1,6 +1,8 @@
 ---
 // Section « Contact » (Figma : PC 161:222, mobile 161:251). Rendu 3D du carrefour en calques ;
 // le feu passe du rouge au vert quand on arrive sur la section (src/scripts/feu-contact.js).
+import { EMAIL, INSTAGRAM } from "../liens";
+
 const calque = (nom: string) => ({
   pc: `/contact/${nom}-pc-1280.webp 1280w, /contact/${nom}-pc-2560.webp 2560w`,
   mo: `/contact/${nom}-mo.webp`,
@@ -33,8 +35,8 @@ const dechire = (format: "pc" | "mo") => (papier === "blanc" ? `/contact/dechire
     <p class="contact__phrase" data-apparait style="--delai:.08s">Stage, projet ou simple question : je lis tout.</p>
     <a class="contact__bouton" href="/rendez-vous" data-apparait style="--delai:.16s">Prendre rendez-vous</a>
     <ul class="contact__liens" data-apparait style="--delai:.24s">
-      <li><a class="contact__mail" href="mailto:panahiamir335@gmail.com">panahiamir335@gmail.com</a></li>
-      <li><a href="https://www.instagram.com/amir.panahi.design/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (nouvel onglet)</span></a></li>
+      <li><a class="contact__mail" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+      <li><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram<span class="sr-only"> (nouvel onglet)</span></a></li>
     </ul>
   </div>
 </section>
@@ -99,7 +101,7 @@ const dechire = (format: "pc" | "mo") => (papier === "blanc" ? `/contact/dechire
     font: 500 14px/1 var(--f-texte); white-space: nowrap;
   }
   .contact__liens a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-  .contact__mail { text-transform: none; letter-spacing: 0.04em; } /* une adresse se lit en minuscules */
+  .contact__mail { letter-spacing: 0.04em; }
 
   /* ===== PC (maquette 1280 x 820) : le rendu suit la largeur, les textes ne grossissent pas au-delà de la maquette ===== */
   @media (min-width: 1100px) {

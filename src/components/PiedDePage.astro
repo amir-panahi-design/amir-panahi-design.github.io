@@ -1,6 +1,7 @@
 ---
 // Pied de page (Figma : PC 169:299, mobile 169:321).
 // Réseaux : Instagram seul (Behance retiré à la demande d'Amir).
+import { CV, INSTAGRAM } from "../liens";
 ---
 
 <footer class="pied">
@@ -15,14 +16,14 @@
         <ul>
           <li><a href="/projets">Projets</a></li>
           <li><a href="/#a-propos">À propos</a></li>
-          <li><a href="/cv/amir-panahi-cv.pdf" target="_blank" rel="noopener">CV<span class="sr-only"> (nouvel onglet)</span></a></li>
+          <li><a href={CV} target="_blank" rel="noopener">CV<span class="sr-only"> (nouvel onglet)</span></a></li>
           <li><a href="/#contact">Contact</a></li>
         </ul>
       </nav>
       <div class="pied__colonne">
         <h2>Réseaux</h2>
         <ul>
-          <li><a href="https://www.instagram.com/amir.panahi.design/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (nouvel onglet)</span></a></li>
+          <li><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram<span class="sr-only"> (nouvel onglet)</span></a></li>
         </ul>
       </div>
       <a class="pied__haut-de-page" href="#">Retour en haut <img src="/pied/fleche.svg" alt="" width="12" height="12" /></a>
@@ -61,7 +62,8 @@
   .pied__colonne ul { display: flex; flex-direction: column; gap: 12px; }
   .pied__colonne li { opacity: .85; }
   .pied__colonne:last-of-type { padding-left: 15%; }
-  .pied__haut-de-page { grid-column: 1 / -1; justify-self: center; display: flex; align-items: center; gap: 8px; color: var(--jaune) !important; }
+  .pied__haut-de-page { grid-column: 1 / -1; justify-self: center; display: flex; align-items: center; gap: 8px; }
+  .pied .pied__haut-de-page { color: var(--jaune); }
   .pied__haut-de-page img { transition: translate .2s ease-out; }
   .pied__haut-de-page:hover img { translate: 0 -3px; }
 

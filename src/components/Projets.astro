@@ -1,5 +1,5 @@
 ---
-// Section « Projets » (Figma : PC 136:189, mobile 136:234). Pour l'instant : la carte 01 Kamakura.
+// Section « Projets » (Figma : PC 136:189, mobile 136:234). Trois cartes : Kamakura (épinglée), DOIT GYM, Reborn.
 // Planches : centre du cadre Figma recalculé en coin haut-gauche (x, y), taille (w, h), rotation (r),
 // assombrissement de profondeur (o). Ordre = profondeur : la dernière est devant (la couverture, agrandie : c'est la place de devant du tour). Suffixe m = mobile ; sans valeurs mobiles, la planche est cachée sur mobile.
 const planches = [
@@ -38,10 +38,10 @@ const cases = [
   { nom: "img1817", alt: "Reborn : études d'un boxeur, en pied et de face",
     x: 967, y: 1056, w: 273, h: 395, xm: 20, ym: 844, wm: 163, hm: 234 },
 ];
-const geo = (c) => ["x", "y", "w", "h", "xm", "ym", "wm", "hm"].map((k) => `--${k}:${c[k]}`).join(";");
+const geo = (c: Record<string, unknown>) => ["x", "y", "w", "h", "xm", "ym", "wm", "hm"].map((k) => `--${k}:${c[k]}`).join(";");
 
-const style = (p) => {
-  const v = { x: p.x, y: p.y, w: p.w, h: p.h, r: `${p.r}deg`, o: p.o };
+const style = (p: (typeof planches)[number]) => {
+  const v: Record<string, string | number> = { x: p.x, y: p.y, w: p.w, h: p.h, r: `${p.r}deg`, o: p.o };
   if (p.mo) for (const [k, val] of Object.entries(p.mo)) v[`${k}m`] = k === "r" ? `${val}deg` : val;
   return Object.entries(v).map(([k, val]) => `--${k}:${val}`).join(";");
 };
@@ -59,31 +59,31 @@ const style = (p) => {
 
   <article id="kamakura" class="projet projet--kamakura" aria-labelledby="projet-kamakura">
     <div class="projet__collant">
-    <div class="projet__scene">
-      <h2 id="projets-titre" class="projets__titre" data-apparait>Projets</h2>
+      <div class="projet__scene">
+        <h2 id="projets-titre" class="projets__titre" data-apparait>Projets</h2>
 
-      <div class="cascade">
-        {planches.map((p, i) => (
-          <div class:list={["feuille", { "feuille--pc": !p.mo, "feuille--seule": p.seule }]} style={style(p)}>
-            <div class="feuille__page" data-apparait style={`--delai:${(0.06 * i).toFixed(2)}s`}>
-              <div class="feuille__papier">
-                <img src={`/projets/kamakura/${p.nom}.webp`} alt={p.alt} loading="lazy" decoding="async" />
-                <span class="feuille__reflet" aria-hidden="true"></span>
+        <div class="cascade">
+          {planches.map((p, i) => (
+            <div class:list={["feuille", { "feuille--pc": !p.mo, "feuille--seule": p.seule }]} style={style(p)}>
+              <div class="feuille__page" data-apparait style={`--delai:${(0.06 * i).toFixed(2)}s`}>
+                <div class="feuille__papier">
+                  <img src={`/projets/kamakura/${p.nom}.webp`} alt={p.alt} loading="lazy" decoding="async" />
+                  <span class="feuille__reflet" aria-hidden="true"></span>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
 
-      <div class="projet__infos">
-        <p class="projet__numero" aria-hidden="true" data-apparait>01</p>
-        <h3 id="projet-kamakura" class="projet__nom" data-apparait style="--delai:.08s">Kamakura</h3>
-        <p class="projet__type" data-apparait style="--delai:.16s">Brochure A5 · InDesign · 2026</p>
-        <div class="projet__bouton" data-apparait style="--delai:.24s">
-          <a class="cta" href="/projets/kamakura">Voir le projet<span class="sr-only"> Kamakura</span></a>
+        <div class="projet__infos">
+          <p class="projet__numero" aria-hidden="true" data-apparait>01</p>
+          <h3 id="projet-kamakura" class="projet__nom" data-apparait style="--delai:.08s">Kamakura</h3>
+          <p class="projet__type" data-apparait style="--delai:.16s">Brochure A5 · InDesign · 2026</p>
+          <div class="projet__bouton" data-apparait style="--delai:.24s">
+            <a class="cta cta--plein" href="/projets/kamakura">Voir le projet<span class="sr-only"> Kamakura</span></a>
+          </div>
         </div>
       </div>
-    </div>
     </div>
   </article>
 
@@ -111,7 +111,7 @@ const style = (p) => {
         <h3 id="projet-doit" class="projet__nom" data-apparait style="--delai:.08s">DOIT GYM</h3>
         <p class="projet__type" data-apparait style="--delai:.16s">Site web · Figma + HTML/CSS/JS · 2026</p>
         <div class="projet__bouton" data-apparait style="--delai:.24s">
-          <a class="cta cta--clair" href="/projets/doit-gym">Voir le projet<span class="sr-only"> DOIT GYM</span></a>
+          <a class="cta cta--plein cta--clair" href="/projets/doit-gym">Voir le projet<span class="sr-only"> DOIT GYM</span></a>
         </div>
       </div>
     </div>
@@ -149,7 +149,6 @@ const style = (p) => {
     <img class="reborn__trame" src="/projets/reborn/trame.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
 
     <div class="projet__scene">
-
       {cases.map((c, i) => (
         <div class:list={["reborn-case", `reborn-case--${c.nom}`]} style={`${geo(c)};--delai:${(0.06 * i).toFixed(2)}s`} data-apparait>
           <img
@@ -172,7 +171,7 @@ const style = (p) => {
         <h3 id="projet-reborn" class="projet__nom" data-apparait style="--delai:.08s">Reborn</h3>
         <p class="projet__type" data-apparait style="--delai:.16s">Manga · Univers original · Procreate</p>
         <div class="projet__bouton" data-apparait style="--delai:.24s">
-          <a class="cta" href="/projets/reborn">Voir le projet<span class="sr-only"> Reborn</span></a>
+          <a class="cta cta--plein" href="/projets/reborn">Voir le projet<span class="sr-only"> Reborn</span></a>
         </div>
       </div>
     </div>
@@ -224,7 +223,6 @@ const style = (p) => {
     scale: var(--s, 1);
     rotate: var(--rr, var(--rm));
     z-index: var(--z, auto);
-    opacity: var(--op, 1);
     /* pas de transition ici : le lissage est fait par src/scripts/tour-planches.js, sur le trajet et avec l'ordre de pile */
     --ombre: 0 calc(3 * var(--u)) calc(5 * var(--u)) #00000059, 0 calc(14 * var(--u)) calc(24 * var(--u)) #00000080,
              0 calc(3 * var(--u)) 0 #a8a8a1, 0 calc(1.5 * var(--u)) 0 #dbdbd4;
@@ -261,17 +259,6 @@ const style = (p) => {
   .projet__nom { margin: 0; font: 400 calc(36 * var(--u))/1 var(--f-titre); letter-spacing: -0.01em; color: var(--encre); }
   .projet__type { margin: 0; font: 500 max(13px, calc(14 * var(--u)))/1 var(--f-texte); color: var(--encre); white-space: nowrap; }
   .projet__bouton { margin-top: calc(20 * var(--u)); } /* espace Figma (8) + gap */
-
-  .cta {
-    display: flex; align-items: center; justify-content: center;
-    padding: 13px 14px; border-radius: 4px;
-    background: var(--encre); color: var(--papier); box-shadow: 4px 4px 0 var(--magenta);
-    font: 600 13px/1 var(--f-texte); letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
-    transition: transform .15s ease-out, box-shadow .15s ease-out;
-  }
-  .cta:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--magenta); }
-  .cta:active { transform: translate(2px, 2px); }
-  .cta--clair { background: var(--papier); color: var(--encre); }
 
   /* ----- Carte 02 DOIT GYM (pas épinglée) ----- */
   .projet.projet--doit {
@@ -366,8 +353,6 @@ const style = (p) => {
     .projet__nom { font-size: calc(56 * var(--u)); }
     .projet__type { font-size: 14px; }
     .projet__bouton { margin-top: calc(30 * var(--u)); align-self: flex-start; }
-    .cta { padding: 17px 26px; font-size: 15px; letter-spacing: 0.06em; box-shadow: 5px 5px 0 var(--magenta); }
-    .cta:hover { box-shadow: 7px 7px 0 var(--magenta); }
 
     .projet.projet--doit { --u: min(1px, 100cqw / 1280); padding-bottom: calc(117 * var(--u)); }
     .doit-coupe--mo { display: none; }
@@ -419,7 +404,7 @@ const style = (p) => {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .feuille, .feuille__papier, .feuille__papier::after, .feuille__reflet, .cta { transition: none !important; }
+    .feuille__papier, .feuille__reflet { transition: none; }
     .reborn__timelapse { display: none; }
   }
 </style>

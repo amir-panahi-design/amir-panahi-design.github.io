@@ -62,19 +62,18 @@ const filtres = [
 <Base titre="Tous les projets · Amir, design et illustration" actif="projets">
   <section class="tous" aria-labelledby="tous-titre">
     <div class="tous__dedans">
-    <h1 id="tous-titre" class="tous__titre" data-apparait>Tous les projets</h1>
+      <h1 id="tous-titre" class="tous__titre" data-apparait>Tous les projets</h1>
 
-    <div class="filtres" role="group" aria-label="Filtrer par métier" data-apparait style="--delai:.06s">
-      {filtres.map((f, i) => (
-        <button class="filtre" type="button" data-filtre={f.cle} aria-pressed={i === 0 ? "true" : "false"}>
-          {f.nom}<span class="filtre__nombre">{f.nombre}</span>
-        </button>
-      ))}
-    </div>
+      <div class="filtres" role="group" aria-label="Filtrer par métier" data-apparait style="--delai:.06s">
+        {filtres.map((f, i) => (
+          <button class="filtre" type="button" data-filtre={f.cle} aria-pressed={i === 0 ? "true" : "false"}>
+            {f.nom}<span class="filtre__nombre">{f.nombre}</span>
+          </button>
+        ))}
+      </div>
 
-    <ul class="mosaique" role="list">
-      {projets.map((p, i) => {
-        return (
+      <ul class="mosaique" role="list">
+        {projets.map((p, i) => (
           <li class:list={["tuile", { "tuile--large": p.large, "tuile--large-pc": p.largePc }]} data-metier={p.metier} data-apparait style={`--format:${p.format};--format-mobile:${p.formatMobile ?? p.format};--delai:${(i % 4) * 0.06}s`}>
             <a class="tuile__lien" href={grande(p)} data-visio={i}>
               <span class="tuile__cadre">
@@ -89,9 +88,8 @@ const filtres = [
               <span class="tuile__nom">{p.nom}</span>
             </a>
           </li>
-        );
-      })}
-    </ul>
+        ))}
+      </ul>
     </div>
   </section>
 

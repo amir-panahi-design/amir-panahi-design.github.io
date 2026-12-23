@@ -1,0 +1,30 @@
+---
+// Tableau « Année, Cadre, Outils » en haut des pages projet.
+// Réglages posés par la page : --trait (couleur des lignes), --cle (largeur de la colonne de gauche, en unités de maquette),
+// --cle-opacite, --interligne.
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"dl"> {
+  infos: string[][];
+}
+const { infos, class: classe, ...reste } = Astro.props;
+---
+
+<dl class:list={["infos", classe]} {...reste}>
+  {infos.map(([cle, valeur]) => (
+    <div class="info"><dt>{cle}</dt><dd>{valeur}</dd></div>
+  ))}
+</dl>
+
+<style>
+  .info {
+    display: flex; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--trait);
+    font: 500 14px / normal var(--f-texte);
+  }
+  .info dt { flex: none; width: calc(var(--cle, 84) * var(--u)); font-weight: 600; opacity: var(--cle-opacite, 1); }
+  .info dd { margin: 0; line-height: var(--interligne, normal); }
+
+  @media (min-width: 1100px) {
+    .info dt { width: calc(var(--cle, 110) * var(--u)); }
+  }
+</style>

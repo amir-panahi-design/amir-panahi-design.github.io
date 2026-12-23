@@ -1,5 +1,7 @@
 ---
 // Header « version A » validé dans Figma (169:277 PC, 169:289 mobile) : fixe, toujours visible.
+import { CV, EMAIL, INSTAGRAM } from "../liens";
+
 interface Props {
   actif?: "projets" | "cv" | "rendez-vous";
 }
@@ -7,7 +9,7 @@ const { actif } = Astro.props;
 // menu plein écran du mobile (Figma 241:230)
 const liensMenu = [
   { nom: "Projets", href: "/projets", cle: "projets" },
-  { nom: "CV", href: "/cv/amir-panahi-cv.pdf", cle: "cv", nouvelOnglet: true },
+  { nom: "CV", href: CV, cle: "cv", nouvelOnglet: true },
   { nom: "Rendez-vous", href: "/rendez-vous", cle: "rendez-vous" },
 ];
 ---
@@ -28,7 +30,7 @@ const liensMenu = [
       <svg class="dessin" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17.5 15.5 7l2.5 2.5L7.5 20H5zM14 8.5l2.5 2.5M4 22h9"/></svg>
     </a>
     <span class="separateur" aria-hidden="true"></span>
-    <a class="lien lien--ondule" href="/cv/amir-panahi-cv.pdf" target="_blank" rel="noopener">
+    <a class="lien lien--ondule" href={CV} target="_blank" rel="noopener">
       CV<span class="sr-only"> (nouvel onglet)</span>
       <svg class="dessin" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 11h6M9 14.5h6M9 18h4"/></svg>
     </a>
@@ -44,7 +46,7 @@ const liensMenu = [
 
 <dialog class="menu-plein" id="menu-plein-ecran" aria-label="Menu">
   <div class="menu-plein__haut">
-    <a class="marque marque--menu" href="/" aria-label="Accueil">
+    <a class="marque" href="/" aria-label="Accueil">
       <svg viewBox="0 0 31 28" aria-hidden="true"><use href="#logo-a" /></svg>
     </a>
     <a class="rdv" href="/rendez-vous" aria-label="Prendre rendez-vous" aria-current={actif === "rendez-vous" ? "page" : undefined}><span aria-hidden="true">Rendez-vous</span></a>
@@ -61,8 +63,8 @@ const liensMenu = [
     ))}
   </nav>
   <ul class="menu-plein__bas" role="list">
-    <li><a href="https://www.instagram.com/amir.panahi.design/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (nouvel onglet)</span></a></li>
-    <li><a href="mailto:panahiamir335@gmail.com">E-mail</a></li>
+    <li><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram<span class="sr-only"> (nouvel onglet)</span></a></li>
+    <li><a href={`mailto:${EMAIL}`}>E-mail</a></li>
     <li class="menu-plein__droits">© 2026 Amir Panahi</li>
   </ul>
 </dialog>
@@ -179,9 +181,6 @@ const liensMenu = [
   }
   /* filet magenta sous le haut du menu */
   .menu-plein__haut::after { content: ""; position: absolute; left: 0; right: 0; top: 64px; height: 3px; background: var(--magenta); }
-  .marque--menu { position: absolute; left: 16px; top: 14px; width: 34px; height: 34px; border-color: var(--encre); }
-  .marque--menu svg { width: 27px; height: 25px; }
-  .menu-plein .rdv { height: 34px; padding: 0 14px; }
   .menu-plein__fermer {
     display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 16px;
     background: var(--papier); color: var(--encre); border: 0; border-radius: var(--rayon); cursor: pointer;

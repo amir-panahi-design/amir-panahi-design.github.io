@@ -22,6 +22,8 @@ if (section) {
   else addEventListener("load", precharger, { once: true });
 
   let image = 0;
+  let pas = 0.01; // avance de la rame pour un cran de roue (--pas-roue), relu quand l'écran change
+  let derniere = -1;
 
   const mettreAJour = () => {
     image = 0;
@@ -30,7 +32,8 @@ if (section) {
     const avance = course > 0 ? Math.min(1, Math.max(0, -top / course)) : 1;
     const q = Math.min(1, avance / FIN);
     const arrivee = 1 - (1 - q) ** 3; // ralentit en arrivant
-    const pas = parseFloat(getComputedStyle(section).getPropertyValue("--pas-roue")) || 0.01;
+    if (arrivee === derniere) return; // rame pas encore partie ou déjà arrivée : rien à redessiner
+    derniere = arrivee;
     section.style.setProperty("--arrivee", arrivee.toFixed(4));
     section.style.setProperty("--roue", Math.floor(arrivee / pas) % IMAGES_ROUE);
   };
@@ -44,6 +47,8 @@ if (section) {
   const activer = () => {
     const actif = !mouvementReduit.matches && tient();
     section.classList.toggle("roule", actif);
+    derniere = -1;
+    pas = parseFloat(getComputedStyle(section).getPropertyValue("--pas-roue")) || 0.01;
     if (actif) {
       addEventListener("scroll", demander, { passive: true });
       mettreAJour();
