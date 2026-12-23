@@ -1,13 +1,21 @@
 ---
 // Section « Contact » (Figma : PC 161:222, mobile 161:251). Rendu 3D du carrefour en calques ;
 // le feu passe du rouge au vert quand on arrive sur la section (src/scripts/feu-contact.js).
+import { geo } from "../geo";
 import { EMAIL, INSTAGRAM } from "../liens";
 
-const calque = (nom: string) => ({
-  pc: `/contact/${nom}-pc-1280.webp 1280w, /contact/${nom}-pc-2560.webp 2560w`,
-  mo: `/contact/${nom}-mo.webp`,
+// 1280w et 2560w : largeur du rendu entier (100vw) ; -net = image recadrée sur son dessin (site/_outils/recadrer_calques.py)
+const calque = (nom: string, net = nom === "sol" ? "" : "-net") => ({
+  pc: `/contact/${nom}-pc-1280${net}.webp 1280w, /contact/${nom}-pc-2560${net}.webp 2560w`,
+  mo: `/contact/${nom}-mo${net}.webp`,
 });
-const calques = ["sol", "feu-boitier", "feu-barre", "feu-rouge", "feu-vert"];
+const calques = [
+  { nom: "sol", x: 0, y: 0, w: 1280, h: 820, xm: 0, ym: 0, wm: 375, hm: 900 },
+  { nom: "feu-boitier", x: 544, y: 48, w: 608, h: 768, xm: 48, ym: 520, wm: 232, hm: 368 },
+  { nom: "feu-barre", x: 912, y: 32, w: 288, h: 512, xm: 176, ym: 528, wm: 128, hm: 224 },
+  { nom: "feu-rouge", x: 832, y: 48, w: 272, h: 320, xm: 136, ym: 536, wm: 120, hm: 136 },
+  { nom: "feu-vert", x: 832, y: 224, w: 272, h: 304, xm: 136, ym: 600, wm: 120, hm: 136 },
+];
 
 interface Props {
   /** couleur du papier déchiré : jaune sous la section du train (accueil), papier sous la page Projets */
@@ -23,8 +31,8 @@ const dechire = (format: "pc" | "mo") => (papier === "blanc" ? `/contact/dechire
 
   <div class="contact__scene">
     <div class="contact__rendu" aria-hidden="true">
-      {calques.map((nom) => (
-        <picture class={`contact__calque contact__calque--${nom}`}>
+      {calques.map(({ nom, ...place }) => (
+        <picture class={`contact__calque contact__calque--${nom}`} style={geo(place)}>
           <source media="(min-width: 1100px)" srcset={calque(nom).pc} sizes="100vw" />
           <img src={calque(nom).mo} alt="" loading="lazy" decoding="async" />
         </picture>
@@ -55,8 +63,12 @@ const dechire = (format: "pc" | "mo") => (papier === "blanc" ? `/contact/dechire
     background: var(--encre); color: var(--papier);
   }
   .contact__scene { position: relative; height: calc(900 * var(--u)); overflow: hidden; }
-  .contact__rendu, .contact__calque, .contact__calque img { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .contact__calque img { object-fit: cover; }
+  .contact__rendu { position: absolute; inset: 0; }
+  .contact__calque {
+    position: absolute;
+    left: calc(var(--xm) * var(--u)); top: calc(var(--ym) * var(--u)); width: calc(var(--wm) * var(--u)); height: calc(var(--hm) * var(--u));
+  }
+  .contact__calque img { width: 100%; height: 100%; }
 
   /* feu : vert par défaut (sans JS, mouvement réduit) ; .attend = rouge tant qu'on n'est pas arrivé */
   .contact__calque--feu-rouge { opacity: 0; }
@@ -111,6 +123,7 @@ const dechire = (format: "pc" | "mo") => (papier === "blanc" ? `/contact/dechire
   @media (min-width: 1100px) {
     .contact { --ut: calc(100cqw / 1280); --u: min(1px, var(--ut)); }
     .contact__scene { height: calc(820 * var(--ut)); }
+    .contact__calque { left: calc(var(--x) * var(--ut)); top: calc(var(--y) * var(--ut)); width: calc(var(--w) * var(--ut)); height: calc(var(--h) * var(--ut)); }
     .contact__dechire--mo { display: none; }
     .contact__dechire--pc { display: block; top: calc(-20 * var(--ut)); height: calc(83 * var(--ut)); }
     .contact__dechire--pc img { width: calc(100% * 1.0234); height: calc(100% * 1.2869); }

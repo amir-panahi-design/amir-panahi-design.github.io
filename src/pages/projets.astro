@@ -47,6 +47,11 @@ const projets: Projet[] = [
 
 // plus petite version (400 px, 700 px pour les grandes tuiles) : écrans de densité 1 et téléphones
 const petite = (p: Projet) => (p.large || p.largePc ? 700 : 400);
+// taille du milieu : écrans fins (densité 2), qui chargeaient la grande ; inutile si la grande est déjà proche ou plus légère
+const moyenne = (p: Projet) => (p.large || p.largePc ? 1560 : 800);
+const SANS_MOYENNE = ["kamakura", "montagne", "roblox-icone", "roblox-miniature", "roblox-triptyque"];
+const srcset = (p: Projet) =>
+  [petite(p), p.tailles[0], ...(SANS_MOYENNE.includes(p.image) ? [] : [moyenne(p)]), p.tailles[1]].map((l) => `/tous-projets/${p.image}-${l}.webp ${l}w`).join(", ");
 const grande = (p: Projet) => `/tous-projets/${p.image}-${p.tailles[1]}.webp`;
 // données de la visionneuse (composant Visionneuse)
 const visionneuse = projets.map((p) => ({
@@ -79,7 +84,7 @@ const filtres = [
               <span class="tuile__cadre">
                 <img
                   src={`/tous-projets/${p.image}-${p.tailles[0]}.webp`}
-                  srcset={`/tous-projets/${p.image}-${petite(p)}.webp ${petite(p)}w, /tous-projets/${p.image}-${p.tailles[0]}.webp ${p.tailles[0]}w, /tous-projets/${p.image}-${p.tailles[1]}.webp ${p.tailles[1]}w`}
+                  srcset={srcset(p)}
                   sizes={p.large || p.largePc ? "(min-width: 1100px) 43vw, 92vw" : "(min-width: 1100px) 21vw, 45vw"}
                   alt="" loading={i < 4 ? "eager" : "lazy"} decoding="async"
                 />

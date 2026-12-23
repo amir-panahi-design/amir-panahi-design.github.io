@@ -1,4 +1,6 @@
 ---
+import { geo } from "../geo";
+
 // Section « Autres projets » (Figma : PC 159:222, mobile 159:256) : le train (rendu Blender) avec des projets aux fenêtres.
 // Calques, du fond vers l'avant : voie (fixe) ; puis, dans la rame qui glisse : affiches, rame aux vitres transparentes, reflets des vitres.
 // Section épinglée : au défilement, la rame arrive depuis la gauche jusqu'à sa place de la maquette (src/scripts/train-arrive.js) ;
@@ -10,8 +12,12 @@ const fenetres = [
   { nom: "arhon", alt: "Illustration : une personne sur une montagne enneigée", x: 605.36, y: 404.58, w: 112.23, h: 166.62 },
   { nom: "roblox", alt: "Miniature du jeu Roblox « Lift, Run and Hatch »", x: 194.82, y: 399.19, w: 266.45, h: 166.54 },
 ];
-const geo = (f: Record<string, unknown>) => ["x", "y", "w", "h", "xm", "ym", "wm", "hm"].filter((k) => f[k] !== undefined).map((k) => `--${k}:${f[k]}`).join(";");
-const calque = (nom: string) => ({ pc: `/autres/${nom}-pc-1280.webp 1280w, /autres/${nom}-pc-2560.webp 2560w`, mo: `/autres/${nom}-mo.webp` });
+// 1280w et 2560w : largeur du train entier (100vw), l'image est recadrée sur son dessin (site/_outils/recadrer_calques.py)
+const calque = (nom: string) => ({ pc: `/autres/${nom}-pc-1280-net.webp 1280w, /autres/${nom}-pc-2560-net.webp 2560w`, mo: `/autres/${nom}-mo-net.webp` });
+const VOIE = geo({ x: 0, y: 672, w: 1280, h: 112, xm: 0, ym: 776, wm: 375, hm: 64 });
+const RAME = geo({ x: 0, y: 240, w: 1280, h: 544, xm: 0, ym: 512, wm: 375, hm: 320 });
+const VITRES = geo({ x: 192, y: 400, w: 784, h: 176, xm: 4, ym: 552, wm: 188, hm: 132 });
+const REFLETS = geo({ x: 16, y: -16, w: 768, h: 208, xm: 8, ym: 0, wm: 172, hm: 132 }); // depuis le coin des vitres
 ---
 
 <section id="autres-projets" class="autres" aria-labelledby="autres-titre">
@@ -23,7 +29,7 @@ const calque = (nom: string) => ({ pc: `/autres/${nom}-pc-1280.webp 1280w, /autr
       <div class="train">
         <picture>
           <source media="(min-width: 1100px)" srcset={calque("voie").pc} sizes="100vw" />
-          <img class="train__calque" src={calque("voie").mo} alt="" loading="lazy" decoding="async" />
+          <img class="train__calque" style={VOIE} src={calque("voie").mo} alt="" loading="lazy" decoding="async" />
         </picture>
         <div class="train__rame">
           {fenetres.map((f) => (
@@ -32,12 +38,12 @@ const calque = (nom: string) => ({ pc: `/autres/${nom}-pc-1280.webp 1280w, /autr
           ))}
           <picture>
             <source media="(min-width: 1100px)" srcset={calque("rame").pc} sizes="100vw" />
-            <img class="train__calque" src={calque("rame").mo} alt="" loading="lazy" decoding="async" />
+            <img class="train__calque" style={RAME} src={calque("rame").mo} alt="" loading="lazy" decoding="async" />
           </picture>
-          <div class="train__reflets">
+          <div class="train__reflets" style={VITRES}>
             <picture>
-              <source media="(min-width: 1100px)" srcset="/autres/reflets-pc.webp" />
-              <img class="train__calque" src="/autres/reflets-mo.webp" alt="" loading="lazy" decoding="async" />
+              <source media="(min-width: 1100px)" srcset="/autres/reflets-pc-net.webp" />
+              <img class="train__calque" style={REFLETS} src="/autres/reflets-mo-net.webp" alt="" loading="lazy" decoding="async" />
             </picture>
           </div>
           <div class="train__roues"></div>
@@ -90,11 +96,15 @@ const calque = (nom: string) => ({ pc: `/autres/${nom}-pc-1280.webp 1280w, /autr
     position: absolute; left: calc(50% - 50cqw); bottom: calc(74 * var(--ut)); /* = haut à -214 dans la maquette */
     width: calc(375 * var(--ut)); height: calc(900 * var(--ut)); pointer-events: none;
   }
-  .train__calque { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; }
+  .train__calque, .train__reflets, .fenetre {
+    position: absolute; max-width: none;
+    left: calc(var(--xm) * var(--ut)); top: calc(var(--ym) * var(--ut));
+    width: calc(var(--wm) * var(--ut)); height: calc(var(--hm) * var(--ut));
+  }
   /* --arrivee : 0 = rame entièrement sortie à gauche, 1 = à sa place (valeur par défaut, sans épinglage) */
   .train__rame { position: absolute; inset: 0; translate: calc((var(--arrivee, 1) - 1) * 100%) 0; }
   /* reflets : glissent vers l'arrière pendant l'arrivée (--glisse au départ, 0 à l'arrêt), coupés à la forme des vitres */
-  .train__reflets { position: absolute; inset: 0; --glisse: 26%; mask: url("/autres/vitres-mo.webp") 0 0 / 100% 100% no-repeat; }
+  .train__reflets { --glisse: calc(97.5 * var(--ut)); mask: url("/autres/vitres-mo-net.webp") 0 0 / 100% 100% no-repeat; }
   .train__reflets .train__calque { translate: calc((1 - var(--arrivee, 1)) * var(--glisse)) 0; }
   /* roues : bande de 8 images (encoches tournées de 7,5°), --roue (0 à 7) posé par le script ; place en px du cadre (roues-*.json) */
   .train__roues {
@@ -102,11 +112,7 @@ const calque = (nom: string) => ({ pc: `/autres/${nom}-pc-1280.webp 1280w, /autr
     left: calc(90.5 * var(--ut)); top: calc(726.5 * var(--ut)); width: calc(205.5 * var(--ut)); height: calc(66.5 * var(--ut));
     background: url("/autres/marques-mo.webp") 0 calc(var(--roue, 0) * 100% / 7) / 100% 800% no-repeat;
   }
-  .fenetre {
-    position: absolute; object-fit: cover;
-    left: calc(var(--xm) * var(--ut)); top: calc(var(--ym) * var(--ut));
-    width: calc(var(--wm) * var(--ut)); height: calc(var(--hm) * var(--ut));
-  }
+  .fenetre { object-fit: cover; }
   .fenetre--pc { display: none; }
 
   .autres__enseigne { position: absolute; left: calc(20 * var(--u)); top: calc(106 * var(--u)); width: calc(41 * var(--u)); height: auto; }
@@ -128,12 +134,12 @@ const calque = (nom: string) => ({ pc: `/autres/${nom}-pc-1280.webp 1280w, /autr
     .autres__scene { width: calc(1280 * var(--ut)); height: calc(790 * var(--ut)); } /* sur PC tout suit le train */
 
     .train { bottom: 0; width: calc(1280 * var(--ut)); height: calc(790 * var(--ut)); }
-    .fenetre {
+    .train__calque, .train__reflets, .fenetre {
       left: calc(var(--x) * var(--ut)); top: calc(var(--y) * var(--ut));
       width: calc(var(--w) * var(--ut)); height: calc(var(--h) * var(--ut));
     }
     .fenetre--pc { display: block; }
-    .train__reflets { --glisse: 19.5%; mask-image: url("/autres/vitres-pc.webp"); }
+    .train__reflets { --glisse: calc(249.6 * var(--ut)); mask-image: url("/autres/vitres-pc-net.webp"); }
     .train__roues {
       left: calc(67 * var(--ut)); top: calc(616 * var(--ut)); width: calc(1044.5 * var(--ut)); height: calc(106.5 * var(--ut));
       background-image: url("/autres/marques-pc.webp");

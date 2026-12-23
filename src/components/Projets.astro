@@ -1,4 +1,6 @@
 ---
+import { geo } from "../geo";
+
 // Section « Projets » (Figma : PC 136:189, mobile 136:234). Trois cartes : Kamakura (épinglée), DOIT GYM, Reborn.
 // Planches : centre du cadre Figma recalculé en coin haut-gauche (x, y), taille (w, h), rotation (r),
 // assombrissement de profondeur (o). Ordre = profondeur : la dernière est devant (la couverture, agrandie : c'est la place de devant du tour). Suffixe m = mobile ; sans valeurs mobiles, la planche est cachée sur mobile.
@@ -25,7 +27,7 @@ const etapes = [
 // Carte 03 Reborn (Figma : PC 144:222, mobile 144:239) : planche de cases manga. Géométrie PC (x, y, w, h), suffixe m = mobile.
 // tailles = largeurs des fichiers WebP (nom-taille.webp) ; sans tailles, un seul fichier nom.webp.
 const cases = [
-  { nom: "portrait", alt: "Reborn : portrait du personnage principal, avec le titre", tailles: [880, 1760],
+  { nom: "portrait", alt: "Reborn : portrait du personnage principal, avec le titre", tailles: [880, 1200, 1760],
     x: 40, y: 70, w: 880, h: 611, xm: 20, ym: 24, wm: 335, hm: 233 },
   { nom: "img1813", alt: "Reborn : un personnage pose la main sur un autre, vu d'en bas", tailles: [600, 1200],
     x: 40, y: 697, w: 592, h: 411, xm: 20, ym: 267, wm: 335, hm: 233 },
@@ -38,7 +40,6 @@ const cases = [
   { nom: "img1817", alt: "Reborn : études d'un boxeur, en pied et de face",
     x: 967, y: 1056, w: 273, h: 395, xm: 20, ym: 844, wm: 163, hm: 234 },
 ];
-const geo = (c: Record<string, unknown>) => ["x", "y", "w", "h", "xm", "ym", "wm", "hm"].map((k) => `--${k}:${c[k]}`).join(";");
 
 const style = (p: (typeof planches)[number]) => {
   const v: Record<string, string | number> = { x: p.x, y: p.y, w: p.w, h: p.h, r: `${p.r}deg`, o: p.o };
@@ -101,7 +102,7 @@ const style = (p: (typeof planches)[number]) => {
     <div class="projet__scene">
       <img class="doit__ecrans" data-apparait
         src="/projets/doit-gym/maquettes-820.webp"
-        srcset="/projets/doit-gym/maquettes-820.webp 820w, /projets/doit-gym/maquettes-1640.webp 1640w"
+        srcset="/projets/doit-gym/maquettes-820.webp 820w, /projets/doit-gym/maquettes-1240.webp 1240w, /projets/doit-gym/maquettes-1640.webp 1640w"
         sizes="(min-width: 1100px) min(820px, 64vw), min(455px, 95vw)"
         width="820" height="667" loading="lazy" decoding="async"
         alt="Le site DOIT GYM affiché sur un MacBook et un iPhone" />
